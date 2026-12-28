@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "acid.pixel-music",
+  "name": "Pixel Music",
+  "version": "1.0.0",
+  "author": "acid",
+  "description": "Zero-API MPRIS pixel vinyl music player for Spotify, browsers, mpv, and any media player",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Pixel Music",
+    "description": "Spinning pixel vinyl player with zero-API MPRIS controls",
+    "category": "Media",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}

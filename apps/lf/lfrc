@@ -1,0 +1,277 @@
+# ==============================================================================
+#  lf — Orbital Drift (Night Voyage) Configuration (Omarchy / System-wide + User)
+# ==============================================================================
+
+# --- Core Behavior ------------------------------------------------------------
+set shell sh
+set shellopts '-eu'
+set ifs "\n"
+set scrolloff 8
+set period 1
+set hidden true
+set dirfirst true
+set dircounts false
+set info custom
+set icons true
+set mouse true
+set drawbox false
+set ratios 1:2:3
+set truncatechar "…"
+set incsearch true
+set incfilter true
+set ignorecase true
+set smartcase true
+set showbinds true
+set preload true
+set preview true
+set previewer /etc/lf/scripts/preview.sh
+set rulerfile ~/.config/lf/ruler
+set timefmt "2006-01-02 15:04"
+set infotimefmtnew "Jan _2 15:04"
+set infotimefmtold "Jan _2  2006"
+
+# Live background job percentages shown in bottom-right ruler
+set user_vidjob ""
+set user_arcjob ""
+
+# --- Orbital Drift Theme (Night Voyage Palette) ----------------------------------------
+# bg:#0f1226  sel:#1a1f3d  muted:#28305c  accent:#f0be67  green:#6fd6a7
+# cyan:#5ce1e6  teal:#6fd6a7  blue:#6cb4f5  fg:#dfe6fa  dim:#6f7ba8
+set borderfmt "\033[38;2;40;48;92m"
+set promptfmt "\033[38;2;240;190;103;1m%u@%h\033[38;2;111;123;168m:\033[38;2;92;225;230;1m%d\033[38;2;223;230;250;1m%f\033[0m"
+set cursoractivefmt "\033[48;2;40;48;92;38;2;240;190;103;1m"
+set cursorparentfmt "\033[48;2;20;25;51;38;2;108;180;245m"
+set cursorpreviewfmt "\033[48;2;20;25;51;38;2;92;225;230m"
+set selectfmt "\033[48;2;40;48;92;38;2;240;190;103;1m"
+set copyfmt "\033[48;2;111;214;167;38;2;15;18;38;1m"
+set cutfmt "\033[48;2;224;108;117;38;2;15;18;38;1m"
+set tagfmt "\033[38;2;240;190;103;1m"
+set errorfmt "\033[48;2;40;48;92;38;2;242;133;142;1m"
+set numberfmt "\033[38;2;111;123;168m"
+set menufmt "\033[48;2;15;18;38;38;2;223;230;250m"
+set menuheaderfmt "\033[48;2;20;25;51;38;2;240;190;103;1m"
+set menuselectfmt "\033[48;2;40;48;92;38;2;92;225;230;1m"
+
+# --- Auto Folder & File Sizes + Terminal Title --------------------------------
+cmd on-cd &{{
+    lf -remote "send $id tty-write \"\033]0;lf: $PWD\007\""
+}}
+
+cmd on-load &{{
+    python3 /etc/lf/scripts/dirsize.py "$id" "$@"
+}}
+
+cmd calc-dir-exact &{{
+    set -f
+    python3 /etc/lf/scripts/dirsize.py --exact "$id" $fx
+    lf -remote "send $id calcdirsize"
+}}
+
+# --- File Opener --------------------------------------------------------------
+cmd open &{{
+    set -f
+    mime=$(file --mime-type -Lb -- "$f")
+    case "$mime" in
+        text/*|application/json|application/javascript|application/xml|inode/x-empty)
+            lf -remote "send $id \$${EDITOR:-nvim} \$fx"
+            ;;
+        *)
+            for file in $fx; do
+                nohup xdg-open "$file" >/dev/null 2>&1 &
+            done
+            ;;
+    esac
+}}
+
+# --- Safe Trash & Permanent Delete --------------------------------------------
+cmd trash %{{
+    set -f
+    if [ "$(id -u)" -ne 0 ] && command -v gio >/dev/null 2>&1 && gio trash -- $fx 2>/dev/null; then
+        printf "Moved to Trash\n"
+    else
+        mkdir -p ~/.local/share/Trash/files
+        mv -t ~/.local/share/Trash/files -- $fx
+        printf "Moved to Trash\n"
+    fi
+}}
+
+cmd delete-perm ${{
+    set -f
+    printf "\033[38;2;224;108;117;1mPermanently delete:\033[0m\n"
+    printf "  %s\n" $fx
+    printf "\033[38;2;240;190;103mConfirm? [y/N]: \033[0m"
+    read -r ans
+    case "$ans" in
+        y|Y) rm -rf -- $fx ;;
+    esac
+}}
+
+# --- Create Dir / File / Bulk Rename ------------------------------------------
+cmd mkdir %{{
+    set -f
+    [ -n "$*" ] && mkdir -p -- "$*" && lf -remote "send $id select \"$*\""
+}}
+
+cmd mkfile %{{
+    set -f
+    [ -n "$*" ] && touch -- "$*" && lf -remote "send $id select \"$*\""
+}}
+
+cmd bulk-rename ${{
+    set -f
+    old=$(mktemp)
+    new=$(mktemp)
+    printf '%s\n' $fx > "$old"
+    cp "$old" "$new"
+    ${EDITOR:-nvim} "$new"
+    if [ "$(wc -l < "$old")" -eq "$(wc -l < "$new")" ]; then
+        paste "$old" "$new" | while IFS="$(printf '\t')" read -r src dst; do
+            if [ "$src" != "$dst" ] && [ -n "$dst" ] && [ ! -e "$dst" ]; then
+                mv -- "$src" "$dst"
+            fi
+        done
+    else
+        printf "Line count mismatch; aborted.\n"
+        read -r _
+    fi
+    rm -f "$old" "$new"
+}}
+
+# --- Archives (background with live bottom-corner % progress) -----------------
+cmd extract-smart &{{
+    set -f
+    python3 /etc/lf/scripts/archive.py --lf-id "$id" extract-smart $fx
+}}
+
+cmd extract-here &{{
+    set -f
+    python3 /etc/lf/scripts/archive.py --lf-id "$id" extract-here $fx
+}}
+
+cmd password &{{
+    set -f
+    LF_ARC_PASS="$*" python3 /etc/lf/scripts/archive.py --lf-id "$id" resume-pending
+}}
+
+cmd archive-zip &{{
+    set -f
+    python3 /etc/lf/scripts/archive.py --lf-id "$id" create zip $fx
+}}
+
+cmd archive-tar &{{
+    set -f
+    python3 /etc/lf/scripts/archive.py --lf-id "$id" create tar.zst $fx
+}}
+
+# --- Video GPU Compression (background with live bottom-corner % progress) ----
+cmd compress-video &{{
+    set -f
+    python3 /etc/lf/scripts/compress_video.py --lf-id "$id" $fx
+}}
+
+# --- Fuzzy Jump (fzf / zoxide) ------------------------------------------------
+cmd fzf-jump ${{
+    res=$(fd --hidden --follow --exclude .git 2>/dev/null | fzf --reverse --header="Jump to file/dir" --color="bg:#0f1226,bg+:#1a1f3d,fg:#dfe6fa,fg+:#f0be67,hl:#5ce1e6,hl+:#f0be67,border:#28305c,header:#5ce1e6,pointer:#f0be67,prompt:#f0be67")
+    if [ -n "$res" ]; then
+        if [ -d "$res" ]; then
+            lf -remote "send $id cd \"$res\""
+        else
+            lf -remote "send $id select \"$res\""
+        fi
+    fi
+}}
+
+cmd zoxide-jump ${{
+    if command -v zoxide >/dev/null 2>&1; then
+        res=$(zoxide query -l | fzf --reverse --header="Zoxide jump" --color="bg:#0f1226,bg+:#1a1f3d,fg:#dfe6fa,fg+:#f0be67,hl:#5ce1e6,hl+:#f0be67,border:#28305c,header:#5ce1e6,pointer:#f0be67,prompt:#f0be67")
+        [ -n "$res" ] && lf -remote "send $id cd \"$res\""
+    fi
+}}
+
+# --- Clipboard & Utilities ----------------------------------------------------
+cmd copy-path %{{
+    set -f
+    if command -v wl-copy >/dev/null 2>&1 && [ -n "${WAYLAND_DISPLAY:-}" ]; then
+        printf '%s' "$fx" | wl-copy
+        printf "Copied path to clipboard\n"
+    else
+        printf "Clipboard unavailable in this session\n"
+    fi
+}}
+
+cmd copy-name %{{
+    set -f
+    if command -v wl-copy >/dev/null 2>&1 && [ -n "${WAYLAND_DISPLAY:-}" ]; then
+        basename -a -- $fx | tr '\n' ' ' | sed 's/ $//' | wl-copy
+        printf "Copied filename to clipboard\n"
+    else
+        printf "Clipboard unavailable in this session\n"
+    fi
+}}
+
+cmd pager-preview $LESSOPEN='| /etc/lf/scripts/preview.sh %s 120 40 0 0 preview' less -R "$f"
+
+cmd show-help $/etc/lf/scripts/help.sh
+
+# --- Keybindings --------------------------------------------------------------
+# Navigation & Basics
+map <enter> open
+map o &xdg-open "$f" >/dev/null 2>&1 &
+map e $${EDITOR:-nvim} "$f"
+map i pager-preview
+map w $$SHELL
+map . set hidden!
+map <c-r> reload
+
+# Selection & Clipboard
+map <space> :toggle; down
+map C clear
+map Y copy-path
+map N copy-name
+
+# Create / Rename / Delete
+map a push :mkdir<space>
+map n push :mkfile<space>
+map r rename
+map R bulk-rename
+map D trash
+map <delete> trash
+map <s-delete> delete-perm
+
+# Folder Sizes
+map S calc-dir-exact
+
+# Archives (background with % in bottom corner)
+map x extract-smart
+map X extract-here
+map z archive-zip
+map Z archive-zip
+map T archive-tar
+
+# Video Compression (GPU ffmpeg, background with % in bottom corner)
+map c compress-video
+
+# Search & Jump
+map F fzf-jump
+map J zoxide-jump
+
+# Sort & Info Presets (keep custom sizes on natural sort)
+map sn :set sortby natural; set info custom
+map ss :set sortby size; set info size
+map st :set sortby time; set info time
+map sc :set info custom
+
+# Quick Directories
+map gh cd ~
+map gd cd ~/Downloads
+map gv cd ~/Videos
+map gp cd ~/Pictures
+map gm cd ~/Music
+map go cd ~/Documents
+map gc cd ~/.config
+map gt cd ~/.local/share/Trash/files
+map g/ cd /
+
+# Help (Hotkeys Cheat-sheet)
+map ? show-help
+map <f-1> show-help

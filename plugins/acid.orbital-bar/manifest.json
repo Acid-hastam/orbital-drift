@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "acid.orbital-bar",
+  "name": "Orbital Pixel Bar",
+  "version": "1.0.0",
+  "author": "acid",
+  "description": "Unified retro pixel HUD bar with 6px spacing, bottom gold/slate rail, and 24px pixel cartridges around built-in widgets",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  }
+}

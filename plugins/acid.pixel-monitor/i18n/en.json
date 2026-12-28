@@ -1,0 +1,12 @@
+{
+  "tooltip": "Pixel Monitor — Left: deck · Right: switch RAM/CPU/TMP · Middle: btop",
+  "title": "SYS MONITOR",
+  "tag": "FUEL CELLS",
+  "ram": "RAM",
+  "cpu": "CPU",
+  "tmp": "TMP",
+  "swap": "SWP",
+  "disk": "DSK",
+  "openBtop": "OPEN BTOP",
+  "cycleMode": "CYCLE BAR"
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "acid.system-update",
+  "name": "My Omarchy update",
+  "version": "1.0.0",
+  "author": "Omarchy",
+  "description": "Indicates available Omarchy updates",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "My Omarchy update",
+    "description": "Indicates available Omarchy updates",
+    "category": "System",
+    "allowMultiple": false
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.system-update"
+  }
+}

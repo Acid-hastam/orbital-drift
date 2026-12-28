@@ -1,0 +1,64 @@
+{
+  "general": {
+    "accentColor": "DEFAULT_ACCENT_COLOR",
+    "checkForMillenniumUpdates": true,
+    "checkForPluginAndThemeUpdates": true,
+    "injectCSS": true,
+    "injectJavascript": true,
+    "millenniumUpdateChannel": "stable",
+    "onMillenniumUpdate": 1,
+    "shouldShowThemePluginUpdateNotifications": true
+  },
+  "misc": {
+    "hasShownWelcomeModal": true
+  },
+  "network": {
+    "proxy": "",
+    "proxyPassword": "",
+    "proxyUsername": ""
+  },
+  "notifications": {
+    "showNotifications": true,
+    "showPluginNotifications": true,
+    "showUpdateNotifications": true
+  },
+  "themes": {
+    "activeTheme": "graphite-steam",
+    "allowedScripts": true,
+    "allowedStyles": true,
+    "conditions": {
+      "graphite-steam": {
+        "Corners": "Sharp",
+        "Font": "System",
+        "Game icons for friends": "no",
+        "Header": "Single row",
+        "Hide Add shelf": "no",
+        "Hide URL bar": "yes",
+        "Hide What's New": "no",
+        "Hide scrollbars": "no",
+        "Library view": "Split",
+        "Navigation": "Graphite 2.0",
+        "Open at launch": "Steam",
+        "Start page": "Cockpit",
+        "Startup screen": "yes",
+        "Store & community pages": "yes",
+        "Title bar": "Normal"
+      }
+    },
+    "themeColors": {
+      "graphite-steam": {
+        "--gr-accent": "#f0be67",
+        "--gr-bg": "#0f1226",
+        "--gr-border": "#28305c",
+        "--gr-play": "#f0be67",
+        "--gr-play-text": "#060812",
+        "--gr-surface": "#0a0c1a",
+        "--gr-surface-2": "#141933",
+        "--gr-surface-3": "#1a1f3d",
+        "--gr-text": "#dfe6fa",
+        "--gr-text-2": "#91a0c9",
+        "--gr-text-3": "#6f7ba8"
+      }
+    }
+  }
+}

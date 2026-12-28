@@ -1,0 +1,369 @@
+/**
+ * @name Orbital Drift (Night Voyage)
+ * @author Custom Omarchy Theme
+ * @version 1.0.0
+ * @description Deep-space pixel-retro Discord theme matching Orbital Drift (Hybrid Readable: 0px sharp corners, Terminess headers/badges/code, readable body text & RTL-safe chat).
+ */
+
+:root {
+  /* Orbital Drift (Night Voyage) Palette */
+  --od-accent: #f0be67;
+  --od-accent-hover: #ffd580;
+  --od-accent-active: #d9a44b;
+  --od-accent-deep: #8a5a3c;
+  --od-accent-soft: rgba(240, 190, 103, 0.14);
+  --od-accent-border: rgba(240, 190, 103, 0.65);
+
+  --od-bg-darker: #060812;
+  --od-bg-dark: #0a0c1a;
+  --od-bg: #0f1226;
+  --od-bg-panel: #141933;
+  --od-bg-light: #1a1f3d;
+  --od-selection: #28305c;
+  --od-muted: #485182;
+
+  --od-fg: #dfe6fa;
+  --od-fg-light: #91a0c9;
+  --od-fg-dark: #6f7ba8;
+
+  --od-red: #e06c75;
+  --od-orange: #e08456;
+  --od-yellow: #f0be67;
+  --od-green: #6fd6a7;
+  --od-cyan: #5ce1e6;
+  --od-blue: #6cb4f5;
+  --od-magenta: #b38cd9;
+
+  --od-bright-red: #f2858e;
+  --od-bright-yellow: #ffd580;
+  --od-bright-green: #8cf0c2;
+  --od-bright-cyan: #85f2f7;
+  --od-bright-blue: #91cbff;
+  --od-bright-magenta: #cca9f0;
+
+  /* Hybrid Readable fonts: Terminess for headers & code, Vazirmatn NL for Persian */
+  --od-pixel-font: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+  --font-display: "Terminess Nerd Font", "Vazirmatn NL", sans-serif;
+  --font-code: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+  --font-primary: "gg sans", "Vazirmatn NL", "Noto Sans", sans-serif;
+}
+
+.theme-dark,
+.theme-darker,
+.theme-midnight,
+.theme-amoled,
+.visual-refresh,
+.visual-refresh .theme-dark,
+.visual-refresh .theme-darker,
+.visual-refresh .theme-midnight,
+:root {
+  /* === Modern Discord Visual Refresh Base & Surfaces === */
+  --bg-base-primary: var(--od-bg) !important;
+  --bg-base-secondary: var(--od-bg-dark) !important;
+  --bg-base-tertiary: var(--od-bg-darker) !important;
+  --bg-surface-raised: var(--od-bg-panel) !important;
+  --bg-surface-overlay: var(--od-bg-light) !important;
+  --bg-mod-faint: rgba(40, 48, 92, 0.35) !important;
+  --bg-mod-subtle: rgba(40, 48, 92, 0.62) !important;
+  --bg-mod-strong: var(--od-selection) !important;
+  --bg-backdrop: rgba(6, 8, 18, 0.85) !important;
+  --bg-backdrop-no-opacity: var(--od-bg-darker) !important;
+
+  --background-base-lowest: var(--od-bg-darker) !important;
+  --background-base-lower: var(--od-bg-dark) !important;
+  --background-base-low: var(--od-bg) !important;
+  --background-surface-high: var(--od-bg-panel) !important;
+  --background-surface-higher: var(--od-bg-light) !important;
+  --background-surface-highest: var(--od-selection) !important;
+  --background-mod-faint: rgba(40, 48, 92, 0.35) !important;
+  --background-mod-subtle: rgba(40, 48, 92, 0.62) !important;
+  --background-mod-normal: var(--od-selection) !important;
+  --background-mod-strong: var(--od-muted) !important;
+
+  --chat-background-default: var(--od-bg) !important;
+  --chat-border: var(--od-selection) !important;
+  --chat-input-container-background: var(--od-bg-dark) !important;
+  --custom-channel-members-bg: var(--od-bg-dark) !important;
+  --home-background: var(--od-bg) !important;
+  --modal-background: var(--od-bg-dark) !important;
+  --modal-footer-background: var(--od-bg-darker) !important;
+  --card-primary-bg: var(--od-bg-panel) !important;
+  --card-secondary-bg: var(--od-bg-dark) !important;
+  --input-background: var(--od-bg-darker) !important;
+  --input-border: var(--od-selection) !important;
+  --input-focused-border: var(--od-cyan) !important;
+
+  /* === Legacy Discord Background Variables === */
+  --background-primary: var(--od-bg) !important;
+  --background-secondary: var(--od-bg-dark) !important;
+  --background-secondary-alt: var(--od-bg-darker) !important;
+  --background-tertiary: var(--od-bg-darker) !important;
+  --background-floating: var(--od-bg-dark) !important;
+  --background-nested-floating: var(--od-bg-panel) !important;
+  --background-mobile-primary: var(--od-bg) !important;
+  --background-mobile-secondary: var(--od-bg-dark) !important;
+  --background-accent: var(--od-selection) !important;
+  --background-modifier-hover: rgba(40, 48, 92, 0.55) !important;
+  --background-modifier-active: var(--od-selection) !important;
+  --background-modifier-selected: var(--od-accent-soft) !important;
+  --background-modifier-accent: rgba(40, 48, 92, 0.85) !important;
+  --background-message-hover: rgba(20, 25, 51, 0.72) !important;
+  --background-message-automod: rgba(224, 108, 117, 0.08) !important;
+  --background-message-automod-hover: rgba(224, 108, 117, 0.14) !important;
+  --background-mentioned: rgba(240, 190, 103, 0.11) !important;
+  --background-mentioned-hover: rgba(240, 190, 103, 0.19) !important;
+  --background-code: var(--od-bg-darker) !important;
+  --channeltextarea-background: var(--od-bg-dark) !important;
+  --activity-card-background: var(--od-bg-panel) !important;
+  --textbox-markdown-syntax: var(--od-fg-dark) !important;
+  --deprecated-card-bg: var(--od-bg-panel) !important;
+  --deprecated-card-editable-bg: var(--od-bg-dark) !important;
+  --deprecated-store-bg: var(--od-bg) !important;
+  --deprecated-quickswitcher-input-background: var(--od-bg-darker) !important;
+  --deprecated-text-input-bg: var(--od-bg-darker) !important;
+  --deprecated-text-input-border: var(--od-selection) !important;
+
+  /* === Text & Headers === */
+  --text-strong: var(--od-fg) !important;
+  --text-default: var(--od-fg) !important;
+  --text-normal: var(--od-fg) !important;
+  --text-subtle: var(--od-fg-light) !important;
+  --text-muted: var(--od-fg-dark) !important;
+  --text-link: var(--od-cyan) !important;
+  --text-link-low-saturation: var(--od-blue) !important;
+  --text-brand: var(--od-accent) !important;
+  --text-positive: var(--od-green) !important;
+  --text-warning: var(--od-yellow) !important;
+  --text-danger: var(--od-bright-red) !important;
+
+  --header-primary: var(--od-fg) !important;
+  --header-secondary: var(--od-fg-light) !important;
+  --channels-default: var(--od-fg-dark) !important;
+  --channel-icon: var(--od-fg-dark) !important;
+  --channel-text-area-placeholder: var(--od-fg-dark) !important;
+
+  /* === Icons & Interactive States === */
+  --icon-strong: var(--od-fg) !important;
+  --icon-default: var(--od-fg-light) !important;
+  --icon-subtle: var(--od-fg-dark) !important;
+  --icon-muted: var(--od-fg-dark) !important;
+  --icon-accent: var(--od-accent) !important;
+  --icon-brand: var(--od-accent) !important;
+  --icon-positive: var(--od-green) !important;
+  --icon-warning: var(--od-yellow) !important;
+  --icon-danger: var(--od-bright-red) !important;
+
+  --interactive-normal: var(--od-fg-light) !important;
+  --interactive-hover: var(--od-fg) !important;
+  --interactive-active: var(--od-accent) !important;
+  --interactive-muted: var(--od-muted) !important;
+  --interactive-text-default: var(--od-fg-light) !important;
+  --interactive-text-hover: var(--od-fg) !important;
+  --interactive-text-active: var(--od-accent) !important;
+
+  /* === Borders & Dividers === */
+  --border-subtle: rgba(40, 48, 92, 0.72) !important;
+  --border-normal: var(--od-selection) !important;
+  --border-strong: var(--od-accent-border) !important;
+  --border-faint: rgba(40, 48, 92, 0.35) !important;
+  --app-frame-border: var(--od-selection) !important;
+  --app-frame-background: var(--od-bg-darker) !important;
+
+  /* === Brand / Accent Ramp === */
+  --brand-experiment: var(--od-accent) !important;
+  --brand-experiment-100: var(--od-bright-yellow) !important;
+  --brand-experiment-200: var(--od-bright-yellow) !important;
+  --brand-experiment-300: var(--od-accent-hover) !important;
+  --brand-experiment-400: var(--od-accent) !important;
+  --brand-experiment-500: var(--od-accent) !important;
+  --brand-experiment-530: var(--od-accent-hover) !important;
+  --brand-experiment-560: var(--od-cyan) !important;
+  --brand-experiment-600: var(--od-accent-active) !important;
+  --brand-experiment-630: var(--od-accent-deep) !important;
+  --brand-experiment-660: var(--od-accent-deep) !important;
+  --brand-experiment-700: var(--od-accent-deep) !important;
+  --brand-experiment-800: var(--od-selection) !important;
+  --brand-experiment-900: var(--od-bg-light) !important;
+  --brand-experiment-05a: rgba(240, 190, 103, 0.05) !important;
+  --brand-experiment-10a: rgba(240, 190, 103, 0.1) !important;
+  --brand-experiment-15a: rgba(240, 190, 103, 0.15) !important;
+  --brand-experiment-20a: rgba(240, 190, 103, 0.2) !important;
+  --brand-experiment-25a: rgba(240, 190, 103, 0.25) !important;
+  --brand-experiment-30a: rgba(240, 190, 103, 0.3) !important;
+
+  --brand-100: var(--od-bright-yellow) !important;
+  --brand-200: var(--od-bright-yellow) !important;
+  --brand-260: var(--od-bright-yellow) !important;
+  --brand-300: var(--od-accent-hover) !important;
+  --brand-360: var(--od-accent) !important;
+  --brand-400: var(--od-accent) !important;
+  --brand-430: var(--od-accent) !important;
+  --brand-500: var(--od-accent) !important;
+  --brand-530: var(--od-accent-hover) !important;
+  --brand-560: var(--od-cyan) !important;
+  --brand-600: var(--od-accent-active) !important;
+  --brand-630: var(--od-accent-deep) !important;
+  --brand-660: var(--od-accent-deep) !important;
+  --brand-700: var(--od-accent-deep) !important;
+  --brand-800: var(--od-selection) !important;
+  --brand-900: var(--od-bg-light) !important;
+
+  /* === Mentions & Status === */
+  --mention-background: rgba(92, 225, 230, 0.14) !important;
+  --mention-foreground: var(--od-cyan) !important;
+  --info-warning-foreground: var(--od-yellow) !important;
+  --info-warning-background: rgba(240, 190, 103, 0.1) !important;
+  --info-positive-foreground: var(--od-green) !important;
+  --info-positive-background: rgba(111, 214, 167, 0.1) !important;
+  --info-danger-foreground: var(--od-bright-red) !important;
+  --info-danger-background: rgba(224, 108, 117, 0.1) !important;
+  --info-help-foreground: var(--od-cyan) !important;
+  --info-help-background: rgba(92, 225, 230, 0.1) !important;
+
+  --status-positive: var(--od-green) !important;
+  --status-positive-background: var(--od-green) !important;
+  --status-positive-text: var(--od-bg-darker) !important;
+  --status-warning: var(--od-yellow) !important;
+  --status-warning-background: var(--od-yellow) !important;
+  --status-warning-text: var(--od-bg-darker) !important;
+  --status-danger: var(--od-red) !important;
+  --status-danger-background: var(--od-red) !important;
+  --status-danger-text: var(--od-bg-darker) !important;
+  --status-speaking: var(--od-green) !important;
+  --status-offline: var(--od-fg-dark) !important;
+
+  /* === Controls & Buttons === */
+  --control-brand-foreground: var(--od-accent) !important;
+  --control-brand-foreground-new: var(--od-accent) !important;
+  --button-filled-brand-background: var(--od-accent) !important;
+  --button-filled-brand-background-hover: var(--od-accent-hover) !important;
+  --button-filled-brand-background-active: var(--od-accent-active) !important;
+  --button-filled-brand-text: var(--od-bg-darker) !important;
+  --button-secondary-background: var(--od-selection) !important;
+  --button-secondary-background-hover: var(--od-muted) !important;
+  --button-secondary-background-active: var(--od-bg-light) !important;
+  --button-positive-background: var(--od-green) !important;
+  --button-positive-background-hover: var(--od-bright-green) !important;
+  --button-danger-background: var(--od-red) !important;
+  --button-danger-background-hover: var(--od-bright-red) !important;
+
+  /* === Scrollbars === */
+  --scrollbar-thin-thumb: var(--od-selection) !important;
+  --scrollbar-thin-track: transparent !important;
+  --scrollbar-auto-thumb: var(--od-selection) !important;
+  --scrollbar-auto-track: var(--od-bg-darker) !important;
+  --scrollbar-auto-scrollbar-color-thumb: var(--od-selection) !important;
+  --scrollbar-auto-scrollbar-color-track: var(--od-bg-darker) !important;
+
+  /* === Focus & Elevation === */
+  --focus-primary: var(--od-cyan) !important;
+  --elevation-stroke: 0 0 0 1px rgba(40, 48, 92, 0.9) !important;
+  --elevation-low: 2px 2px 0 rgba(6, 8, 18, 0.85) !important;
+  --elevation-medium: 4px 4px 0 rgba(6, 8, 18, 0.9) !important;
+  --elevation-high: 6px 6px 0 rgba(6, 8, 18, 0.95) !important;
+}
+
+/* Sharp 0px Orbital Drift geometry for cards, modals, buttons, inputs, menus */
+[class*="container_"] button,
+[class*="button_"],
+[class*="modal_"],
+[class*="root_"][role="dialog"],
+[class*="menu_"],
+[class*="item_"][role="menuitem"],
+[class*="scrollableContainer_"],
+[class*="embedFull_"],
+[class*="embed_"],
+[class*="card_"],
+[class*="channel_"] [class*="link_"],
+[class*="wrapper_"][class*="selected_"],
+[class*="input_"],
+[class*="searchBar_"],
+[class*="popout_"],
+[class*="tooltip_"],
+[class*="markup"] code,
+[class*="markup"] pre,
+[class*="reaction_"],
+[class*="role_"] {
+  border-radius: 0px !important;
+}
+
+/* Hybrid fonts: crisp Terminess Nerd Font for headers, channel categories, badges, timestamps & code */
+h1, h2, h3,
+[class*="header_"] [class*="title_"],
+[class*="containerDefault_"] [class*="name_"],
+[class*="membersGroup_"],
+[class*="timestamp_"],
+[class*="badge_"],
+[class*="numberBadge_"],
+[class*="botTag_"],
+[class*="roleName_"],
+[class*="divider_"] [class*="content_"],
+button,
+[role="menuitem"] {
+  font-family: var(--od-pixel-font) !important;
+  letter-spacing: 0.02em;
+}
+
+/* Text selection */
+::selection {
+  background-color: var(--od-selection) !important;
+  color: var(--od-accent) !important;
+}
+
+/* Crisp dark ink on gold primary buttons */
+[class*="lookFilled"][class*="colorBrand"],
+[class*="lookFilled"][class*="colorGreen"],
+[class*="filledBrand"] {
+  background-color: var(--od-accent) !important;
+  color: var(--od-bg-darker) !important;
+  border: 1px solid var(--od-bright-yellow) !important;
+}
+[class*="lookFilled"][class*="colorBrand"]:hover,
+[class*="lookFilled"][class*="colorGreen"]:hover,
+[class*="filledBrand"]:hover {
+  background-color: var(--od-accent-hover) !important;
+}
+
+/* Mention highlight left bar */
+[class*="mentioned"]::before {
+  background-color: var(--od-accent) !important;
+  width: 3px !important;
+}
+
+/* Menus, embeds & popouts with slate/gold framing */
+[class*="menu_"],
+[class*="modal_"][role="dialog"],
+[class*="tooltip_"] {
+  border: 1px solid var(--od-accent) !important;
+  box-shadow: 4px 4px 0 var(--od-bg-darker) !important;
+}
+[class*="embedFull_"] {
+  border: 1px solid var(--od-selection) !important;
+  border-left-width: 3px !important;
+  background-color: var(--od-bg-dark) !important;
+}
+
+/* Code blocks and inline code */
+code,
+pre,
+[class*="markup"] code {
+  background-color: var(--od-bg-darker) !important;
+  border: 1px solid var(--od-selection) !important;
+  color: var(--od-bright-cyan) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+
+/* Switches */
+[role="switch"][aria-checked="true"],
+[class*="checked"][class*="container"] {
+  background-color: var(--od-accent) !important;
+  border-radius: 0px !important;
+}
+[role="switch"][aria-checked="true"] svg path {
+  fill: var(--od-bg-darker) !important;
+}
+
+/* Focus outlines */
+*:focus-visible {
+  outline: 1px solid var(--od-cyan) !important;
+}

@@ -1,0 +1,277 @@
+/* Orbital Drift (Night Voyage) — Hybrid Readable Spotify Theme for Spicetify */
+:root {
+  --od-bg: #0f1226;
+  --od-dark: #0a0c1a;
+  --od-darker: #060812;
+  --od-panel: #141933;
+  --od-light: #1a1f3d;
+  --od-border: #28305c;
+  --od-muted: #485182;
+  --od-fg: #dfe6fa;
+  --od-sub: #91a0c9;
+  --od-accent: #f0be67;
+  --od-accent-bright: #ffd580;
+  --od-cyan: #5ce1e6;
+  --od-mint: #6fd6a7;
+  --od-coral: #e06c75;
+  --od-pixel-font: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+}
+
+/* Sharp 0px geometry across panels, cards, chips, buttons, images, inputs, and menus */
+.Root__main-view,
+.Root__nav-bar,
+.Root__right-sidebar,
+.Root__now-playing-bar,
+.main-card-card,
+.main-cardImage-imageWrapper,
+.main-cardImage-image,
+.main-entityHeader-image,
+.main-trackList-trackListRow,
+.main-playButton-PlayButton,
+.Button-sc-qlcn5g-0,
+.Button-buttonPrimary-small,
+.Button-buttonSecondary-small,
+[data-testid="control-button-playpause"],
+[data-testid="play-button"],
+[data-testid="home-button"],
+[data-testid="global-nav-bar"] a,
+[data-testid="global-nav-bar"] button,
+[data-testid="topbar-content-wrapper"],
+[data-testid="now-playing-widget"] img,
+[class*="encore-text"],
+[class*="Chip"],
+[class*="ButtonInner"],
+[class*="Box-group"],
+[class*="Card"],
+[role="tablist"] button,
+[role="tab"],
+button,
+input,
+[role="menu"],
+[role="menuitem"],
+.x-searchInput-searchInputInput,
+.main-contextMenu-menu,
+.main-dropDown-dropDown,
+.main-yourLibraryX-libraryContainer,
+[class*="main-yourLibraryX-entryPoints"],
+[class*="now-playing-view"] > div,
+[class*="view-homeShortcutsGrid-shortcut"] {
+  border-radius: 0px !important;
+}
+
+/* Sharp gold play/pause control matching Orbital Drift */
+.main-playPauseButton-button,
+[data-testid="control-button-playpause"],
+[data-testid="control-button-playpause"] > span,
+[data-testid="play-button"] > span {
+  border-radius: 0px !important;
+  background-color: var(--od-accent) !important;
+  color: var(--od-darker) !important;
+  border: 1px solid var(--od-accent-bright) !important;
+}
+.main-playPauseButton-button:hover,
+[data-testid="control-button-playpause"]:hover,
+[data-testid="control-button-playpause"]:hover > span,
+[data-testid="play-button"]:hover > span {
+  background-color: var(--od-accent-bright) !important;
+}
+[data-testid="control-button-playpause"] svg,
+[data-testid="play-button"] svg {
+  fill: var(--od-darker) !important;
+  color: var(--od-darker) !important;
+}
+
+/* Active filter chips (All / Music / Podcasts / Audiobooks) */
+[role="checkbox"],
+[role="checkbox"] > span,
+[data-encore-id="chip"],
+[data-encore-id="chip"] > span {
+  border-radius: 0px !important;
+}
+[role="checkbox"][aria-checked="true"],
+[role="checkbox"][aria-checked="true"] > span,
+[class*="Chip"][aria-pressed="true"],
+[class*="Chip"][aria-checked="true"] {
+  background-color: var(--od-accent) !important;
+  color: var(--od-darker) !important;
+  border: 1px solid var(--od-accent-bright) !important;
+  border-radius: 0px !important;
+}
+
+/* Keep top home button & exact shortcut cards in crisp slate frames (avoid matching inner text children) */
+[data-testid="home-button"],
+.view-homeShortcutsGrid-shortcut {
+  background-color: var(--od-panel) !important;
+  border: 1px solid var(--od-border) !important;
+}
+.view-homeShortcutsGrid-shortcut:hover {
+  background-color: var(--od-light) !important;
+  border-color: var(--od-cyan) !important;
+}
+
+/* Note: ensure search box pill is square too */
+[data-testid="search-input"],
+form[role="search"] input,
+form[role="search"] > div {
+  border-radius: 0px !important;
+}
+
+/* Ensure panel inner rounded corners become square */
+.main-yourLibraryX-libraryContainer,
+[class*="main-view-container"],
+.Root__top-container > * {
+  border-radius: 0px !important;
+}
+
+/* Base surfaces with crisp slate frame borders */
+.Root__top-container {
+  background-color: var(--od-darker) !important;
+  gap: 6px !important;
+  padding: 6px !important;
+}
+
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar {
+  background-color: var(--od-bg) !important;
+  border: 1px solid var(--od-border) !important;
+}
+
+.Root__nav-bar {
+  background-color: var(--od-dark) !important;
+}
+
+.Root__now-playing-bar {
+  background-color: var(--od-darker) !important;
+  border-top: 2px solid var(--od-accent) !important;
+  box-shadow: none !important;
+}
+
+/* Top bar */
+.main-topBar-container {
+  border-bottom: 1px solid var(--od-border) !important;
+}
+.main-topBar-background {
+  background-color: var(--od-dark) !important;
+}
+
+/* Hybrid font: Terminess Nerd Font for headers, titles, badges, timestamps & controls */
+h1, h2, h3,
+.main-entityHeader-title,
+.main-shelf-title,
+.main-topBar-historyButtons,
+.main-globalNav-navLink,
+.main-yourLibraryX-header,
+.main-trackList-rowTitleHeader,
+.main-trackList-rowDuration,
+.main-trackList-rowSectionIndex,
+.playback-bar__progress-time-elapsed,
+.main-playbackPositionRemaining,
+[data-testid="playback-position"],
+[data-testid="playback-duration"],
+.Button-sc-qlcn5g-0,
+.main-contextMenu-menuItemButton {
+  font-family: var(--od-pixel-font) !important;
+  letter-spacing: 0.03em;
+}
+
+/* Keep track rows, lyrics, and sidebar names cleanly readable (Vazirmatn NL for Persian, RTL-friendly) */
+.main-trackList-rowTitle,
+.main-trackList-rowSubTitle,
+.main-card-cardMetadata,
+.lyrics-lyrics-contentWrapper {
+  font-family: var(--font-family, "Vazirmatn NL"), "Vazirmatn NL", sans-serif !important;
+}
+
+/* Cards & track rows */
+.main-card-card {
+  background-color: var(--od-panel) !important;
+  border: 1px solid var(--od-border) !important;
+}
+.main-card-card:hover {
+  background-color: var(--od-light) !important;
+  border-color: var(--od-cyan) !important;
+}
+
+.main-trackList-trackListRow:hover {
+  background-color: rgba(40, 48, 92, 0.45) !important;
+}
+.main-trackList-trackListRow.main-trackList-selected,
+.main-trackList-trackListRow[aria-selected="true"] {
+  background-color: var(--od-light) !important;
+  box-shadow: inset 2px 0 0 var(--od-accent) !important;
+}
+.main-trackList-active .main-trackList-rowTitle {
+  color: var(--od-cyan) !important;
+}
+
+/* Progress & volume rails — sharp 0px cyan/gold bars */
+.x-progressBar-progressBarBg,
+.x-progressBar-sliderArea,
+.x-progressBar-fillColor {
+  border-radius: 0px !important;
+}
+.x-progressBar-progressBarBg {
+  background-color: var(--od-light) !important;
+}
+.x-progressBar-fillColor {
+  background-color: var(--od-cyan) !important;
+}
+.progress-bar:hover .x-progressBar-fillColor,
+.volume-bar:hover .x-progressBar-fillColor {
+  background-color: var(--od-accent) !important;
+}
+.x-progressBar-slider {
+  border-radius: 0px !important;
+  background-color: var(--od-accent) !important;
+  width: 8px !important;
+  height: 12px !important;
+}
+
+/* Inputs & search bar */
+.x-searchInput-searchInputInput {
+  background-color: var(--od-darker) !important;
+  border: 1px solid var(--od-border) !important;
+  color: var(--od-fg) !important;
+}
+.x-searchInput-searchInputInput:focus {
+  border-color: var(--od-cyan) !important;
+}
+
+/* Context menus */
+.main-contextMenu-menu {
+  background-color: var(--od-dark) !important;
+  border: 1px solid var(--od-accent) !important;
+  box-shadow: 4px 4px 0 var(--od-darker) !important;
+}
+.main-contextMenu-menuItemButton:hover {
+  background-color: var(--od-light) !important;
+  color: var(--od-accent) !important;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+::-webkit-scrollbar-track {
+  background: var(--od-darker) !important;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--od-border) !important;
+  border-radius: 0px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--od-cyan) !important;
+}
+
+/* Active filter chips & pills */
+.main-chip-chip,
+.ChipInnerComponent-sm-selected,
+[role="checkbox"][aria-checked="true"] > span {
+  border-radius: 0px !important;
+}
+.ChipInnerComponent-sm-selected {
+  background-color: var(--od-accent) !important;
+  color: var(--od-darker) !important;
+}

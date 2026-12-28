@@ -1,0 +1,16 @@
+{
+  "title": "NOW PLAYING",
+  "idle": "NO MEDIA",
+  "idleSub": "Open Spotify, Firefox or mpv",
+  "openSpotify": "OPEN SPOTIFY",
+  "prev": "|<<",
+  "play": "PLAY",
+  "pause": "PAUSE",
+  "next": ">>|",
+  "source": "SRC",
+  "volDown": "-",
+  "volUp": "+",
+  "mute": "MUTE",
+  "muted": "MUTED",
+  "tooltip": "Pixel Music — Left: deck · Right: play/pause · Middle: next · Scroll: volume"
+}

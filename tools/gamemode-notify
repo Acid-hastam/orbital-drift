@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# GameMode start/end hook: minimal theme-matched OSD + power-profiles-daemon sync.
+
+set -euo pipefail
+
+export OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
+
+case "${1:-}" in
+  on)
+    msg="GameMode ON"
+    icon="󰊴"
+    profile="performance"
+    ;;
+  off)
+    msg="GameMode OFF"
+    icon="󰊴"
+    profile="balanced"
+    ;;
+  *)
+    exit 0
+    ;;
+esac
+
+if [[ "${1:-}" == "on" ]]; then
+  ipc_verb="showOn"
+else
+  ipc_verb="showOff"
+fi
+
+if [[ -x "$OMARCHY_PATH/bin/omarchy-shell" ]] && "$OMARCHY_PATH/bin/omarchy-shell" acid.gamemode "$ipc_verb" >/dev/null 2>&1; then
+  :
+elif [[ -x "$OMARCHY_PATH/bin/omarchy-shell" ]]; then
+  "$OMARCHY_PATH/bin/omarchy-shell" -q osd show "{\"icon\":\"$icon\",\"message\":\"$msg\",\"duration\":1800}"
+elif command -v notify-send >/dev/null 2>&1; then
+  notify-send -a "GameMode" -u low -t 2000 -h string:x-canonical-private-synchronous:gamemode "GameMode" "${1^^}"
+fi
+
+if command -v powerprofilesctl >/dev/null 2>&1; then
+  powerprofilesctl set "$profile" >/dev/null 2>&1 || true
+fi

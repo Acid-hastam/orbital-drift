@@ -1,0 +1,405 @@
+/* Orbital Drift (Night Voyage) — Firefox 162 Vertical Tabs Edition (Hybrid Readable) */
+:root {
+  --od-bg: #0f1226;
+  --od-dark: #0a0c1a;
+  --od-darker: #060812;
+  --od-panel: #141933;
+  --od-light: #1a1f3d;
+  --od-border: #28305c;
+  --od-muted: #485182;
+  --od-fg: #dfe6fa;
+  --od-sub: #91a0c9;
+  --od-dim: #6f7ba8;
+  --od-accent: #f0be67;
+  --od-accent-bright: #ffd580;
+  --od-cyan: #5ce1e6;
+  --od-mint: #6fd6a7;
+  --od-coral: #e06c75;
+  --od-pixel-font: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+
+  /* Global Firefox design tokens (pierces shadow roots: sidebar-main, buttons, tabs) */
+  --toolbar-bgcolor: var(--od-dark) !important;
+  --toolbar-color: var(--od-fg) !important;
+  --toolbar-field-background-color: var(--od-darker) !important;
+  --toolbar-field-color: var(--od-fg) !important;
+  --toolbar-field-border-color: var(--od-border) !important;
+  --toolbar-field-focus-background-color: var(--od-darker) !important;
+  --toolbar-field-focus-color: #f4f7ff !important;
+  --toolbar-field-focus-border-color: var(--od-cyan) !important;
+  --lwt-accent-color: var(--od-darker) !important;
+  --lwt-text-color: var(--od-fg) !important;
+  --lwt-sidebar-background-color: var(--od-darker) !important;
+  --lwt-sidebar-text-color: var(--od-fg) !important;
+  --lwt-toolbar-field-background-color: var(--od-darker) !important;
+  --lwt-toolbar-field-color: var(--od-fg) !important;
+  --lwt-toolbar-field-border-color: var(--od-border) !important;
+
+  --toolbox-non-lwt-bgcolor: var(--od-darker) !important;
+  --toolbox-bgcolor: var(--od-darker) !important;
+  --sidebar-background-color: var(--od-darker) !important;
+  --sidebar-text-color: var(--od-fg) !important;
+  --sidebar-border-color: var(--od-border) !important;
+  --chrome-content-separator-color: var(--od-accent) !important;
+  --content-area-shadow: none !important;
+  --tabpanel-background-color: var(--od-bg) !important;
+
+  --tabs-border-color: var(--od-border) !important;
+  --tab-selected-bgcolor: var(--od-panel) !important;
+  --tab-selected-textcolor: var(--od-accent) !important;
+  --tab-hover-background-color: var(--od-light) !important;
+  --tab-outline-color: var(--od-cyan) !important;
+  --tab-selected-shadow: none !important;
+  --tab-icon-overlay-stroke: var(--od-darker) !important;
+
+  --arrowpanel-background: var(--od-dark) !important;
+  --arrowpanel-color: var(--od-fg) !important;
+  --arrowpanel-border-color: var(--od-accent) !important;
+  --panel-background: var(--od-dark) !important;
+  --panel-color: var(--od-fg) !important;
+  --panel-border-color: var(--od-accent) !important;
+
+  --button-bgcolor: var(--od-panel) !important;
+  --button-hover-bgcolor: var(--od-light) !important;
+  --button-active-bgcolor: var(--od-border) !important;
+  --button-background-color: var(--od-panel) !important;
+  --button-background-color-hover: var(--od-light) !important;
+  --button-background-color-active: var(--od-border) !important;
+  --button-background-color-ghost-hover: var(--od-light) !important;
+  --button-background-color-ghost-active: var(--od-border) !important;
+  --button-primary-bgcolor: var(--od-accent) !important;
+  --button-primary-color: var(--od-darker) !important;
+  --button-text-color: var(--od-fg) !important;
+  --toolbarbutton-hover-background: var(--od-light) !important;
+  --toolbarbutton-active-background: var(--od-border) !important;
+  --toolbarbutton-icon-fill: var(--od-sub) !important;
+  --toolbarbutton-icon-fill-attention: var(--od-cyan) !important;
+  --focus-outline-color: var(--od-cyan) !important;
+
+  /* Razor-sharp 0px geometry everywhere in Firefox 162 */
+  --border-radius-xsmall: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --border-radius-circle: 0px !important;
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --urlbar-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --button-border-radius: 0px !important;
+  --input-border-radius: 0px !important;
+  --menu-border-radius: 0px !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --sidebar-box-border-radius: 0px !important;
+  --browser-frame-border-radius: 0px !important;
+}
+
+/* Remove Firefox 162 rounded top-left cutout between vertical sidebar & webpage */
+#main-window,
+#browser,
+#appcontent,
+#tabbrowser-tabbox,
+#tabbrowser-tabpanels,
+.browserSidebarContainer,
+.browserContainer,
+.browserStack,
+#sidebar-main,
+#sidebar-box,
+#sidebar {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+#tabbrowser-tabbox {
+  outline: none !important;
+  border-left: 1px solid var(--od-border) !important;
+  border-top: none !important;
+  margin: 0 !important;
+}
+
+/* Top chrome & navigation bar with signature 2px gold rail */
+#navigator-toolbox {
+  background-color: var(--od-darker) !important;
+  border-bottom: 2px solid var(--od-accent) !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  background-color: var(--od-dark) !important;
+  border: none !important;
+  padding-inline: 4px !important;
+}
+
+#PersonalToolbar {
+  background-color: var(--od-darker) !important;
+  border-top: 1px solid var(--od-border) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+
+/* Crisp toolbar icons with cyan/gold hover */
+#nav-bar .toolbarbutton-1 > .toolbarbutton-icon,
+#nav-bar .toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 0px !important;
+  border: 1px solid transparent !important;
+}
+#nav-bar .toolbarbutton-1:hover:not([disabled]) > .toolbarbutton-icon,
+#nav-bar .toolbarbutton-1:hover:not([disabled]) > .toolbarbutton-badge-stack {
+  background-color: var(--od-light) !important;
+  border-color: var(--od-cyan) !important;
+  fill: var(--od-accent) !important;
+}
+#nav-bar .toolbarbutton-1[open="true"] > .toolbarbutton-icon,
+#nav-bar .toolbarbutton-1[open="true"] > .toolbarbutton-badge-stack,
+#sidebar-button[checked="true"] > .toolbarbutton-icon {
+  background-color: var(--od-panel) !important;
+  border-color: var(--od-accent) !important;
+  fill: var(--od-accent) !important;
+}
+
+/* URL Bar & Search Engine Switcher (Firefox 162 uses both #urlbar-background and .urlbar-background) */
+#urlbar-background,
+.urlbar-background,
+#searchbar {
+  border-radius: 0px !important;
+  background-color: var(--od-darker) !important;
+  border: 1px solid var(--od-border) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#urlbar:hover > :is(#urlbar-background, .urlbar-background) {
+  border-color: var(--od-muted) !important;
+}
+#urlbar[focused="true"] > :is(#urlbar-background, .urlbar-background),
+#urlbar[open="true"] > :is(#urlbar-background, .urlbar-background),
+#urlbar[breakout-extend="true"] > :is(#urlbar-background, .urlbar-background) {
+  border: 1px solid var(--od-cyan) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#urlbar-input-container {
+  border: none !important;
+  outline: none !important;
+}
+#urlbar-input {
+  font-family: var(--od-pixel-font) !important;
+  font-size: 13px !important;
+  color: var(--od-fg) !important;
+}
+#searchmode-switcher-chicklet,
+.searchmode-switcher,
+#urlbar-searchmode-switcher,
+#identity-box,
+#identity-icon-box,
+#identity-permission-box,
+.urlbar-page-action,
+#tracking-protection-icon-container {
+  border-radius: 0px !important;
+}
+#urlbar-searchmode-switcher,
+#searchmode-switcher-chicklet {
+  background-color: var(--od-panel) !important;
+  border: 1px solid var(--od-border) !important;
+  margin-block: 2px !important;
+}
+#urlbar-searchmode-switcher:hover,
+#searchmode-switcher-chicklet:hover {
+  border-color: var(--od-accent) !important;
+  background-color: var(--od-light) !important;
+}
+#urlbar-searchmode-switcher .searchmode-switcher-dropmarker {
+  fill: var(--od-accent) !important;
+}
+
+/* URL bar dropdown results & tip buttons */
+.urlbarView {
+  background-color: var(--od-dark) !important;
+  border-top: 1px solid var(--od-border) !important;
+  margin-inline: 0 !important;
+  width: 100% !important;
+}
+.urlbarView-row {
+  border-radius: 0px !important;
+}
+.urlbarView-row-inner {
+  border-radius: 0px !important;
+  border-left: 2px solid transparent !important;
+}
+.urlbarView-row[selected] > .urlbarView-row-inner,
+.urlbarView-row:hover > .urlbarView-row-inner {
+  background-color: var(--od-light) !important;
+  border-left: 2px solid var(--od-accent) !important;
+  color: var(--od-fg) !important;
+}
+.urlbarView-button {
+  border-radius: 0px !important;
+  background-color: var(--od-accent) !important;
+  color: var(--od-darker) !important;
+  border: 1px solid var(--od-accent-bright) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+.urlbarView-button:hover {
+  background-color: var(--od-accent-bright) !important;
+}
+.urlbarView-url {
+  color: var(--od-cyan) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+.urlbarView-title {
+  color: var(--od-fg) !important;
+}
+.urlbarView-title-separator {
+  color: var(--od-dim) !important;
+}
+
+/* Vertical Tabs Sidebar — Orbital Mission Control Dock */
+#sidebar-main {
+  background-color: var(--od-darker) !important;
+  border-right: 1px solid var(--od-border) !important;
+  padding-inline: 0 !important;
+}
+#vertical-tabs {
+  background-color: var(--od-darker) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-block-margin: 3px !important;
+  --tab-inline-padding: 6px !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+  padding-inline: 4px !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+  border-radius: 0px !important;
+  border: 1px solid transparent !important;
+  border-left: 3px solid transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover:not([selected]) .tab-background {
+  background-color: var(--od-light) !important;
+  border-color: var(--od-border) !important;
+  border-left: 3px solid var(--od-cyan) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-background {
+  background-color: var(--od-panel) !important;
+  border-color: var(--od-border) !important;
+  border-left: 3px solid var(--od-accent) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] .tab-label {
+  color: var(--od-accent) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tab-close-button:hover {
+  background-color: var(--od-coral) !important;
+  color: var(--od-darker) !important;
+  fill: var(--od-darker) !important;
+  border-radius: 0px !important;
+}
+
+/* Vertical New Tab button (+) */
+#vertical-tabs-newtab-button,
+#tabs-newtab-button {
+  border-radius: 0px !important;
+  border: 1px solid transparent !important;
+  color: var(--od-sub) !important;
+  fill: var(--od-sub) !important;
+}
+#vertical-tabs-newtab-button:hover,
+#tabs-newtab-button:hover {
+  background-color: var(--od-panel) !important;
+  border-color: var(--od-cyan) !important;
+  color: var(--od-accent) !important;
+  fill: var(--od-accent) !important;
+}
+
+/* Horizontal tabs fallback (if user ever turns vertical tabs off) */
+#TabsToolbar {
+  background-color: var(--od-darker) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab .tab-background {
+  border-radius: 0px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+}
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab[selected] .tab-background {
+  background-color: var(--od-panel) !important;
+  border-color: var(--od-border) !important;
+  border-top: 2px solid var(--od-accent) !important;
+}
+
+/* Expandable side panel (bookmarks/history/AI/passwords) */
+#sidebar-box {
+  background-color: var(--od-dark) !important;
+  border-right: 1px solid var(--od-border) !important;
+}
+#sidebar-header {
+  background-color: var(--od-darker) !important;
+  border-bottom: 1px solid var(--od-border) !important;
+  font-family: var(--od-pixel-font) !important;
+  color: var(--od-accent) !important;
+}
+#sidebar-splitter {
+  background-color: var(--od-border) !important;
+  width: 1px !important;
+  border: none !important;
+}
+
+/* Bottom-left HUD status tooltip */
+#statuspanel-label {
+  background-color: var(--od-darker) !important;
+  color: var(--od-fg) !important;
+  border: 1px solid var(--od-border) !important;
+  border-left: 3px solid var(--od-cyan) !important;
+  border-radius: 0px !important;
+  font-family: var(--od-pixel-font) !important;
+  font-size: 11px !important;
+  padding: 3px 8px !important;
+  box-shadow: 3px 3px 0 #060812 !important;
+}
+
+/* Find bar (Ctrl+F) */
+findbar {
+  background-color: var(--od-dark) !important;
+  border-top: 2px solid var(--od-border) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+.findbar-textbox {
+  background-color: var(--od-darker) !important;
+  border: 1px solid var(--od-border) !important;
+  color: var(--od-fg) !important;
+  border-radius: 0px !important;
+}
+.findbar-textbox:focus {
+  border-color: var(--od-cyan) !important;
+}
+
+/* Popups, context menus, hamburger menu & tooltips */
+menupopup,
+panel,
+.panel-arrowcontent,
+tooltip {
+  border-radius: 0px !important;
+  --panel-background: var(--od-dark) !important;
+  --panel-color: var(--od-fg) !important;
+  --panel-border-color: var(--od-accent) !important;
+  --panel-shadow: 4px 4px 0 #060812 !important;
+}
+menupopup,
+tooltip {
+  background-color: var(--od-dark) !important;
+  color: var(--od-fg) !important;
+  border: 1px solid var(--od-accent) !important;
+  font-family: var(--od-pixel-font) !important;
+}
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"],
+toolbarbutton.subviewbutton:hover {
+  background-color: var(--od-light) !important;
+  color: var(--od-accent) !important;
+  border-radius: 0px !important;
+}
+menuseparator,
+toolbarseparator {
+  border-color: var(--od-border) !important;
+}

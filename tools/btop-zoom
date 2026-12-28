@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+delta="${1:-0.5}"
+runtime="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+
+read -r pid < <(hyprctl activewindow -j | jq -r '(.pid // "" | tostring)')
+[[ -n "$pid" ]] || exit 0
+
+sock=""
+for candidate in "$runtime"/Alacritty-*-"$pid".sock; do
+  if [[ -S "$candidate" ]]; then
+    sock="$candidate"
+    break
+  fi
+done
+[[ -n "$sock" ]] || exit 0
+
+new_size=$(alacritty msg -s "$sock" get-config | jq -r --argjson d "$delta" '
+  ((.font.size + $d) * 10 | round / 10)
+  | if . < 5 then 5 elif . > 24 then 24 else . end
+')
+[[ -n "$new_size" ]] || exit 0
+
+exec alacritty msg -s "$sock" config "font.size=$new_size"

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "com.codazzel.input-osd",
+  "name": "Input Method Indicator",
+  "version": "1.0.0",
+  "author": "Codazzel (codazzel.com)",
+  "license": "MIT",
+  "homepage": "https://codazzel.com",
+  "description": "Centered on-screen indicator with tactile keycap graphics and layout cycle strip for Hyprland keyboard layouts and Fcitx5 input methods",
+  "kinds": ["service"],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}

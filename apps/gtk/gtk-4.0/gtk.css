@@ -1,0 +1,102 @@
+/* Orbital Drift (Night Voyage) — GTK 4 / libadwaita Override (Document Viewer, Disks, etc.) */
+@define-color window_bg_color #0f1226;
+@define-color window_fg_color #dfe6fa;
+@define-color view_bg_color #0a0c1a;
+@define-color view_fg_color #dfe6fa;
+@define-color headerbar_bg_color #0a0c1a;
+@define-color headerbar_fg_color #dfe6fa;
+@define-color headerbar_border_color #28305c;
+@define-color headerbar_backdrop_color #060812;
+@define-color headerbar_shade_color #060812;
+@define-color card_bg_color #141933;
+@define-color card_fg_color #dfe6fa;
+@define-color dialog_bg_color #0f1226;
+@define-color dialog_fg_color #dfe6fa;
+@define-color popover_bg_color #0a0c1a;
+@define-color popover_fg_color #dfe6fa;
+@define-color sidebar_bg_color #0a0c1a;
+@define-color sidebar_fg_color #dfe6fa;
+@define-color sidebar_backdrop_color #060812;
+@define-color sidebar_border_color #28305c;
+@define-color accent_color #f0be67;
+@define-color accent_bg_color #f0be67;
+@define-color accent_fg_color #060812;
+@define-color destructive_color #e06c75;
+@define-color destructive_bg_color #e06c75;
+@define-color destructive_fg_color #060812;
+@define-color success_color #6fd6a7;
+@define-color success_bg_color #6fd6a7;
+@define-color success_fg_color #060812;
+@define-color warning_color #f0be67;
+@define-color warning_bg_color #f0be67;
+@define-color warning_fg_color #060812;
+@define-color error_color #e06c75;
+@define-color error_bg_color #e06c75;
+@define-color error_fg_color #060812;
+
+:root {
+  --accent-color: #f0be67;
+  --accent-bg-color: #f0be67;
+  --accent-fg-color: #060812;
+  --window-bg-color: #0f1226;
+  --window-fg-color: #dfe6fa;
+  --view-bg-color: #0a0c1a;
+  --view-fg-color: #dfe6fa;
+  --headerbar-bg-color: #0a0c1a;
+  --headerbar-fg-color: #dfe6fa;
+  --headerbar-border-color: #28305c;
+  --sidebar-bg-color: #0a0c1a;
+  --sidebar-fg-color: #dfe6fa;
+  --sidebar-border-color: #28305c;
+  --card-bg-color: #141933;
+  --card-fg-color: #dfe6fa;
+  --dialog-bg-color: #0f1226;
+  --dialog-fg-color: #dfe6fa;
+  --popover-bg-color: #0a0c1a;
+  --popover-fg-color: #dfe6fa;
+  --border-radius: 0px;
+}
+
+window,
+headerbar,
+button,
+entry,
+popover contents,
+.card,
+.boxed-list,
+.boxed-list > row,
+scrollbar slider,
+switch,
+switch slider,
+tabbar tab,
+modelbutton {
+  border-radius: 0px;
+}
+
+headerbar {
+  border-bottom: 2px solid #28305c;
+  box-shadow: none;
+}
+
+popover contents {
+  border: 1px solid #f0be67;
+}
+
+entry:focus-within {
+  outline: 1px solid #5ce1e6;
+}
+
+button,
+headerbar .title,
+tabbar tab,
+popover modelbutton {
+  font-family: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+}
+
+scrollbar slider {
+  background-color: #28305c;
+}
+
+scrollbar slider:hover {
+  background-color: #5ce1e6;
+}

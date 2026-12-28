@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "oma.nearby",
+  "name": "Nearby",
+  "version": "1.2.16",
+  "minHelperVersion": "1.2.9",
+  "author": "jfg96",
+  "description": "Native nearby sharing compatible with the LocalSend protocol",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Nearby",
+    "description": "Send and receive with nearby devices",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

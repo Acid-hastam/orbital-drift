@@ -1,0 +1,29 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Python / build artifacts
+__pycache__/
+*.pyc
+*.pyo
+backend/target/
+
+# Temp / backups / logs
+*.bak*
+*.tmp*
+*.log
+*.log.[0-9]*
+*.lock
+*.sock
+
+# Secrets / credentials (never commit)
+*.key
+*.pem
+.env
+*secret*
+*credential*
+prefs.js
+user.js

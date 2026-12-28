@@ -1,0 +1,33 @@
+add_newline = true
+command_timeout = 200
+format = "[■](bold #f0be67) [$directory$git_branch$git_status]($style)$character"
+
+[character]
+error_symbol = "[!](#e06c75) "
+success_symbol = "[_](bold #5ce1e6) "
+
+[directory]
+truncation_length = 2
+truncation_symbol = ".../"
+style = "bold #6cb4f5"
+repo_root_style = "bold #f0be67"
+repo_root_format = "[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+format = "[\\[](bold #485182)[$branch]($style)[\\]](bold #485182) "
+style = "#b38cd9"
+
+[git_status]
+format     = '[$all_status]($style)'
+style      = "#5ce1e6"
+ahead      = "+${count} "
+diverged   = "<>${ahead_count}/${behind_count} "
+behind     = "-${count} "
+conflicted = "! "
+up_to_date = ""
+untracked  = "? "
+modified   = "* "
+stashed    = ""
+staged     = ""
+renamed    = ""
+deleted    = ""

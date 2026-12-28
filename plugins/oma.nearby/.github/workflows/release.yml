@@ -1,0 +1,131 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  attestations: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the tagged source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87
+        with:
+          toolchain: 1.97.1
+          components: rustfmt, clippy
+
+      - name: Verify plugin and helper references
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(jq -r '.version' manifest.json)" == "$version" ]]
+          grep -Fqx "## $version" CHANGELOG.md
+          [[ "$(git rev-list -n 1 "$GITHUB_REF_NAME")" == "$GITHUB_SHA" ]]
+          helper_version=$(awk -F= '$1 == "NEARBY_HELPER_TAG" {sub(/^helper-v/, "", $2); print $2}' helper-release.env)
+          helper_source=$(awk -F= '$1 == "NEARBY_HELPER_SOURCE_SHA" {print $2}' helper-release.env)
+          cargo_version=$(cargo metadata --no-deps --format-version 1 --manifest-path backend/Cargo.toml | jq -r '.packages[0].version')
+          [[ "$cargo_version" == "$helper_version" ]]
+          [[ "$(jq -r '.minHelperVersion' manifest.json)" == "$helper_version" ]]
+          git diff --quiet "$helper_source" -- backend
+
+      - name: Test frontend model
+        run: node tests/model.test.js && node tests/panel-state.test.js && node tests/service-state.test.js
+
+      - name: Test helper distribution
+        run: bash tests/launcher.test.sh && bash tests/helper-repair.test.sh
+
+      - name: Test received file copy, preview, show in folder and clipboard picture
+        run: bash tests/copy-file.test.sh && bash tests/preview-image.test.sh && bash tests/clipboard-image.test.sh && bash tests/show-file.test.sh
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path backend/Cargo.toml --all -- --check
+
+      - name: Lint Nearby helper
+        run: cargo clippy --all-targets --locked --manifest-path backend/Cargo.toml -- -D warnings
+
+      - name: Test Nearby helper
+        run: cargo test --locked --manifest-path backend/Cargo.toml
+
+      - name: Test vendored localsend-rs
+        run: cargo test --locked --manifest-path backend/vendor/localsend-rs/Cargo.toml --features https
+
+      - name: Prefetch and verify referenced helper
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XDG_DATA_HOME: ${{ github.workspace }}/verify-data
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin/nearby-helper-launcher --prefetch
+          tag=$(awk -F= '$1 == "NEARBY_HELPER_TAG" {print $2}' helper-release.env)
+          asset=$(awk -F= '$1 == "NEARBY_HELPER_ASSET" {print $2}' helper-release.env)
+          size=$(awk -F= '$1 == "NEARBY_HELPER_SIZE" {print $2}' helper-release.env)
+          sha=$(awk -F= '$1 == "NEARBY_HELPER_SHA256" {print $2}' helper-release.env)
+          source_sha=$(awk -F= '$1 == "NEARBY_HELPER_SOURCE_SHA" {print $2}' helper-release.env)
+          workflow=$(awk -F= '$1 == "NEARBY_HELPER_RELEASE_WORKFLOW" {print $2}' helper-release.env)
+          helper="$XDG_DATA_HOME/omarchy-nearby/helpers/$tag/$asset"
+          [[ "$(stat -c %s -- "$helper")" == "$size" ]]
+          [[ "$(sha256sum "$helper" | cut -d' ' -f1)" == "$sha" ]]
+          gh attestation verify "$helper" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$workflow" \
+            --source-digest "$source_sha" \
+            --source-ref "refs/tags/$tag" \
+            --deny-self-hosted-runners
+
+      - name: Verify referenced aarch64 helper
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset=$(awk -F= '$1 == "NEARBY_HELPER_AARCH64_ASSET" {print $2}' helper-release.env)
+          if [[ -z "$asset" ]]; then
+            echo "helper-release.env references no aarch64 helper"
+            exit 0
+          fi
+          tag=$(awk -F= '$1 == "NEARBY_HELPER_TAG" {print $2}' helper-release.env)
+          size=$(awk -F= '$1 == "NEARBY_HELPER_AARCH64_SIZE" {print $2}' helper-release.env)
+          sha=$(awk -F= '$1 == "NEARBY_HELPER_AARCH64_SHA256" {print $2}' helper-release.env)
+          source_sha=$(awk -F= '$1 == "NEARBY_HELPER_SOURCE_SHA" {print $2}' helper-release.env)
+          workflow=$(awk -F= '$1 == "NEARBY_HELPER_RELEASE_WORKFLOW" {print $2}' helper-release.env)
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir verify-aarch64
+          helper="verify-aarch64/$asset"
+          [[ "$(stat -c %s -- "$helper")" == "$size" ]]
+          [[ "$(sha256sum "$helper" | cut -d' ' -f1)" == "$sha" ]]
+          gh attestation verify "$helper" \
+            --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "$workflow" \
+            --source-digest "$source_sha" \
+            --source-ref "refs/tags/$tag" \
+            --deny-self-hosted-runners
+
+      - name: Install license generator
+        run: cargo install cargo-about --locked --version 0.9.1 --features cli
+
+      - name: Assemble plugin release
+        run: |
+          mkdir -p dist
+          cargo about generate --manifest-path backend/Cargo.toml about.hbs > dist/THIRD_PARTY_LICENSES.html
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          dist/THIRD_PARTY_LICENSES.html
+          --verify-tag
+          --generate-notes
+          --title "$GITHUB_REF_NAME"

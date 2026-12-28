@@ -1,0 +1,604 @@
+/* Orbital Drift (Night Voyage) — Animated Deep-Space Firefox Home & New Tab */
+@-moz-document url-prefix("about:"), url("about:home"), url("about:newtab"), url("about:blank") {
+  :root {
+    --newtab-background-color: #060812 !important;
+    --newtab-background-color-secondary: rgba(14, 18, 38, 0.86) !important;
+    --newtab-text-primary-color: #dfe6fa !important;
+    --newtab-text-secondary-color: #91a0c9 !important;
+    --newtab-primary-action-background: #f0be67 !important;
+    --newtab-primary-action-background-dimmed: #28305c !important;
+    --newtab-element-hover-color: #1a1f3d !important;
+    --newtab-background-card: rgba(14, 18, 38, 0.82) !important;
+    --newtab-button-static-hover-background: #1a1f3d !important;
+    --newtab-border-color: #28305c !important;
+    --in-content-page-background: #080b1c !important;
+    --in-content-page-color: #dfe6fa !important;
+    --in-content-box-background: rgba(14, 18, 38, 0.88) !important;
+    --in-content-box-border-color: #28305c !important;
+    --in-content-border-color: #28305c !important;
+    --in-content-primary-button-background: #f0be67 !important;
+    --in-content-primary-button-background-hover: #ffd580 !important;
+    --in-content-primary-button-text-color: #060812 !important;
+    --in-content-accent-color: #5ce1e6 !important;
+    --in-content-accent-color-active: #f0be67 !important;
+    --in-content-focus-outline-color: #5ce1e6 !important;
+    --color-accent-primary: #f0be67 !important;
+    --color-accent-primary-hover: #ffd580 !important;
+    --color-accent-primary-active: #d9a44b !important;
+    --button-border-radius: 0px !important;
+    --button-background-color-primary: #f0be67 !important;
+    --button-background-color-primary-hover: #ffd580 !important;
+    --button-text-color-primary: #060812 !important;
+    --button-background-color: rgba(14, 18, 38, 0.86) !important;
+    --button-background-color-hover: #1a1f3d !important;
+    --button-text-color: #dfe6fa !important;
+    --border-radius-xsmall: 0px !important;
+    --border-radius-small: 0px !important;
+    --border-radius-medium: 0px !important;
+    --border-radius-large: 0px !important;
+    --border-radius-circle: 0px !important;
+  }
+
+  /* ----- Space Keyframe Animations (GPU-composited transform/opacity) ----- */
+  @keyframes od-nebula-breathe {
+    0%, 100% { background-position: 0% 0%, 100% 20%, 50% 100%, 0% 0%; }
+    50%      { background-position: 6% 4%, 92% 14%, 56% 96%, 0% 0%; }
+  }
+
+  @keyframes od-stars-drift-a {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0.72; }
+    50%  { transform: translate3d(-18px, -22px, 0); opacity: 1.0; }
+    100% { transform: translate3d(-36px, -44px, 0); opacity: 0.72; }
+  }
+
+  @keyframes od-stars-drift-b {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0.5; }
+    40%  { opacity: 0.95; }
+    75%  { opacity: 0.42; }
+    100% { transform: translate3d(24px, -30px, 0); opacity: 0.5; }
+  }
+
+  @keyframes od-planet-float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-14deg); }
+    50%      { transform: translate3d(0, -10px, 0) rotate(-12deg); }
+  }
+
+  @keyframes od-moon-orbit {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(8px, -6px, 0); }
+  }
+
+  @keyframes od-meteor-cyan {
+    0%   { transform: translate3d(-180px, -90px, 0) rotate(24deg); opacity: 0; }
+    3%   { opacity: 1; }
+    14%  { transform: translate3d(135vw, 56vh, 0) rotate(24deg); opacity: 0; }
+    100% { transform: translate3d(135vw, 56vh, 0) rotate(24deg); opacity: 0; }
+  }
+
+  @keyframes od-meteor-gold {
+    0%   { transform: translate3d(125vw, -60px, 0) rotate(154deg); opacity: 0; }
+    3%   { opacity: 0.95; }
+    13%  { transform: translate3d(-260px, 64vh, 0) rotate(154deg); opacity: 0; }
+    100% { transform: translate3d(-260px, 64vh, 0) rotate(154deg); opacity: 0; }
+  }
+
+  @keyframes od-reticle-pulse {
+    0%, 100% { opacity: 0.65; }
+    50%      { opacity: 1.0; }
+  }
+
+  @keyframes od-beacon-blink {
+    0%, 49%  { opacity: 1; }
+    50%, 100% { opacity: 0.25; }
+  }
+
+  /* ----- Deep-Space Cosmic Nebula Backdrop ----- */
+  body {
+    position: relative !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    background-color: #060812 !important;
+    background-image:
+      radial-gradient(ellipse 58% 46% at 14% 18%, rgba(74, 42, 138, 0.36) 0%, transparent 72%),
+      radial-gradient(ellipse 52% 44% at 86% 24%, rgba(28, 120, 148, 0.26) 0%, transparent 72%),
+      radial-gradient(ellipse 68% 42% at 52% 96%, rgba(168, 118, 42, 0.22) 0%, transparent 70%),
+      linear-gradient(180deg, #050711 0%, #0b0e24 45%, #11132e 78%, #070916 100%) !important;
+    background-attachment: fixed !important;
+    background-size: 115% 115%, 115% 115%, 115% 115%, 100% 100% !important;
+    color: #dfe6fa !important;
+    animation: od-nebula-breathe 26s ease-in-out infinite !important;
+  }
+
+  /* Layered twinkling parallax pixel starfields */
+  body::before,
+  body::after {
+    content: "" !important;
+    position: fixed !important;
+    inset: -60px !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  body::before {
+    background-image:
+      radial-gradient(1px 1px at 22px 34px, #dfe6fa 100%, transparent 0),
+      radial-gradient(1px 1px at 96px 128px, #5ce1e6 100%, transparent 0),
+      radial-gradient(2px 2px at 178px 66px, #f0be67 100%, transparent 0),
+      radial-gradient(1px 1px at 240px 180px, #dfe6fa 100%, transparent 0),
+      radial-gradient(1px 1px at 312px 92px, #b38cd9 100%, transparent 0),
+      radial-gradient(2px 2px at 56px 210px, #85f2f7 100%, transparent 0),
+      radial-gradient(1px 1px at 144px 258px, #ffffff 100%, transparent 0),
+      radial-gradient(1px 1px at 286px 236px, #ffd580 100%, transparent 0) !important;
+    background-size: 340px 280px !important;
+    animation: od-stars-drift-a 18s linear infinite !important;
+  }
+
+  body::after {
+    background-image:
+      radial-gradient(2px 2px at 42px 58px, #f0be67 100%, transparent 0),
+      radial-gradient(1px 1px at 136px 24px, #dfe6fa 100%, transparent 0),
+      radial-gradient(2px 2px at 218px 144px, #5ce1e6 100%, transparent 0),
+      radial-gradient(1px 1px at 296px 88px, #6fd6a7 100%, transparent 0),
+      radial-gradient(3px 3px at 368px 206px, rgba(255, 213, 128, 0.85) 100%, transparent 0),
+      radial-gradient(2px 2px at 104px 248px, #cca9f0 100%, transparent 0),
+      radial-gradient(1px 1px at 420px 120px, #dfe6fa 100%, transparent 0) !important;
+    background-size: 460px 310px !important;
+    animation: od-stars-drift-b 14s linear infinite !important;
+  }
+
+  /* Keep main newtab UI floating cleanly above animated space */
+  #root,
+  .outer-wrapper,
+  main,
+  .body-wrapper {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  @keyframes od-ring-float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(0, -10px, 0); }
+  }
+
+  /* Pure-CSS pixel-art ringed planet floating in upper-left sky */
+  .search-wrapper::after {
+    content: "" !important;
+    position: fixed !important;
+    top: 76px !important;
+    left: 68px !important;
+    width: 170px !important;
+    height: 130px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='26' shape-rendering='crispEdges'%3E%3Crect x='13' y='6' width='8' height='2' fill='%23f0be67'/%3E%3Crect x='11' y='8' width='12' height='2' fill='%23ffd580'/%3E%3Crect x='10' y='10' width='14' height='2' fill='%23c9863a'/%3E%3Crect x='9' y='12' width='16' height='3' fill='%235a3d7a'/%3E%3Crect x='10' y='15' width='14' height='2' fill='%232e2452'/%3E%3Crect x='11' y='17' width='12' height='2' fill='%23161838'/%3E%3Crect x='13' y='19' width='8' height='2' fill='%230c0f26'/%3E%3Crect x='2' y='16' width='5' height='1' fill='%235ce1e6'/%3E%3Crect x='6' y='15' width='6' height='1' fill='%235ce1e6'/%3E%3Crect x='10' y='14' width='14' height='1' fill='%23f0be67'/%3E%3Crect x='22' y='13' width='6' height='1' fill='%23f0be67'/%3E%3Crect x='27' y='12' width='5' height='1' fill='%235ce1e6'/%3E%3Crect x='4' y='17' width='8' height='1' fill='%23f0be67'/%3E%3Crect x='26' y='11' width='4' height='1' fill='%23ffd580'/%3E%3Crect x='13' y='10' width='3' height='1' fill='%23ffd580'/%3E%3Crect x='26' y='5' width='1' height='1' fill='%235ce1e6'/%3E%3Crect x='5' y='7' width='1' height='1' fill='%23ffd580'/%3E%3Crect x='29' y='19' width='1' height='1' fill='%236fd6a7'/%3E%3C/svg%3E") !important;
+    background-size: 170px 130px !important;
+    background-repeat: no-repeat !important;
+    image-rendering: pixelated !important;
+    filter: drop-shadow(0 0 18px rgba(240, 190, 103, 0.25)) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    animation: od-ring-float 8.5s ease-in-out infinite !important;
+  }
+
+  /* Pure-CSS pixel spaceship/voyager probe drifting gently on right horizon */
+  .top-sites-list::after {
+    content: "" !important;
+    position: fixed !important;
+    bottom: 86px !important;
+    right: 92px !important;
+    width: 96px !important;
+    height: 60px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' shape-rendering='crispEdges'%3E%3Crect x='0' y='4' width='2' height='2' fill='%235ce1e6'/%3E%3Crect x='2' y='3' width='2' height='4' fill='%23f0be67'/%3E%3Crect x='4' y='2' width='6' height='6' fill='%23dfe6fa'/%3E%3Crect x='6' y='0' width='2' height='2' fill='%2391a0c9'/%3E%3Crect x='6' y='8' width='2' height='2' fill='%2391a0c9'/%3E%3Crect x='8' y='4' width='2' height='2' fill='%235ce1e6'/%3E%3Crect x='10' y='3' width='4' height='4' fill='%23f0be67'/%3E%3Crect x='14' y='4' width='2' height='2' fill='%23ffd580'/%3E%3C/svg%3E") !important;
+    background-size: 96px 60px !important;
+    background-repeat: no-repeat !important;
+    image-rendering: pixelated !important;
+    filter: drop-shadow(0 0 12px rgba(92, 225, 230, 0.35)) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    animation: od-moon-orbit 7s ease-in-out infinite !important;
+  }
+
+  .outer-wrapper::before {
+    content: none !important;
+  }
+
+  .outer-wrapper::after {
+    /* Crisp cyan shooting star streaking diagonally across the sky */
+    content: "" !important;
+    position: fixed !important;
+    top: 120px !important;
+    left: 0 !important;
+    width: 170px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent 0%, rgba(92, 225, 230, 0.35) 55%, #5ce1e6 88%, #f4f7ff 100%) !important;
+    box-shadow: 0 0 8px rgba(92, 225, 230, 0.75) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    animation: od-meteor-cyan 7.5s linear infinite !important;
+  }
+
+  main::before {
+    /* Second gold shooting star on opposite staggered trajectory */
+    content: "" !important;
+    position: fixed !important;
+    top: 60px !important;
+    left: 0 !important;
+    width: 140px !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent 0%, rgba(240, 190, 103, 0.35) 55%, #f0be67 90%, #fff7db 100%) !important;
+    box-shadow: 0 0 8px rgba(240, 190, 103, 0.7) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    animation: od-meteor-gold 11s linear 3.2s infinite !important;
+  }
+
+  main::after {
+    /* Cratered pixel moon hovering near bottom-left horizon */
+    content: "" !important;
+    position: fixed !important;
+    bottom: 64px !important;
+    left: 118px !important;
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 50% !important;
+    background:
+      radial-gradient(circle at 28% 36%, rgba(111, 123, 168, 0.45) 0 14%, transparent 15%),
+      radial-gradient(circle at 64% 62%, rgba(72, 81, 130, 0.45) 0 18%, transparent 19%),
+      radial-gradient(circle at 58% 28%, rgba(145, 160, 201, 0.3) 0 9%, transparent 10%),
+      radial-gradient(circle at 32% 28%, #e8eeff 0%, #9faad0 48%, #2e365e 88%, #0f1226 100%) !important;
+    border: 2px solid rgba(92, 225, 230, 0.38) !important;
+    box-shadow:
+      0 0 22px rgba(92, 225, 230, 0.16),
+      inset -8px -6px 0 rgba(6, 8, 18, 0.55) !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    animation: od-moon-orbit 12s ease-in-out infinite !important;
+  }
+
+  /* Single-line centered Orbital Drift header floating above the search deck */
+  .search-wrapper {
+    position: relative !important;
+    z-index: 4 !important;
+    padding-top: 34px !important;
+  }
+
+  .search-wrapper::before {
+    content: "◆ ORBITAL DRIFT  //  NIGHT VOYAGE" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    font-family: "Terminess Nerd Font", "Vazirmatn NL", monospace !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 3px !important;
+    color: #f0be67 !important;
+    text-shadow: 0 0 12px rgba(240, 190, 103, 0.45), 2px 2px 0 #060812 !important;
+    animation: od-reticle-pulse 3.4s ease-in-out infinite !important;
+  }
+
+  /* Gentle cosmic glow & bob on the Firefox emblem */
+  .logo-and-wordmark .logo {
+    filter: drop-shadow(0 0 22px rgba(240, 190, 103, 0.42)) drop-shadow(0 0 12px rgba(92, 225, 230, 0.32)) !important;
+    animation: od-ring-float 7s ease-in-out infinite !important;
+  }
+
+  /* Sharp 0px geometry everywhere */
+  .search-wrapper .search-handoff-button,
+  .search-inner-wrapper,
+  .top-site-outer .tile,
+  .top-site-outer .icon-wrapper,
+  .top-site-outer .top-site-inner > a,
+  .card-outer,
+  .card,
+  .context-menu,
+  .context-menu-button,
+  .personalize-button,
+  .icon-settings,
+  .promo-cta,
+  .badge,
+  .section-collapse-btn,
+  .widget-card,
+  [class*="privacy"],
+  [class*="customize"],
+  [class*="promo"],
+  button,
+  input,
+  select {
+    border-radius: 0px !important;
+  }
+
+  /* Hide Firefox's noisy "NEW" pill glow or make it crisp pixel mint */
+  .badge,
+  [class*="new-badge"] {
+    background-color: #060812 !important;
+    color: #6fd6a7 !important;
+    border: 1px solid #6fd6a7 !important;
+    border-radius: 0px !important;
+    font-family: "Terminess Nerd Font", monospace !important;
+  }
+
+  /* Fonts: Terminess Nerd Font for HUD/titles/buttons, Vazirmatn NL for Persian */
+  h1, h2, h3, .section-title, .top-site-outer .title, .badge, button {
+    font-family: "Terminess Nerd Font", "Vazirmatn NL", monospace !important;
+  }
+
+  /* Command-deck search bar with crisp gold/cyan corner reticle brackets */
+  .search-inner-wrapper {
+    position: relative !important;
+    padding: 0 !important;
+    background-color: rgba(6, 8, 18, 0.88) !important;
+    background-image:
+      linear-gradient(#f0be67, #f0be67),
+      linear-gradient(#f0be67, #f0be67),
+      linear-gradient(#f0be67, #f0be67),
+      linear-gradient(#f0be67, #f0be67),
+      linear-gradient(#5ce1e6, #5ce1e6),
+      linear-gradient(#5ce1e6, #5ce1e6),
+      linear-gradient(#5ce1e6, #5ce1e6),
+      linear-gradient(#5ce1e6, #5ce1e6) !important;
+    background-position:
+      top left, top left,
+      top right, top right,
+      bottom left, bottom left,
+      bottom right, bottom right !important;
+    background-size:
+      14px 2px, 2px 14px,
+      14px 2px, 2px 14px,
+      14px 2px, 2px 14px,
+      14px 2px, 2px 14px !important;
+    background-repeat: no-repeat !important;
+    border: 1px solid #28305c !important;
+    box-shadow: 0 0 26px rgba(92, 225, 230, 0.14), 5px 5px 0 rgba(6, 8, 18, 0.92) !important;
+    backdrop-filter: blur(6px) !important;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease !important;
+  }
+  .search-inner-wrapper:hover,
+  .search-inner-wrapper:focus-within {
+    border-color: #5ce1e6 !important;
+    box-shadow: 0 0 30px rgba(92, 225, 230, 0.28), 5px 5px 0 rgba(6, 8, 18, 0.95) !important;
+    transform: translateY(-1px) !important;
+  }
+  .search-wrapper .search-handoff-button {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #91a0c9 !important;
+  }
+
+  /* ----- Style C: Mechanical Keycap Pad (8 custom 16x16 pixel-art shortcuts) ----- */
+  /* Show all 8 shortcuts even in half-screen windows: 2x4 grid narrow, 1x8 grid wide */
+  .top-sites-list :is(.hide-for-narrow, .hide-for-small, .nova-hide-for-s, .nova-hide-for-xs) {
+    display: inline-block !important;
+  }
+
+  .top-sites-list {
+    display: grid !important;
+    grid-template-columns: repeat(4, auto) !important;
+    justify-content: center !important;
+    gap: 14px 16px !important;
+    width: fit-content !important;
+    margin: 0 auto !important;
+  }
+
+  @media (min-width: 1120px) {
+    .top-sites-list {
+      grid-template-columns: repeat(8, auto) !important;
+      gap: 10px 12px !important;
+    }
+  }
+
+  .top-site-outer .tile {
+    position: relative !important;
+    width: 78px !important;
+    height: 74px !important;
+    background-color: #141933 !important;
+    border: 2px solid #28305c !important;
+    border-bottom: 6px solid var(--od-edge, #0e132b) !important;
+    border-radius: 0px !important;
+    box-shadow: inset 0 2px 0 rgba(223, 230, 250, 0.14), 0 5px 0 #060812 !important;
+    backdrop-filter: blur(4px) !important;
+    transition: transform 120ms ease, border-color 120ms ease, border-bottom-width 120ms ease, background-color 120ms ease, box-shadow 120ms ease !important;
+  }
+
+  .top-site-outer .tile .icon-wrapper {
+    background-color: transparent !important;
+  }
+
+  .top-sites-list:not(.dnd-active) .top-site-outer:is(:hover, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) .tile,
+  .top-site-outer:hover .tile,
+  .top-site-outer .top-site-inner > a:focus-visible .tile {
+    transform: translateY(2px) !important;
+    border-color: var(--od-acc, #f0be67) !important;
+    border-bottom-width: 4px !important;
+    border-bottom-color: var(--od-edge, #5c4b23) !important;
+    background-color: #1a2144 !important;
+    box-shadow: inset 0 2px 0 rgba(240, 190, 103, 0.24), 0 0 18px var(--od-glow, rgba(240, 190, 103, 0.28)), 0 2px 0 #060812 !important;
+  }
+
+  .top-site-outer:active .tile {
+    transform: translateY(4px) !important;
+    border-bottom-width: 2px !important;
+    box-shadow: 0 0 0 #060812 !important;
+  }
+
+  .top-site-outer .top-site-inner > a:is(.active, :focus) .tile {
+    outline: 1px solid #5ce1e6 !important;
+  }
+
+  .top-site-outer .title {
+    margin-top: 8px !important;
+    color: #dfe6fa !important;
+    font-size: 12px !important;
+    letter-spacing: 0.04em !important;
+    text-shadow: 1px 1px 0 #060812 !important;
+    transition: color 120ms ease !important;
+  }
+
+  .top-site-outer:hover .title span {
+    color: #f0be67 !important;
+  }
+
+  /* Per-site keycap accent bevel colors */
+  .top-site-outer:has(a[href*="ip-api.com"])             { --od-acc: #5ce1e6; --od-edge: #1e5f70; --od-glow: rgba(92, 225, 230, 0.34); }
+  .top-site-outer:has(a[href*="github.com"])             { --od-acc: #b38cd9; --od-edge: #4e3470; --od-glow: rgba(179, 140, 217, 0.36); }
+  .top-site-outer:has(a[href*="store.steampowered.com"]) { --od-acc: #66c0f4; --od-edge: #1f4f73; --od-glow: rgba(102, 192, 244, 0.36); }
+  .top-site-outer:has(a[href*="steamdb.info"])           { --od-acc: #5ce1e6; --od-edge: #5c4b23; --od-glow: rgba(240, 190, 103, 0.32); }
+  .top-site-outer:has(a[href*="youtube.com"])            { --od-acc: #e06c75; --od-edge: #6b262f; --od-glow: rgba(224, 108, 117, 0.36); }
+  .top-site-outer:has(a[href*="twitch.tv"])              { --od-acc: #9d70d4; --od-edge: #462575; --od-glow: rgba(157, 112, 212, 0.36); }
+  .top-site-outer:has(a[href*="plugins.omarchy.org"])    { --od-acc: #6fd6a7; --od-edge: #245c44; --od-glow: rgba(111, 214, 167, 0.34); }
+  .top-site-outer:has(a[href*="open.spotify.com"])       { --od-acc: #32c27a; --od-edge: #16593a; --od-glow: rgba(50, 194, 122, 0.34); }
+
+  /* Hide native favicons/screenshots/letter fallbacks on themed sites only */
+  .top-site-outer a:is([href*="ip-api.com"], [href*="github.com"], [href*="store.steampowered.com"], [href*="steamdb.info"], [href*="youtube.com"], [href*="twitch.tv"], [href*="plugins.omarchy.org"], [href*="open.spotify.com"]) .tile :is(.icon-wrapper, .screenshot, .top-site-icon) {
+    opacity: 0 !important;
+    background-image: none !important;
+    color: transparent !important;
+  }
+
+  /* Overlay container for crisp 16x16 pixel-art SVG */
+  .top-site-outer a:is([href*="ip-api.com"], [href*="github.com"], [href*="store.steampowered.com"], [href*="steamdb.info"], [href*="youtube.com"], [href*="twitch.tv"], [href*="plugins.omarchy.org"], [href*="open.spotify.com"]) .tile::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 44px 44px !important;
+    image-rendering: pixelated !important;
+    transform: translateY(-1px) !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+    transition: filter 120ms ease !important;
+  }
+
+  .top-site-outer:hover a:is([href*="ip-api.com"], [href*="github.com"], [href*="store.steampowered.com"], [href*="steamdb.info"], [href*="youtube.com"], [href*="twitch.tv"], [href*="plugins.omarchy.org"], [href*="open.spotify.com"]) .tile::after {
+    filter: drop-shadow(0 0 6px var(--od-glow, rgba(240, 190, 103, 0.45))) !important;
+  }
+
+  /* 1. ip-api */
+  .top-site-outer a[href*="ip-api.com"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='3' width='6' height='1' fill='%235ce1e6'/%3E%3Crect x='2' y='4' width='2' height='1' fill='%235ce1e6'/%3E%3Crect x='10' y='4' width='2' height='1' fill='%235ce1e6'/%3E%3Crect x='1' y='5' width='1' height='6' fill='%235ce1e6'/%3E%3Crect x='12' y='5' width='1' height='6' fill='%235ce1e6'/%3E%3Crect x='2' y='11' width='2' height='1' fill='%235ce1e6'/%3E%3Crect x='10' y='11' width='2' height='1' fill='%235ce1e6'/%3E%3Crect x='4' y='12' width='6' height='1' fill='%235ce1e6'/%3E%3Crect x='2' y='5' width='10' height='6' fill='%23102542'/%3E%3Crect x='4' y='4' width='6' height='8' fill='%23102542'/%3E%3Crect x='2' y='7' width='10' height='1' fill='%235ce1e6'/%3E%3Crect x='3' y='10' width='8' height='1' fill='%232c7f99'/%3E%3Crect x='6' y='4' width='1' height='8' fill='%232c7f99'/%3E%3Crect x='4' y='5' width='1' height='6' fill='%231f5d78'/%3E%3Crect x='9' y='5' width='1' height='6' fill='%231f5d78'/%3E%3Crect x='10' y='1' width='4' height='1' fill='%23ffd580'/%3E%3Crect x='9' y='2' width='6' height='3' fill='%23f0be67'/%3E%3Crect x='11' y='3' width='2' height='1' fill='%23060812'/%3E%3Crect x='10' y='5' width='4' height='1' fill='%23d99b38'/%3E%3Crect x='11' y='6' width='2' height='1' fill='%23d99b38'/%3E%3Crect x='11' y='7' width='1' height='1' fill='%23ffd580'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 2. github */
+  .top-site-outer a[href*="github.com"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3' y='2' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='11' y='2' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='4' y='3' width='8' height='1' fill='%23dfe6fa'/%3E%3Crect x='3' y='4' width='10' height='5' fill='%23dfe6fa'/%3E%3Crect x='2' y='5' width='12' height='3' fill='%23dfe6fa'/%3E%3Crect x='4' y='5' width='8' height='3' fill='%23161b33'/%3E%3Crect x='5' y='6' width='2' height='2' fill='%235ce1e6'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%235ce1e6'/%3E%3Crect x='4' y='9' width='8' height='1' fill='%23b38cd9'/%3E%3Crect x='5' y='10' width='6' height='3' fill='%23dfe6fa'/%3E%3Crect x='3' y='10' width='2' height='2' fill='%23b38cd9'/%3E%3Crect x='2' y='9' width='1' height='2' fill='%23b38cd9'/%3E%3Crect x='5' y='13' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='9' y='13' width='2' height='2' fill='%23dfe6fa'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 3. steam */
+  .top-site-outer a[href*="store.steampowered.com"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='6' height='1' fill='%2366c0f4'/%3E%3Crect x='3' y='2' width='2' height='1' fill='%2366c0f4'/%3E%3Crect x='11' y='2' width='2' height='1' fill='%2366c0f4'/%3E%3Crect x='2' y='3' width='1' height='2' fill='%2366c0f4'/%3E%3Crect x='13' y='3' width='1' height='2' fill='%2366c0f4'/%3E%3Crect x='1' y='5' width='1' height='6' fill='%233b86b8'/%3E%3Crect x='14' y='5' width='1' height='6' fill='%233b86b8'/%3E%3Crect x='2' y='11' width='1' height='2' fill='%232a5d82'/%3E%3Crect x='13' y='11' width='1' height='2' fill='%232a5d82'/%3E%3Crect x='3' y='13' width='2' height='1' fill='%231c3f59'/%3E%3Crect x='11' y='13' width='2' height='1' fill='%231c3f59'/%3E%3Crect x='5' y='14' width='6' height='1' fill='%231c3f59'/%3E%3Crect x='5' y='2' width='6' height='12' fill='%2317304a'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%2317304a'/%3E%3Crect x='2' y='5' width='12' height='6' fill='%2317304a'/%3E%3Crect x='8' y='3' width='4' height='1' fill='%23dfe6fa'/%3E%3Crect x='7' y='4' width='1' height='4' fill='%23dfe6fa'/%3E%3Crect x='12' y='4' width='1' height='4' fill='%23dfe6fa'/%3E%3Crect x='8' y='8' width='4' height='1' fill='%23dfe6fa'/%3E%3Crect x='9' y='5' width='2' height='2' fill='%2366c0f4'/%3E%3Crect x='6' y='7' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='5' y='8' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='4' y='9' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='7' y='8' width='2' height='1' fill='%23dfe6fa'/%3E%3Crect x='1' y='9' width='3' height='2' fill='%23dfe6fa'/%3E%3Crect x='3' y='10' width='3' height='3' fill='%23dfe6fa'/%3E%3Crect x='4' y='11' width='1' height='1' fill='%2317304a'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 4. steamdb */
+  .top-site-outer a[href*="steamdb.info"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='2' width='8' height='1' fill='%2385f2f7'/%3E%3Crect x='1' y='3' width='10' height='2' fill='%232c7f99'/%3E%3Crect x='2' y='4' width='8' height='1' fill='%23143a52'/%3E%3Crect x='1' y='6' width='10' height='2' fill='%232c7f99'/%3E%3Crect x='2' y='6' width='8' height='1' fill='%235ce1e6'/%3E%3Crect x='1' y='9' width='10' height='3' fill='%231d4d6b'/%3E%3Crect x='2' y='9' width='8' height='1' fill='%235ce1e6'/%3E%3Crect x='3' y='12' width='6' height='1' fill='%23143a52'/%3E%3Crect x='9' y='7' width='4' height='1' fill='%23ffd580'/%3E%3Crect x='8' y='8' width='6' height='4' fill='%23f0be67'/%3E%3Crect x='9' y='12' width='4' height='1' fill='%23d99b38'/%3E%3Crect x='10' y='9' width='2' height='2' fill='%23060812'/%3E%3Crect x='6' y='11' width='3' height='2' fill='%23dfe6fa'/%3E%3Crect x='4' y='12' width='2' height='2' fill='%23dfe6fa'/%3E%3Crect x='5' y='13' width='1' height='1' fill='%23060812'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 5. youtube */
+  .top-site-outer a[href*="youtube.com"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='2' y='3' width='12' height='1' fill='%23ff949d'/%3E%3Crect x='1' y='4' width='14' height='8' fill='%23e06c75'/%3E%3Crect x='2' y='12' width='12' height='1' fill='%23a83b46'/%3E%3Crect x='1' y='11' width='1' height='1' fill='%23a83b46'/%3E%3Crect x='14' y='11' width='1' height='1' fill='%23a83b46'/%3E%3Crect x='6' y='5' width='1' height='6' fill='%23fff7eb'/%3E%3Crect x='7' y='6' width='1' height='4' fill='%23fff7eb'/%3E%3Crect x='8' y='6' width='1' height='4' fill='%23fff7eb'/%3E%3Crect x='9' y='7' width='1' height='2' fill='%23fff7eb'/%3E%3Crect x='10' y='7' width='1' height='1' fill='%23ffd580'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 6. twitch */
+  .top-site-outer a[href*="twitch.tv"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='3' y='1' width='11' height='1' fill='%23cca9f0'/%3E%3Crect x='2' y='2' width='12' height='9' fill='%239d70d4'/%3E%3Crect x='13' y='2' width='1' height='9' fill='%23734ca6'/%3E%3Crect x='4' y='3' width='8' height='6' fill='%23dfe6fa'/%3E%3Crect x='6' y='4' width='1' height='3' fill='%23462575'/%3E%3Crect x='9' y='4' width='1' height='3' fill='%23462575'/%3E%3Crect x='3' y='11' width='9' height='1' fill='%23734ca6'/%3E%3Crect x='4' y='12' width='3' height='2' fill='%239d70d4'/%3E%3Crect x='7' y='12' width='1' height='1' fill='%23734ca6'/%3E%3Crect x='5' y='14' width='1' height='1' fill='%23734ca6'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 7. omarchy plugins */
+  .top-site-outer a[href*="plugins.omarchy.org"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='4' y='1' width='2' height='4' fill='%23f0be67'/%3E%3Crect x='4' y='1' width='1' height='2' fill='%23ffd580'/%3E%3Crect x='10' y='1' width='2' height='4' fill='%23f0be67'/%3E%3Crect x='10' y='1' width='1' height='2' fill='%23ffd580'/%3E%3Crect x='2' y='5' width='12' height='1' fill='%23a2f2cc'/%3E%3Crect x='2' y='6' width='12' height='3' fill='%236fd6a7'/%3E%3Crect x='2' y='9' width='12' height='1' fill='%233a8c68'/%3E%3Crect x='4' y='7' width='2' height='1' fill='%23060812'/%3E%3Crect x='7' y='7' width='2' height='1' fill='%235ce1e6'/%3E%3Crect x='10' y='7' width='2' height='1' fill='%23060812'/%3E%3Crect x='5' y='10' width='6' height='1' fill='%233a8c68'/%3E%3Crect x='7' y='11' width='2' height='3' fill='%236fd6a7'/%3E%3Crect x='9' y='13' width='4' height='1' fill='%235ce1e6'/%3E%3Crect x='12' y='11' width='1' height='2' fill='%235ce1e6'/%3E%3C/svg%3E") !important;
+  }
+
+  /* 8. spotify */
+  .top-site-outer a[href*="open.spotify.com"] .tile::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='5' y='1' width='6' height='1' fill='%238df0c1'/%3E%3Crect x='3' y='2' width='10' height='1' fill='%236fd6a7'/%3E%3Crect x='2' y='3' width='12' height='2' fill='%2332c27a'/%3E%3Crect x='1' y='5' width='14' height='6' fill='%232db571'/%3E%3Crect x='2' y='11' width='12' height='2' fill='%23228c58'/%3E%3Crect x='3' y='13' width='10' height='1' fill='%23186640'/%3E%3Crect x='5' y='14' width='6' height='1' fill='%23124d30'/%3E%3Crect x='4' y='5' width='6' height='1' fill='%23060812'/%3E%3Crect x='10' y='6' width='2' height='1' fill='%23060812'/%3E%3Crect x='4' y='8' width='5' height='1' fill='%23060812'/%3E%3Crect x='9' y='9' width='2' height='1' fill='%23060812'/%3E%3Crect x='5' y='11' width='3' height='1' fill='%23060812'/%3E%3Crect x='8' y='12' width='1' height='1' fill='%23060812'/%3E%3C/svg%3E") !important;
+  }
+
+  /* Sharp pixel context menu button on tile hover */
+  .top-site-outer .context-menu-button {
+    background-color: #060812 !important;
+    border: 1px solid #28305c !important;
+    border-radius: 0px !important;
+    fill: #91a0c9 !important;
+  }
+  .top-site-outer .context-menu-button:hover {
+    border-color: #f0be67 !important;
+    fill: #f0be67 !important;
+  }
+
+  /* Keep Mozilla logo wordmark crisp & glowing if displayed */
+  .logo-and-wordmark .wordmark {
+    filter: drop-shadow(0 0 10px rgba(92, 225, 230, 0.35)) !important;
+  }
+
+  /* Privacy card & widget containers — sleek deep-space HUD glass */
+  .privacy-metrics,
+  .privacy-card,
+  [class*="privacy-card"],
+  [class*="tracker-card"],
+  [class*="protection"],
+  .widget-card,
+  .card-outer {
+    background-color: rgba(10, 12, 26, 0.84) !important;
+    border: 1px solid #28305c !important;
+    border-top: 2px solid #5ce1e6 !important;
+    box-shadow: 4px 4px 0 rgba(6, 8, 18, 0.9) !important;
+    backdrop-filter: blur(6px) !important;
+  }
+
+  /* Customize button & Set wallpaper button -> crisp gold pixel buttons */
+  .personalize-button,
+  .icon-settings,
+  button.customize-button,
+  [class*="customize-button"],
+  [aria-label*="Customize"] {
+    background-color: rgba(10, 12, 26, 0.9) !important;
+    border: 1px solid #f0be67 !important;
+    color: #f0be67 !important;
+    fill: #f0be67 !important;
+    border-radius: 0px !important;
+    box-shadow: 3px 3px 0 #060812 !important;
+  }
+  .personalize-button:hover,
+  .icon-settings:hover,
+  button.customize-button:hover,
+  [class*="customize-button"]:hover,
+  [aria-label*="Customize"]:hover {
+    background-color: #1a1f3d !important;
+    border-color: #ffd580 !important;
+    box-shadow: 0 0 14px rgba(240, 190, 103, 0.3), 3px 3px 0 #060812 !important;
+  }
+
+  .promo-cta,
+  button[class*="wallpaper"],
+  [class*="wallpaper-btn"],
+  .newtab-wallpaper-button {
+    background-color: #f0be67 !important;
+    color: #060812 !important;
+    fill: #060812 !important;
+    border: 1px solid #ffd580 !important;
+    border-radius: 0px !important;
+    box-shadow: 3px 3px 0 #060812 !important;
+  }
+
+  /* Respect reduced-motion preference cleanly */
+  @media (prefers-reduced-motion: reduce) {
+    body, body::before, body::after,
+    .search-wrapper::after, .top-sites-list::after,
+    .outer-wrapper::before, .outer-wrapper::after,
+    main::before, main::after,
+    .search-wrapper::before,
+    .logo-and-wordmark .logo {
+      animation: none !important;
+    }
+  }
+}
+
+/* Global Orbital Drift scrollbars (non-intrusive thin styling) */
+* {
+  scrollbar-color: #28305c #060812;
+  scrollbar-width: thin;
+}

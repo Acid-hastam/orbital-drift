@@ -1,0 +1,153 @@
+{
+  "bar": {
+    "background": "none",
+    "id": "acid.orbital-bar",
+    "layout": {
+      "center": [
+        {
+          "calendarSystem": "jalali",
+          "format": "dddd d MMMM HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "acid.clock",
+          "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "acid.dnd"
+        },
+        {
+          "cities": [
+            {
+              "name": "Tehran",
+              "zone": "Asia/Tehran"
+            }
+          ],
+          "hour24": false,
+          "id": "acid.elsewhen"
+        },
+        {
+          "id": "omarchy.indicators",
+          "items": [
+            "PasswordlessSudo",
+            "PasswordlessLogin",
+            "RemoteSession"
+          ]
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "acid.weather"
+        },
+        {
+          "id": "acid.system-update"
+        }
+      ],
+      "left": [
+        {
+          "id": "bibek.menu"
+        },
+        {
+          "id": "acid.workspaces"
+        },
+        {
+          "id": "acid.pixel-music"
+        }
+      ],
+      "right": [
+        {
+          "hidden": [],
+          "id": "acid.tray",
+          "pinned": []
+        },
+        {
+          "id": "local.atk-a9"
+        },
+        {
+          "id": "io.github.acid-hastam.vpn-spaces"
+        },
+        {
+          "id": "acid.pixel-monitor"
+        },
+        {
+          "id": "acid.keyboard-layout"
+        },
+        {
+          "id": "omarchy.camera"
+        },
+        {
+          "id": "acid.audio"
+        },
+        {
+          "id": "acid.network"
+        },
+        {
+          "id": "acid.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
+      "tray": [
+        {
+          "id": "oma.nearby",
+          "receiverEnabled": false
+        }
+      ]
+    },
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "acid.lock",
+    "bibek.menu",
+    "acid.dock",
+    "acid.notifications",
+    "acid.osd",
+    "acid.system-update"
+  ],
+  "disabledPlugins": [
+    "omarchy.lock",
+    "omarchy.menu",
+    "omarchy.fingerprint",
+    "omarchy.nightlight",
+    "omarchy.dock",
+    "omarchy.notifications",
+    "omarchy.osd",
+    "omarchy.system-update"
+  ],
+  "dock": {
+    "background": "none",
+    "pinned": [
+      "spotify",
+      "antigravity",
+      "teamspeak3",
+      "org.telegram",
+      "steam",
+      "firefox",
+      "pengvin"
+    ],
+    "position": "bottom"
+  },
+  "idle": {
+    "lock": 600,
+    "screensaver": 300
+  },
+  "plugins": [
+    {
+      "id": "com.codazzel.input-osd"
+    },
+    {
+      "id": "acid.lock"
+    },
+    {
+      "id": "acid.dock"
+    },
+    {
+      "id": "acid.notifications"
+    },
+    {
+      "id": "acid.osd"
+    }
+  ],
+  "version": 1
+}

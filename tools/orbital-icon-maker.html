@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Orbital Icon Maker</title>
+<style>
+  :root {
+    --void: #060812;
+    --bar: #0a0c1a;
+    --bg: #0f1226;
+    --panel: #141933;
+    --sel: #28305c;
+    --dim: #6f7ba8;
+    --fg: #dfe6fa;
+    --gold: #f0be67;
+    --gold-hi: #ffd580;
+    --cyan: #5ce1e6;
+    --mint: #6fd6a7;
+    --coral: #e06c75;
+  }
+  * { box-sizing: border-box; border-radius: 0 !important; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--void);
+    color: var(--fg);
+    font-family: "Terminess Nerd Font", "Terminus", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 12px;
+    gap: 9px;
+    background:
+      radial-gradient(ellipse 70% 45% at 15% 10%, rgba(74, 42, 138, 0.22) 0%, transparent 70%),
+      radial-gradient(ellipse 65% 45% at 90% 90%, rgba(28, 120, 148, 0.16) 0%, transparent 70%),
+      var(--void);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--sel);
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .pip { width: 4px; height: 16px; background: var(--cyan); box-shadow: 2px 0 0 var(--gold); }
+  h1 { margin: 0; font-size: 14px; letter-spacing: 1.5px; color: var(--gold); }
+  .tag {
+    font-size: 11px;
+    padding: 2px 6px;
+    border: 1px solid var(--sel);
+    color: var(--cyan);
+    background: var(--bar);
+  }
+
+  .drop {
+    border: 1px dashed var(--cyan);
+    background: var(--bar);
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    transition: border-color 120ms, background 120ms;
+  }
+  .drop:hover, .drop.over { border-color: var(--gold); background: var(--panel); }
+  .drop strong { color: var(--cyan); font-size: 12px; letter-spacing: 0.6px; }
+  .drop span { color: var(--dim); font-size: 11px; }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 122px;
+    gap: 10px;
+    align-items: center;
+  }
+  .editor-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 100%;
+    background: var(--bar);
+    border: 1px solid var(--sel);
+    padding: 8px;
+  }
+  #editor {
+    width: 240px;
+    height: 240px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: crosshair;
+    border: 2px solid var(--sel);
+    background: repeating-conic-gradient(#121630 0% 25%, #0b0e20 0% 50%) 50% / 15px 15px;
+    touch-action: none;
+  }
+  #editor:hover { border-color: var(--gold); }
+
+  .mini-tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 240px;
+    justify-content: space-between;
+  }
+  .mini-tools button, .size-pills button {
+    padding: 3px 6px;
+    font-size: 11px;
+    border: 1px solid var(--sel);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .mini-tools button.active, .size-pills button.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: var(--panel);
+  }
+  .mini-tools input[type="color"] {
+    width: 24px; height: 22px; padding: 0;
+    border: 1px solid var(--sel); background: var(--bg); cursor: pointer;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    background: var(--bar);
+    border: 1px solid var(--sel);
+    padding: 10px 8px;
+  }
+  .keycap-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .keycap {
+    width: 78px;
+    height: 74px;
+    background: #141933;
+    border: 2px solid #28305c;
+    border-bottom: 6px solid #1e5f70;
+    box-shadow: inset 0 2px 0 rgba(223, 230, 250, 0.14), 0 5px 0 #060812;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 110ms, border-bottom-width 110ms, border-color 110ms;
+  }
+  .keycap:hover {
+    transform: translateY(2px);
+    border-color: var(--gold);
+    border-bottom-width: 4px;
+    box-shadow: inset 0 2px 0 rgba(240, 190, 103, 0.25), 0 0 14px rgba(240, 190, 103, 0.28), 0 2px 0 #060812;
+  }
+  .keycap canvas, .dock-pv canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+  .pv-lbl { font-size: 11px; color: var(--dim); letter-spacing: 0.5px; }
+  .pv-row { display: flex; gap: 10px; align-items: center; justify-content: center; }
+  .src-pv, .dock-pv { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .src-pv canvas, .dock-pv canvas { border: 1px solid var(--sel); background: var(--void); }
+
+  .opts {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--bar);
+    border: 1px solid var(--sel);
+    font-size: 11px;
+  }
+  .size-pills { display: flex; gap: 2px; align-items: center; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .opt input[type="checkbox"] { accent-color: var(--gold); margin: 0; }
+  .opt select {
+    font-family: inherit;
+    font-size: 11px;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--sel);
+    padding: 2px 4px;
+  }
+
+  .export {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 6px;
+    align-items: center;
+  }
+  input[type="text"], button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 7px 10px;
+    border: 1px solid var(--sel);
+    background: var(--bar);
+    color: var(--fg);
+  }
+  input[type="text"]:focus { outline: none; border-color: var(--gold); }
+  button { cursor: pointer; font-weight: bold; letter-spacing: 0.5px; }
+  button:hover { background: var(--panel); border-color: var(--cyan); color: var(--cyan); }
+  button.primary { background: var(--gold); color: var(--void); border-color: var(--gold-hi); }
+  button.primary:hover { background: var(--gold-hi); color: var(--void); }
+  .status {
+    font-size: 11px;
+    color: var(--mint);
+    min-height: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .status span.hint { color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="pip"></div>
+      <h1>ORBITAL ICON MAKER</h1>
+    </div>
+    <span class="tag" id="hdrTag">C · KEYCAP 20×20</span>
+  </header>
+
+  <div class="drop" id="drop">
+    <strong>+ DROP / PASTE IMAGE</strong>
+    <span>PNG · SVG · JPG · WEBP</span>
+    <input type="file" id="fileInput" accept="image/*" hidden />
+  </div>
+
+  <div class="stage">
+    <div class="editor-wrap">
+      <canvas id="editor" width="240" height="240"></canvas>
+      <div class="mini-tools">
+        <div style="display:flex;gap:3px;">
+          <button data-tool="brush" class="active" title="Paint">B</button>
+          <button data-tool="eraser" title="Erase">E</button>
+          <button data-tool="picker" title="Pick">P</button>
+          <button id="undoBtn" title="Undo">↩</button>
+        </div>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <input type="color" id="paintColor" value="#f0be67" title="Color" />
+          <button id="gridBtn" title="Toggle grid">#</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="keycap-box">
+        <div class="keycap" id="keycapBox">
+          <canvas id="pv48" width="48" height="48"></canvas>
+        </div>
+        <span class="pv-lbl" id="keycapLbl">KEYCAP</span>
+      </div>
+      <div class="pv-row">
+        <div class="dock-pv">
+          <canvas id="pv36" width="36" height="36"></canvas>
+          <span class="pv-lbl">DOCK</span>
+        </div>
+        <div class="src-pv">
+          <canvas id="pvSrc" width="36" height="36"></canvas>
+          <span class="pv-lbl">RAW</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="opts">
+    <div class="size-pills" id="sizePills" title="Pixel grid resolution">
+      <button data-size="18">18</button>
+      <button data-size="20" class="active">20</button>
+      <button data-size="24">24</button>
+    </div>
+    <label class="opt" title="Harmony blends 58% toward Orbital Drift palette">
+      <select id="palMode">
+        <option value="harmony" selected>Harmony</option>
+        <option value="brand">Brand</option>
+        <option value="orbital">Orbital</option>
+      </select>
+    </label>
+    <label class="opt" title="Wrap exported SVG/PNG inside Style C Mechanical Keycap">
+      <input type="checkbox" id="keycapExport" checked />
+      Keycap
+    </label>
+    <label class="opt" title="Auto-strip solid flat corner background (JPG/white box)">
+      <input type="checkbox" id="stripBg" checked />
+      BG Cut
+    </label>
+  </div>
+
+  <div class="export">
+    <input type="text" id="iconName" value="my-icon" placeholder="icon-name" />
+    <button class="primary" id="dlSvgBtn">SVG</button>
+    <button id="dlPngBtn">PNG</button>
+    <button id="copySvgBtn">COPY</button>
+  </div>
+
+  <div class="status">
+    <span id="statusText">Ready · drop or Ctrl+V any image</span>
+    <span class="hint" id="gridHint">crispEdges 32×32</span>
+  </div>
+</div>
+
+<script>
+let GRID = 20;
+let showGrid = false;
+let pixels = new Array(GRID * GRID).fill(null);
+let history = [];
+let sourceImg = null;
+let tool = "brush";
+let drawing = false;
+let edgeColorHex = "#1e5f70";
+
+const ORBITAL_PALETTE = [
+  "#060812", "#0f1226", "#141933", "#1a1f3d", "#28305c", "#485182", "#6f7ba8", "#91a0c9", "#dfe6fa", "#fff7eb",
+  "#f0be67", "#ffd580", "#c98b32", "#e08456", "#b3552d",
+  "#e06c75", "#ff949d", "#a83b46",
+  "#5ce1e6", "#85f2f7", "#2c7f99", "#173c57",
+  "#66c0f4", "#3b86b8", "#1f4f73", "#17304a",
+  "#6fd6a7", "#a2f2cc", "#32c27a", "#2db571", "#1d7a4d",
+  "#b38cd9", "#cca9f0", "#9d70d4", "#5a368a", "#7d8ef7"
+].map(hexToRgb);
+
+const $ = id => document.getElementById(id);
+const editor = $("editor");
+const ectx = editor.getContext("2d");
+const pv48 = $("pv48").getContext("2d");
+const pv36 = $("pv36").getContext("2d");
+const pvSrc = $("pvSrc").getContext("2d");
+
+function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function rgbToHex(r, g, b) {
+  return "#" + [r, g, b].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, "0")).join("");
+}
+function colorDist(a, b) {
+  const dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+  return 2 * dr * dr + 4 * dg * dg + 3 * db * db;
+}
+function nearestOrbital(rgb) {
+  let best = ORBITAL_PALETTE[0], bestD = Infinity;
+  for (const p of ORBITAL_PALETTE) {
+    const d = colorDist(rgb, p);
+    if (d < bestD) { bestD = d; best = p; }
+  }
+  return rgbToHex(best[0], best[1], best[2]);
+}
+function setStatus(msg, col = "#6fd6a7") {
+  $("statusText").textContent = msg;
+  $("statusText").style.color = col;
+}
+function pushUndo() {
+  history.push({ grid: GRID, data: pixels.slice() });
+  if (history.length > 25) history.shift();
+}
+
+// Conservative flat-background flood fill from corners (never eats white logos inside transparent PNGs)
+function stripFlatBackground(data, w, h) {
+  const px = (x, y) => {
+    const i = (y * w + x) * 4;
+    return [data[i], data[i+1], data[i+2], data[i+3]];
+  };
+  const corners = [px(0,0), px(w-1,0), px(0,h-1), px(w-1,h-1)];
+  if (corners.every(c => c[3] < 40)) return;
+  let bg = null;
+  for (const c of corners) {
+    if (c[3] < 220) continue;
+    const matches = corners.filter(o => o[3] >= 220 && colorDist(c, o) < 380);
+    if (matches.length >= 3) { bg = c; break; }
+  }
+  if (!bg) return;
+
+  const vis = new Uint8Array(w * h);
+  const stack = [[0,0], [w-1,0], [0,h-1], [w-1,h-1]];
+  while (stack.length) {
+    const [x, y] = stack.pop();
+    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+    const idx = y * w + x;
+    if (vis[idx]) continue;
+    vis[idx] = 1;
+    const i = idx * 4;
+    if (data[i+3] < 30 || colorDist([data[i], data[i+1], data[i+2]], bg) <= 520) {
+      data[i+3] = 0;
+      stack.push([x+1,y], [x-1,y], [x,y+1], [x,y-1]);
+    }
+  }
+}
+
+// Fast median-cut palette quantization preserving exact recognizable brand colors (up to maxColors)
+function quantizeBrandColors(rgbList, maxColors = 24) {
+  if (!rgbList.length) return [];
+  let buckets = [rgbList.slice()];
+  while (buckets.length < maxColors) {
+    let bestIdx = -1, bestRange = -1, bestCh = 0;
+    for (let i = 0; i < buckets.length; i++) {
+      const b = buckets[i];
+      if (b.length < 2) continue;
+      for (let ch = 0; ch < 3; ch++) {
+        let mn = 255, mx = 0;
+        for (const p of b) { if (p[ch] < mn) mn = p[ch]; if (p[ch] > mx) mx = p[ch]; }
+        if (mx - mn > bestRange) { bestRange = mx - mn; bestIdx = i; bestCh = ch; }
+      }
+    }
+    if (bestIdx < 0 || bestRange < 10) break;
+    const target = buckets.splice(bestIdx, 1)[0];
+    target.sort((a, b) => a[bestCh] - b[bestCh]);
+    const mid = target.length >> 1;
+    buckets.push(target.slice(0, mid), target.slice(mid));
+  }
+  return buckets.map(b => {
+    let r = 0, g = 0, bl = 0;
+    for (const p of b) { r += p[0]; g += p[1]; bl += p[2]; }
+    return [Math.round(r / b.length), Math.round(g / b.length), Math.round(bl / b.length)];
+  });
+}
+
+function gentleBoost(r, g, b) {
+  const con = 1.06, sat = 1.12;
+  r = (r - 128) * con + 128;
+  g = (g - 128) * con + 128;
+  b = (b - 128) * con + 128;
+  const gray = 0.299 * r + 0.587 * g + 0.114 * b;
+  return [
+    Math.max(0, Math.min(255, Math.round(gray + (r - gray) * sat))),
+    Math.max(0, Math.min(255, Math.round(gray + (g - gray) * sat))),
+    Math.max(0, Math.min(255, Math.round(gray + (b - gray) * sat)))
+  ];
+}
+
+function pixelizeFromSource() {
+  if (!sourceImg) return;
+  const W = 256;
+  const work = document.createElement("canvas");
+  work.width = W; work.height = W;
+  const wc = work.getContext("2d", { willReadFrequently: true });
+  wc.clearRect(0, 0, W, W);
+
+  const scale = Math.min(W / sourceImg.width, W / sourceImg.height);
+  const dw = Math.max(1, Math.round(sourceImg.width * scale));
+  const dh = Math.max(1, Math.round(sourceImg.height * scale));
+  wc.imageSmoothingEnabled = true;
+  wc.imageSmoothingQuality = "high";
+  wc.drawImage(sourceImg, Math.floor((W - dw)/2), Math.floor((W - dh)/2), dw, dh);
+
+  pvSrc.clearRect(0, 0, 36, 36);
+  pvSrc.imageSmoothingEnabled = true;
+  pvSrc.drawImage(work, 0, 0, 36, 36);
+
+  const imgData = wc.getImageData(0, 0, W, W);
+  if ($("stripBg").checked) stripFlatBackground(imgData.data, W, W);
+  wc.putImageData(imgData, 0, 0);
+
+  let minX = W, minY = W, maxX = -1, maxY = -1;
+  for (let y = 0; y < W; y++) {
+    for (let x = 0; x < W; x++) {
+      if (imgData.data[(y * W + x) * 4 + 3] > 28) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x > maxX) maxX = x;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) { setStatus("Empty image!", "#e06c75"); return; }
+
+  const bw = maxX - minX + 1, bh = maxY - minY + 1;
+  const side = Math.max(bw, bh);
+  const pad = GRID >= 32 ? 2 : 1;
+  const INNER = GRID - pad * 2;
+
+  const cropped = document.createElement("canvas");
+  cropped.width = side; cropped.height = side;
+  const cc = cropped.getContext("2d");
+  cc.drawImage(work, minX, minY, bw, bh, Math.floor((side - bw)/2), Math.floor((side - bh)/2), bw, bh);
+
+  // True alpha-aware box/area average directly onto INNER x INNER (maximizes clarity)
+  const srcD = cc.getImageData(0, 0, side, side).data;
+  const rawGrid = new Array(GRID * GRID).fill(null);
+  const rgbSamples = [];
+
+  for (let gy = 0; gy < INNER; gy++) {
+    const sy0 = (gy / INNER) * side;
+    const sy1 = ((gy + 1) / INNER) * side;
+    for (let gx = 0; gx < INNER; gx++) {
+      const sx0 = (gx / INNER) * side;
+      const sx1 = ((gx + 1) / INNER) * side;
+      let ra = 0, ga = 0, ba = 0, aSum = 0, count = 0;
+      const iy0 = Math.floor(sy0), iy1 = Math.min(side, Math.ceil(sy1));
+      const ix0 = Math.floor(sx0), ix1 = Math.min(side, Math.ceil(sx1));
+      for (let py = iy0; py < iy1; py++) {
+        for (let px = ix0; px < ix1; px++) {
+          const i = (py * side + px) * 4;
+          const a = srcD[i + 3] / 255;
+          ra += srcD[i] * a;
+          ga += srcD[i + 1] * a;
+          ba += srcD[i + 2] * a;
+          aSum += a;
+          count++;
+        }
+      }
+      const avgA = count ? aSum / count : 0;
+      if (avgA < 0.36 || aSum === 0) continue;
+      const rgb = gentleBoost(ra / aSum, ga / aSum, ba / aSum);
+      rawGrid[(gy + pad) * GRID + (gx + pad)] = rgb;
+      rgbSamples.push(rgb);
+    }
+  }
+
+  const mode = $("palMode").value;
+  const maxCols = GRID <= 20 ? 18 : 22;
+  const brandPal = mode === "brand" ? quantizeBrandColors(rgbSamples, maxCols) : null;
+
+  pushUndo();
+  pixels = new Array(GRID * GRID).fill(null);
+  const used = {};
+  for (let idx = 0; idx < GRID * GRID; idx++) {
+    const rgb = rawGrid[idx];
+    if (!rgb) continue;
+    let hex;
+    if (mode === "orbital") {
+      hex = nearestOrbital(rgb);
+    } else if (mode === "harmony") {
+      let best = ORBITAL_PALETTE[0], bestD = Infinity;
+      for (const p of ORBITAL_PALETTE) {
+        const d = colorDist(rgb, p);
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      const br = Math.round(rgb[0] * 0.42 + best[0] * 0.58);
+      const bg = Math.round(rgb[1] * 0.42 + best[1] * 0.58);
+      const bb = Math.round(rgb[2] * 0.42 + best[2] * 0.58);
+      const step = 255 / 9;
+      hex = rgbToHex(
+        Math.round(Math.round(br / step) * step),
+        Math.round(Math.round(bg / step) * step),
+        Math.round(Math.round(bb / step) * step)
+      );
+    } else {
+      let best = brandPal[0], bestD = Infinity;
+      for (const p of brandPal) {
+        const d = colorDist(rgb, p);
+        if (d < bestD) { bestD = d; best = p; }
+      }
+      hex = rgbToHex(best[0], best[1], best[2]);
+    }
+    pixels[idx] = hex;
+    used[hex] = (used[hex] || 0) + 1;
+  }
+
+  const dom = Object.entries(used).sort((a, b) => b[1] - a[1])[0];
+  if (dom) {
+    const [r, g, b] = hexToRgb(dom[0]);
+    edgeColorHex = rgbToHex(Math.floor(r * 0.48), Math.floor(g * 0.48), Math.floor(b * 0.48));
+    $("keycapBox").style.borderBottomColor = edgeColorHex;
+  }
+
+  render();
+  setStatus(`${GRID}×${GRID} ${mode} · ${$("keycapExport").checked ? "keycap badge" : "bare sprite"}`);
+}
+
+function render() {
+  ectx.clearRect(0, 0, editor.width, editor.height);
+  const cell = editor.width / GRID;
+
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+      const c = pixels[y * GRID + x];
+      if (c) {
+        ectx.fillStyle = c;
+        ectx.fillRect(Math.floor(x * cell), Math.floor(y * cell), Math.ceil(cell), Math.ceil(cell));
+      }
+      if (showGrid) {
+        ectx.strokeStyle = "rgba(40,48,92,0.42)";
+        ectx.lineWidth = 1;
+        ectx.strokeRect(Math.floor(x * cell) + 0.5, Math.floor(y * cell) + 0.5, Math.floor(cell), Math.floor(cell));
+      }
+    }
+  }
+
+  const off = document.createElement("canvas");
+  off.width = GRID; off.height = GRID;
+  const oc = off.getContext("2d");
+  for (let y = 0; y < GRID; y++) {
+    for (let x = 0; x < GRID; x++) {
+      const c = pixels[y * GRID + x];
+      if (!c) continue;
+      oc.fillStyle = c;
+      oc.fillRect(x, y, 1, 1);
+    }
+  }
+  pv48.clearRect(0, 0, 48, 48);
+  pv48.imageSmoothingEnabled = false;
+  pv48.drawImage(off, 0, 0, 48, 48);
+  pv36.clearRect(0, 0, 36, 36);
+  pv36.imageSmoothingEnabled = false;
+  pv36.drawImage(off, 0, 0, 36, 36);
+  $("hdrTag").textContent = $("keycapExport").checked ? `C · KEYCAP ${GRID}×${GRID}` : `${GRID}×${GRID} SPRITE`;
+  $("gridHint").textContent = $("keycapExport").checked ? "30×30 keycap SVG" : `crispEdges ${GRID}×${GRID}`;
+}
+
+function composeExportCanvas() {
+  if (!$("keycapExport").checked) {
+    const out = document.createElement("canvas");
+    out.width = GRID; out.height = GRID;
+    const c = out.getContext("2d");
+    for (let y = 0; y < GRID; y++)
+      for (let x = 0; x < GRID; x++)
+        if (pixels[y * GRID + x]) { c.fillStyle = pixels[y * GRID + x]; c.fillRect(x, y, 1, 1); }
+    return out;
+  }
+  const out = document.createElement("canvas");
+  out.width = 30; out.height = 30;
+  const c = out.getContext("2d");
+  c.imageSmoothingEnabled = false;
+  // Exact Style C Keycap housing matching all Omarchy app icons
+  c.fillStyle = "#28305c"; c.fillRect(1, 1, 28, 28);
+  c.fillStyle = "#141933"; c.fillRect(2, 2, 26, 24);
+  c.fillStyle = "#465282"; c.fillRect(2, 2, 26, 1);
+  c.fillStyle = edgeColorHex; c.fillRect(1, 26, 28, 3);
+  c.fillStyle = "#060812"; c.fillRect(2, 29, 26, 1);
+  const spr = document.createElement("canvas");
+  spr.width = GRID; spr.height = GRID;
+  const sc = spr.getContext("2d");
+  for (let y = 0; y < GRID; y++)
+    for (let x = 0; x < GRID; x++)
+      if (pixels[y * GRID + x]) { sc.fillStyle = pixels[y * GRID + x]; sc.fillRect(x, y, 1, 1); }
+  c.drawImage(spr, 5, 4, 20, 20);
+  return out;
+}
+
+function buildSvg() {
+  const cv = composeExportCanvas();
+  const W = cv.width, H = cv.height;
+  const d = cv.getContext("2d").getImageData(0, 0, W, H).data;
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="128" height="128" shape-rendering="crispEdges">`];
+  for (let y = 0; y < H; y++) {
+    let x = 0;
+    while (x < W) {
+      const i = (y * W + x) * 4;
+      if (d[i + 3] < 128) { x++; continue; }
+      const c = rgbToHex(d[i], d[i + 1], d[i + 2]);
+      let x2 = x + 1;
+      while (x2 < W) {
+        const j = (y * W + x2) * 4;
+        if (d[j + 3] < 128 || rgbToHex(d[j], d[j + 1], d[j + 2]) !== c) break;
+        x2++;
+      }
+      parts.push(`<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="${c}"/>`);
+      x = x2;
+    }
+  }
+  parts.push("</svg>\n");
+  return parts.join("\n");
+}
+
+function loadFile(file) {
+  if (!file || !file.type.startsWith("image/")) {
+    setStatus("Not an image file", "#e06c75");
+    return;
+  }
+  const stem = (file.name || "my-icon").replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+  if (stem) {
+    $("iconName").value = stem;
+    $("keycapLbl").textContent = stem.slice(0, 10).toUpperCase();
+  }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    sourceImg = img;
+    pixelizeFromSource();
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    setStatus("Could not decode image", "#e06c75");
+  };
+  img.src = url;
+}
+
+// Clean sample ringed planet on startup (drawn crisp at current GRID)
+function seedSample() {
+  const off = document.createElement("canvas");
+  off.width = 16; off.height = 16;
+  const oc = off.getContext("2d");
+  const sample = [
+    "................",
+    "................",
+    ".....YYYYYY.....",
+    "....YYYYGGYY....",
+    "...GGGGGGGGGG...",
+    "...PPPPPPPPPP.C.",
+    "..CCCCCCCCCCCC..",
+    ".CCPPPPPPPPPPCC.",
+    "....PPPPPPPP....",
+    "....SSSSSSSS....",
+    ".....DDDDDD.....",
+    "................",
+    "................",
+    "................",
+    "................",
+    "................"
+  ];
+  const map = { Y: "#ffd580", G: "#f0be67", P: "#5a368a", C: "#5ce1e6", S: "#28305c", D: "#141933" };
+  pixels = new Array(GRID * GRID).fill(null);
+  const sc = GRID / 16;
+  for (let y = 0; y < GRID; y++)
+    for (let x = 0; x < GRID; x++)
+      pixels[y * GRID + x] = map[sample[Math.floor(y / sc)][Math.floor(x / sc)]] || null;
+  render();
+}
+seedSample();
+
+// Size buttons
+document.querySelectorAll("#sizePills button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    GRID = Number(btn.dataset.size);
+    document.querySelectorAll("#sizePills button").forEach(b => b.classList.toggle("active", b === btn));
+    if (sourceImg) pixelizeFromSource();
+    else seedSample();
+  });
+});
+
+// Events: drop, click, paste
+const drop = $("drop");
+drop.addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", e => loadFile(e.target.files[0]));
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => loadFile(e.dataTransfer.files[0]));
+document.addEventListener("paste", e => {
+  const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+  if (item) loadFile(item.getAsFile());
+});
+
+["palMode", "stripBg", "keycapExport"].forEach(id => $(id).addEventListener("change", () => {
+  if (id === "keycapExport") render();
+  else pixelizeFromSource();
+}));
+$("iconName").addEventListener("input", e => {
+  $("keycapLbl").textContent = (e.target.value.trim() || "KEYCAP").slice(0, 10).toUpperCase();
+});
+
+function paintAt(ev) {
+  const rect = editor.getBoundingClientRect();
+  const x = Math.floor(((ev.clientX - rect.left) / rect.width) * GRID);
+  const y = Math.floor(((ev.clientY - rect.top) / rect.height) * GRID);
+  if (x < 0 || y < 0 || x >= GRID || y >= GRID) return;
+  const idx = y * GRID + x;
+  if (tool === "picker") {
+    if (pixels[idx]) $("paintColor").value = pixels[idx];
+    setTool("brush");
+    return;
+  }
+  pixels[idx] = tool === "eraser" ? null : $("paintColor").value;
+  render();
+}
+function setTool(t) {
+  tool = t;
+  document.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("active", b.dataset.tool === t));
+}
+document.querySelectorAll("[data-tool]").forEach(b => b.addEventListener("click", () => setTool(b.dataset.tool)));
+$("gridBtn").addEventListener("click", () => { showGrid = !showGrid; $("gridBtn").classList.toggle("active", showGrid); render(); });
+$("undoBtn").addEventListener("click", () => {
+  if (!history.length) return;
+  const prev = history.pop();
+  GRID = prev.grid;
+  pixels = prev.data;
+  document.querySelectorAll("#sizePills button").forEach(b => b.classList.toggle("active", Number(b.dataset.size) === GRID));
+  render();
+});
+editor.addEventListener("pointerdown", e => { pushUndo(); drawing = true; editor.setPointerCapture(e.pointerId); paintAt(e); });
+editor.addEventListener("pointermove", e => { if (drawing) paintAt(e); });
+editor.addEventListener("pointerup", () => drawing = false);
+
+function downloadBlob(blob, filename) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 500);
+}
+$("dlSvgBtn").addEventListener("click", () => {
+  const name = ($("iconName").value.trim() || "my-icon").replace(/[^a-zA-Z0-9._-]+/g, "-");
+  downloadBlob(new Blob([buildSvg()], { type: "image/svg+xml" }), `${name}.svg`);
+  setStatus(`Saved ${name}.svg`);
+});
+$("dlPngBtn").addEventListener("click", () => {
+  const name = ($("iconName").value.trim() || "my-icon").replace(/[^a-zA-Z0-9._-]+/g, "-");
+  const cv = composeExportCanvas();
+  const out = document.createElement("canvas");
+  out.width = 256; out.height = 256;
+  const c = out.getContext("2d");
+  c.imageSmoothingEnabled = false;
+  c.drawImage(cv, 0, 0, 256, 256);
+  out.toBlob(b => { downloadBlob(b, `${name}.png`); setStatus(`Saved ${name}.png (256px)`); });
+});
+$("copySvgBtn").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildSvg());
+    setStatus("Copied crisp SVG!");
+  } catch {
+    setStatus("Clipboard blocked — use SVG btn", "#f0be67");
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+#!/bin/bash
+set -euo pipefail
+
+win_json=$(hyprctl -j activewindow 2>/dev/null || true)
+if [[ -z $win_json || $win_json == "{}" ]]; then
+  exit 0
+fi
+
+IFS=$'\t' read -r pid addr is_term app_class < <(
+  jq -r '[
+    (.pid // 0 | tostring),
+    (.address // ""),
+    (((.tags // []) | any(startswith("terminal"))) | tostring),
+    (.class // .initialClass // "")
+  ] | @tsv' <<<"$win_json"
+)
+
+close_window() {
+  if [[ $addr =~ ^0x[0-9a-fA-F]+$ ]]; then
+    hyprctl dispatch "hl.dsp.window.close({ window = \"address:${addr}\" })" >/dev/null
+  else
+    hyprctl dispatch "hl.dsp.window.close()" >/dev/null
+  fi
+}
+
+if [[ -z $pid || $pid == "0" || $is_term == "true" ]]; then
+  close_window
+  exit 0
+fi
+
+case "${app_class,,}" in
+  alacritty|foot|org.codeberg.dnkl.foot|kitty|com.mitchellh.ghostty|wezterm)
+    close_window
+    exit 0
+    ;;
+  steam)
+    if command -v steam >/dev/null 2>&1; then
+      setsid -f steam -shutdown >/dev/null 2>&1 || true
+      exit 0
+    fi
+    ;;
+esac
+
+# Send SIGTERM so tray-enabled apps (Telegram, TeamSpeak, Discord, etc.)
+# quit completely instead of minimizing to the system tray.
+kill -TERM "$pid" 2>/dev/null || close_window

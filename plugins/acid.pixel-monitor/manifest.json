@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "acid.pixel-monitor",
+  "name": "Pixel Monitor",
+  "version": "1.0.0",
+  "author": "acid",
+  "description": "Standalone retro pixel fuel-cell system monitor (RAM, CPU, Temp, Disk) with percentage readout and Clean Deck popup",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Pixel Monitor",
+    "description": "Fuel-cell RAM/CPU/TEMP meter with percentage readout",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

@@ -1,0 +1,67 @@
+/* Orbital Drift (Night Voyage) — Hybrid Readable overrides for Steam (Graphite + Millennium) */
+:root {
+  --gr-accent: #f0be67 !important;
+  --gr-play: #f0be67 !important;
+  --gr-play-text: #060812 !important;
+  --gr-bg: #0f1226 !important;
+  --gr-surface: #0a0c1a !important;
+  --gr-surface-2: #141933 !important;
+  --gr-surface-3: #1a1f3d !important;
+  --gr-border: #28305c !important;
+  --gr-text: #dfe6fa !important;
+  --gr-text-2: #91a0c9 !important;
+  --gr-text-3: #6f7ba8 !important;
+  --od-cyan: #5ce1e6;
+  --od-mint: #6fd6a7;
+  --od-darker: #060812;
+  --od-pixel-font: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+  --gr-font: "Segoe UI Variable Text", system-ui, "Vazirmatn NL", sans-serif !important;
+}
+
+/* Sharp 0px geometry */
+button,
+input,
+[role="button"],
+[role="menu"],
+[role="menuitem"],
+[class*="Panel"],
+[class*="Dialog"],
+[class*="Modal"],
+[class*="Popup"],
+[class*="Menu"] {
+  border-radius: 0px !important;
+}
+
+/* Hybrid readable font: Terminess Nerd Font for headings, buttons, badges & nav */
+h1, h2, h3,
+button,
+[role="tab"],
+[role="menuitem"],
+[class*="Header"],
+[class*="Title"],
+[class*="Badge"],
+[class*="PlayButton"] {
+  font-family: var(--od-pixel-font) !important;
+  letter-spacing: 0.03em;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+::-webkit-scrollbar-track {
+  background: var(--od-darker) !important;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gr-border) !important;
+  border-radius: 0px !important;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--od-cyan) !important;
+}
+
+::selection {
+  background: #28305c !important;
+  color: #f0be67 !important;
+}

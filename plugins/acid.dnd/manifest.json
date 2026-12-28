@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "acid.dnd",
+  "name": "Always-On DND",
+  "version": "1.0.0",
+  "author": "acid",
+  "description": "Always-visible Silent / Do Not Disturb bell indicator for the Orbital Drift top bar",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Silent / DND",
+    "description": "Always-visible toggle for notification silencing",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "centerBegin"
+  }
+}
