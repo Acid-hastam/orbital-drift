@@ -23,25 +23,46 @@
 
 ## 🌌 Visual Showcase
 
+<p align="center">
+  <img src="assets/desktop.png" alt="Orbital Drift Full Desktop on Workspace 5" width="96%"/><br/>
+  <sub><b>Clean Workspace 5 Desktop</b> — Full Orbital Top Bar + Planet Horizon + Arcade Cartridge Dock w/ living synced pet</sub>
+</p>
+
+<p align="center">
+  <a href="assets/showcase.mp4">
+    <img src="https://img.shields.io/badge/▶_WATCH_SHOWCASE_VIDEO-1080p60_·_29s_·_w/_Music-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Showcase Video"/>
+  </a>
+</p>
+
+<p align="center">
+  <img src="assets/bar.png" alt="Orbital Drift Top Bar" width="100%"/><br/>
+  <sub><b>Orbital Top Bar (1:1)</b> — Slate frames + color stripe accents, pixel icons, live music, Shamsi clock, RAM & VPN</sub>
+</p>
+
+<p align="center">
+  <img src="assets/dock.png" alt="Orbital Drift Dock & Pet" width="68%"/><br/>
+  <sub><b>Arcade Cartridge Dock (1:1)</b> — Synced music pet + Style C Keycap app icons</sub>
+</p>
+
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/bar.png" alt="Orbital Drift Bar"/><br/>
-      <sub><b>Orbital Top Bar</b> — Slate frames + color stripe accents, pixel icons, no clutter</sub>
+      <img src="assets/menu.png" alt="Color-coded Pixel Menu"/><br/>
+      <sub><b>Pixel Sprite Menu</b> — Zero-duplicate color-coded 16×16 icons across all submenus</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/dock.png" alt="Orbital Drift Dock"/><br/>
-      <sub><b>Arcade Cartridge Dock</b> — Living synced pet & crisp cartridge launcher</sub>
+      <img src="assets/clock.png" alt="Shamsi Almanac Deck"/><br/>
+      <sub><b>Shamsi Almanac Deck</b> — Dual Jalali / Gregorian calendar, constellations & year progress</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="assets/menu.png" alt="Color-coded Pixel Menu"/><br/>
-      <sub><b>Pixel Sprite Menu</b> — Zero-duplicate color-coded 16×16 icons across all submenus</sub>
+      <img src="assets/vpn-passport-booth.png" alt="VPN Spaces Passport Booth"/><br/>
+      <sub><b>VPN Spaces Booth</b> — Iran ↔ DE/TR cat animation with <code>✓ OK</code> stamp squish</sub>
     </td>
     <td align="center">
-      <img src="assets/vpn-passport-booth.png" alt="VPN Passport Booth"/><br/>
-      <sub><b>VPN Spaces Booth</b> — Iran ↔ DE/TR cat animation with passport stamp squish</sub>
+      <img src="assets/music.png" alt="Pixel Music Deck"/><br/>
+      <sub><b>Pixel Music Deck</b> — Live Spotify vinyl spinner + ShellIpc knob controls</sub>
     </td>
   </tr>
   <tr>
