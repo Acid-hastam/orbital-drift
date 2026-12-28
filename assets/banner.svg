@@ -20,36 +20,60 @@
       <stop offset="0%" stop-color="#f0be67" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="innerFrame">
+      <rect x="16" y="16" width="1168" height="328"/>
+    </clipPath>
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect width="4" height="2" fill="#060812" fill-opacity="0.16"/>
     </pattern>
     <style>
       @keyframes twinkleA { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
       @keyframes twinkleB { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-      @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-      @keyframes shipDrift { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(5px, -8px); } }
+      @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+      @keyframes shipDrift { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(4px, -5px); } }
       @keyframes flameFlicker { 0%, 100% { opacity: 1; transform: scaleX(1); } 50% { opacity: 0.65; transform: scaleX(0.75); } }
       @keyframes cometMove {
-        0% { transform: translate(-120px, -40px); opacity: 0; }
-        10% { opacity: 1; }
-        65% { opacity: 1; }
-        100% { transform: translate(1180px, 240px); opacity: 0; }
+        0%   { transform: translate(-80px, 28px); opacity: 0; }
+        8%   { opacity: 0.95; }
+        85%  { opacity: 0.95; }
+        100% { transform: translate(1220px, 56px); opacity: 0; }
       }
-      @keyframes moonOrbit {
-        0% { transform: translate(-54px, 14px); }
-        25% { transform: translate(0px, -22px); }
-        50% { transform: translate(54px, -10px); }
-        75% { transform: translate(0px, 24px); }
-        100% { transform: translate(-54px, 14px); }
+      @keyframes cometMove2 {
+        0%, 42% { transform: translate(1220px, 38px); opacity: 0; }
+        50%     { opacity: 0.55; }
+        90%     { opacity: 0.55; }
+        100%    { transform: translate(-80px, 66px); opacity: 0; }
+      }
+      /* Outer elliptical orbit (rx=106, ry=54): far/top arc behind planet, near/bottom arc in front */
+      @keyframes moonOrbitPos {
+        0%     { transform: translate(-106px, 0px); }
+        12.5%  { transform: translate(-75px, -38px); }
+        25%    { transform: translate(0px, -54px); }
+        37.5%  { transform: translate(75px, -38px); }
+        50%    { transform: translate(106px, 0px); }
+        62.5%  { transform: translate(75px, 38px); }
+        75%    { transform: translate(0px, 54px); }
+        87.5%  { transform: translate(-75px, 38px); }
+        100%   { transform: translate(-106px, 0px); }
+      }
+      @keyframes moonDepthBack {
+        0%, 49.9%   { opacity: 1; }
+        50%, 100%   { opacity: 0; }
+      }
+      @keyframes moonDepthFront {
+        0%, 49.9%   { opacity: 0; }
+        50%, 100%   { opacity: 1; }
       }
       .tA { animation: twinkleA 2.8s steps(2) infinite; }
       .tB { animation: twinkleB 3.6s steps(2) infinite; }
       .tC { animation: twinkleA 4.4s steps(3) infinite; }
       .planet { animation: floatY 5.5s ease-in-out infinite; }
-      .ship { animation: shipDrift 4.2s ease-in-out infinite; }
+      .ship { animation: shipDrift 4.4s ease-in-out infinite; }
       .flame { transform-box: fill-box; transform-origin: right center; animation: flameFlicker 0.3s steps(2) infinite; }
-      .comet { animation: cometMove 7.5s linear infinite; }
-      .orbitMoon { animation: moonOrbit 9s ease-in-out infinite; }
+      .comet { animation: cometMove 8.5s linear infinite; }
+      .comet2 { animation: cometMove2 13s linear infinite; }
+      .orbitMoonBack { animation: moonOrbitPos 10s linear infinite, moonDepthBack 10s step-end infinite; }
+      .orbitMoonFront { animation: moonOrbitPos 10s linear infinite, moonDepthFront 10s step-end infinite; }
     </style>
   </defs>
 
@@ -114,18 +138,36 @@
     </g>
   </g>
 
-  <!-- Pixel shooting comet (looks great even when paused) -->
-  <g class="comet" shape-rendering="crispEdges">
-    <rect x="0" y="60" width="8" height="4" fill="#5ce1e6" opacity="0.20"/>
-    <rect x="8" y="62" width="12" height="4" fill="#5ce1e6" opacity="0.38"/>
-    <rect x="20" y="64" width="16" height="4" fill="#b38cd9" opacity="0.58"/>
-    <rect x="36" y="66" width="18" height="4" fill="#f0be67" opacity="0.82"/>
-    <rect x="52" y="66" width="8" height="8" fill="#ffd580"/>
-    <rect x="56" y="68" width="4" height="4" fill="#ffffff"/>
+  <!-- Background clipped shooting comets (strictly behind reticle, planet, moon & ship) -->
+  <g clip-path="url(#innerFrame)" shape-rendering="crispEdges">
+    <g class="comet">
+      <rect x="0"  y="0" width="10" height="4" fill="#5ce1e6" opacity="0.20"/>
+      <rect x="10" y="1" width="14" height="4" fill="#5ce1e6" opacity="0.40"/>
+      <rect x="24" y="2" width="16" height="4" fill="#b38cd9" opacity="0.62"/>
+      <rect x="40" y="3" width="18" height="4" fill="#f0be67" opacity="0.86"/>
+      <rect x="58" y="2" width="8"  height="8" fill="#ffd580"/>
+      <rect x="62" y="4" width="4"  height="4" fill="#ffffff"/>
+    </g>
+    <g class="comet2">
+      <rect x="16" y="2" width="40" height="4" fill="#5ce1e6" opacity="0.28"/>
+      <rect x="8"  y="1" width="16" height="4" fill="#dfe6fa" opacity="0.60"/>
+      <rect x="0"  y="0" width="6"  height="6" fill="#5ce1e6"/>
+    </g>
   </g>
 
-  <!-- Left: Pixel Ringed Planet + Orbiting Moon -->
-  <g transform="translate(178, 178)" class="planet" shape-rendering="crispEdges">
+  <!-- Left: Pixel Ringed Planet + Proper Back/Front Orbiting Moon -->
+  <g transform="translate(178, 178)" shape-rendering="crispEdges">
+   <g class="planet">
+    <!-- Subtle outer orbital track (visual guide) -->
+    <ellipse cx="0" cy="0" rx="106" ry="54" fill="none" stroke="#28305c" stroke-width="2" stroke-dasharray="6 8" opacity="0.55"/>
+
+    <!-- Orbiting moon: BACK arc (0%-50%, behind planet & rings) -->
+    <g class="orbitMoonBack">
+      <rect x="-8" y="-8" width="16" height="16" fill="#b8c4e6"/>
+      <rect x="-4" y="-4" width="4" height="4" fill="#6f7ba8"/>
+      <rect x="4"  y="4"  width="4" height="4" fill="#4f5a87"/>
+    </g>
+
     <!-- Back ring -->
     <rect x="-88" y="-8" width="176" height="6" fill="#5ce1e6" opacity="0.35"/>
     <rect x="-80" y="-14" width="160" height="6" fill="#f0be67" opacity="0.45"/>
@@ -151,18 +193,20 @@
     <rect x="48"  y="2"   width="46" height="8" fill="#f0be67"/>
     <rect x="-78" y="6"   width="156" height="6" fill="#ffd580"/>
     <rect x="-62" y="12"  width="124" height="4" fill="#5ce1e6"/>
-    <!-- Orbiting tiny pixel moon -->
-    <g class="orbitMoon">
+
+    <!-- Orbiting moon: FRONT arc (50%-100%, cleanly below planet & rings) -->
+    <g class="orbitMoonFront" opacity="0">
       <rect x="-8" y="-8" width="16" height="16" fill="#dfe6fa"/>
       <rect x="-4" y="-4" width="4" height="4" fill="#91a0c9"/>
       <rect x="4"  y="4"  width="4" height="4" fill="#6f7ba8"/>
     </g>
+   </g>
   </g>
 
-  <!-- Right: Pixel Starfighter + Space-Cat Helmet + Crescent Moon -->
+  <!-- Right: Pixel Crescent Moon (upper-right) + Starfighter (lower-left), generously separated -->
   <g transform="translate(1018, 174)" shape-rendering="crispEdges">
-    <!-- Glowing crescent moon behind ship (true transparent cutout, no bg mask) -->
-    <g transform="translate(26, -54)">
+    <!-- Glowing crescent moon well above & right of ship (abs x=1072..1116, y=82..130) -->
+    <g transform="translate(62, -92)">
       <rect x="4"  y="0"  width="28" height="8" fill="#ffd580"/>
       <rect x="-4" y="8"  width="20" height="8" fill="#ffd580"/>
       <rect x="-8" y="16" width="16" height="8" fill="#f0be67"/>
@@ -173,30 +217,32 @@
       <rect x="28" y="8"  width="6" height="6" fill="#ffd580" opacity="0.9"/>
       <rect x="28" y="34" width="6" height="6" fill="#e5a94c" opacity="0.9"/>
     </g>
-    <!-- Drifting starfighter mouse/ship -->
-    <g class="ship" transform="translate(-44, 10)">
-      <!-- Rocket thruster flame -->
-      <g class="flame">
-        <rect x="-34" y="8" width="28" height="16" fill="#e06c75"/>
-        <rect x="-26" y="12" width="20" height="8" fill="#f0be67"/>
-        <rect x="-16" y="14" width="10" height="4" fill="#ffd580"/>
+    <!-- Drifting starfighter mouse/ship lower & left (abs y=184..240, >=49px below moon even at peak drift) -->
+    <g transform="translate(-58, 22)">
+      <g class="ship">
+        <!-- Rocket thruster flame -->
+        <g class="flame">
+          <rect x="-34" y="8" width="28" height="16" fill="#e06c75"/>
+          <rect x="-26" y="12" width="20" height="8" fill="#f0be67"/>
+          <rect x="-16" y="14" width="10" height="4" fill="#ffd580"/>
+        </g>
+        <!-- Hull -->
+        <rect x="-6" y="0" width="60" height="32" fill="#28305c"/>
+        <rect x="0" y="-8" width="44" height="48" fill="#dfe6fa"/>
+        <rect x="12" y="-12" width="20" height="56" fill="#91a0c9"/>
+        <rect x="44" y="4" width="28" height="24" fill="#5ce1e6"/>
+        <rect x="72" y="10" width="12" height="12" fill="#ffd580"/>
+        <!-- Tiny cockpit visor w/ cat ears -->
+        <rect x="18" y="2" width="24" height="24" fill="#141933"/>
+        <rect x="20" y="0" width="6" height="6" fill="#f0be67"/>
+        <rect x="34" y="0" width="6" height="6" fill="#f0be67"/>
+        <rect x="20" y="8" width="20" height="14" fill="#f0be67"/>
+        <rect x="24" y="12" width="4" height="4" fill="#060812"/>
+        <rect x="32" y="12" width="4" height="4" fill="#060812"/>
+        <!-- Bottom bevel -->
+        <rect x="0" y="34" width="44" height="6" fill="#1a1f3d"/>
+        <rect x="44" y="24" width="28" height="4" fill="#299ba3"/>
       </g>
-      <!-- Hull -->
-      <rect x="-6" y="0" width="60" height="32" fill="#28305c"/>
-      <rect x="0" y="-8" width="44" height="48" fill="#dfe6fa"/>
-      <rect x="12" y="-12" width="20" height="56" fill="#91a0c9"/>
-      <rect x="44" y="4" width="28" height="24" fill="#5ce1e6"/>
-      <rect x="72" y="10" width="12" height="12" fill="#ffd580"/>
-      <!-- Tiny cockpit visor w/ cat ears -->
-      <rect x="18" y="2" width="24" height="24" fill="#141933"/>
-      <rect x="20" y="0" width="6" height="6" fill="#f0be67"/>
-      <rect x="34" y="0" width="6" height="6" fill="#f0be67"/>
-      <rect x="20" y="8" width="20" height="14" fill="#f0be67"/>
-      <rect x="24" y="12" width="4" height="4" fill="#060812"/>
-      <rect x="32" y="12" width="4" height="4" fill="#060812"/>
-      <!-- Bottom bevel -->
-      <rect x="0" y="34" width="44" height="6" fill="#1a1f3d"/>
-      <rect x="44" y="24" width="28" height="4" fill="#299ba3"/>
     </g>
   </g>
 

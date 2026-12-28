@@ -3,15 +3,24 @@
 ![Orbital Drift Banner](assets/banner.svg)
 
 <p>
-  <img src="https://img.shields.io/badge/Omarchy-Desktop_Suite-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Omarchy"/>
-  <img src="https://img.shields.io/badge/Hyprland-Wayland-0f1226?style=for-the-badge&labelColor=060812&color=5ce1e6" alt="Hyprland"/>
-  <img src="https://img.shields.io/badge/Corners-0px_Sharp-0f1226?style=for-the-badge&labelColor=060812&color=b38cd9" alt="0px"/>
-  <img src="https://img.shields.io/badge/Persian_RTL-Vazirmatn_NL-0f1226?style=for-the-badge&labelColor=060812&color=6fd6a7" alt="Vazirmatn NL"/>
-  <img src="https://img.shields.io/badge/License-MIT-0f1226?style=for-the-badge&labelColor=060812&color=e06c75" alt="MIT"/>
+  <img src="https://img.shields.io/badge/OMARCHY-DESKTOP_SUITE-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Omarchy"/>
+  <img src="https://img.shields.io/badge/HYPRLAND-WAYLAND-0f1226?style=for-the-badge&labelColor=060812&color=5ce1e6" alt="Hyprland"/>
+  <img src="https://img.shields.io/badge/CORNERS-0PX_SHARP-0f1226?style=for-the-badge&labelColor=060812&color=b38cd9" alt="0px Sharp"/>
+  <img src="https://img.shields.io/badge/PERSIAN_RTL-VAZIRMATN_NL-0f1226?style=for-the-badge&labelColor=060812&color=6fd6a7" alt="Vazirmatn NL"/>
+  <img src="https://img.shields.io/badge/LICENSE-MIT-0f1226?style=for-the-badge&labelColor=060812&color=e06c75" alt="MIT"/>
 </p>
 
-**✦ A cozy deep-space, retro pixel-art desktop rice for Omarchy & Hyprland ✦**  
+**✦ A cozy deep-space, retro pixel-art desktop suite for Omarchy & Hyprland ✦**  
 *Sharp `0px` mechanical keycaps · living pixel-art shell widgets · Shamsi calendar & Finglish dates · cohesive app themes*
+
+<p>
+  <a href="#-showcase">Showcase</a> ·
+  <a href="#-shell-widgets--overlays">Shell Widgets</a> ·
+  <a href="#-themed-apps--one-by-one">Themed Apps</a> ·
+  <a href="#-custom-craft">Icons &amp; Walls</a> ·
+  <a href="#-night-voyage-palette">Palette</a> ·
+  <a href="#-install">Install</a>
+</p>
 
 <pre>
 ·  ˚   *   .  　　 ✦  　  .  　˚   ·  　 *   .  　 ⊹  　 .  　 ✦   ·   ˚
@@ -21,100 +30,213 @@
 
 ---
 
-## 🌌 Visual Showcase
+## 🌌 Showcase
 
 <p align="center">
-  <img src="assets/desktop.png" alt="Orbital Drift Full Desktop on Workspace 5" width="96%"/><br/>
-  <sub><b>Clean Workspace 5 Desktop</b> — Full Orbital Top Bar + Planet Horizon + Arcade Cartridge Dock w/ living synced pet</sub>
+  <a href="assets/showcase.mp4" title="Click to watch full 1080p60 showcase video with music">
+    <img src="assets/showcase-preview.gif" alt="Orbital Drift Animated Preview" width="96%"/>
+  </a><br/>
+  <sub><b>Animated Preview Montage</b> — Click the preview or badge below for the full <code>1080p60</code> trailer with music</sub>
 </p>
 
 <p align="center">
   <a href="assets/showcase.mp4">
-    <img src="https://img.shields.io/badge/▶_WATCH_SHOWCASE_VIDEO-1080p60_·_29s_·_w/_Music-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Showcase Video"/>
+    <img src="https://img.shields.io/badge/▶_WATCH_FULL_SHOWCASE-1080P60_·_43S_·_W/_MUSIC-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Full Showcase Video"/>
   </a>
 </p>
 
 <p align="center">
-  <img src="assets/bar.png" alt="Orbital Drift Top Bar" width="100%"/><br/>
-  <sub><b>Orbital Top Bar (1:1)</b> — Slate frames + color stripe accents, pixel icons, live music, Shamsi clock, RAM & VPN</sub>
+  <img src="assets/desktop.png" alt="Orbital Drift Clean Desktop on Workspace 5" width="96%"/><br/>
+  <sub><b>Clean Workspace 5 Desktop</b> — Orbital Top Bar + Planet Horizon + Arcade Cartridge Dock w/ living synced pet</sub>
 </p>
 
 <p align="center">
-  <img src="assets/dock.png" alt="Orbital Drift Dock & Pet" width="68%"/><br/>
+  <img src="assets/bar.png" alt="Orbital Drift Top Bar (1:1)" width="100%"/><br/>
+  <sub><b>Orbital Top Bar (1:1)</b> — Uniform slate frames + color stripe accents, pixel icons, live music, Shamsi clock, RAM &amp; VPN</sub>
+</p>
+
+<p align="center">
+  <img src="assets/dock.png" alt="Arcade Cartridge Dock & Music Pet (1:1)" width="68%"/><br/>
   <sub><b>Arcade Cartridge Dock (1:1)</b> — Synced music pet + Style C Keycap app icons</sub>
 </p>
+
+---
+
+## 🧩 Shell Widgets & Overlays
+
+All screenshots below are captured cleanly on **Workspace 5** with sensitive local network IPs and city labels pixel-redacted.
 
 <table>
   <tr>
     <td align="center" width="50%">
       <img src="assets/menu.png" alt="Color-coded Pixel Menu"/><br/>
-      <sub><b>Pixel Sprite Menu</b> — Zero-duplicate color-coded 16×16 icons across all submenus</sub>
+      <sub><b>Pixel Sprite Menu</b> — Zero-duplicate 16×16 color-coded icons across every submenu</sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/clock.png" alt="Shamsi Almanac Deck"/><br/>
-      <sub><b>Shamsi Almanac Deck</b> — Dual Jalali / Gregorian calendar, constellations & year progress</sub>
+      <sub><b>Shamsi Almanac Deck</b> — Dual Jalali / Gregorian calendar, constellations &amp; year progress</sub>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td align="center" width="50%">
       <img src="assets/vpn-passport-booth.png" alt="VPN Spaces Passport Booth"/><br/>
       <sub><b>VPN Spaces Booth</b> — Iran ↔ DE/TR cat animation with <code>✓ OK</code> stamp squish</sub>
     </td>
-    <td align="center">
+    <td align="center" width="50%">
       <img src="assets/music.png" alt="Pixel Music Deck"/><br/>
-      <sub><b>Pixel Music Deck</b> — Live Spotify vinyl spinner + ShellIpc knob controls</sub>
+      <sub><b>Pixel Music Deck</b> — Live Spotify vinyl spinner + <code>ShellIpc</code> knob controls</sub>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <img src="assets/appgrid-keycap.png" alt="Style C Keycap App Grid"/><br/>
-      <sub><b>Style C Keycap App Grid</b> — 20×20 harmonized logos inside 30×30 keycaps</sub>
+    <td align="center" width="50%">
+      <img src="assets/widget-audio.png" alt="Audio Mixer Slim Studio Strip"/><br/>
+      <sub><b>Audio Mixer (acid.audio)</b> — Slim Studio Strip with amber output &amp; cyan mic meters</sub>
     </td>
-    <td align="center">
-      <img src="assets/firefox-keycaps.png" alt="Firefox Keycap Shortcuts"/><br/>
-      <sub><b>Firefox Space Home</b> — 8 mechanical keycap shortcuts (2×4 narrow / 1×8 wide)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="assets/spotify.png" alt="Spotify Orbital Drift"/><br/>
-      <sub><b>Spotify (Spicetify)</b> — Sharp deep-space theme with Vazirmatn NL support</sub>
-    </td>
-    <td align="center">
-      <img src="assets/steam.png" alt="Steam Millennium Orbital Drift"/><br/>
-      <sub><b>Steam (Millennium)</b> — Gold-accented cockpit UI with crisp edges</sub>
+    <td align="center" width="50%">
+      <img src="assets/widget-network.png" alt="Network Address Ledger"/><br/>
+      <sub><b>Network Ledger (acid.network)</b> — Route diagram, ping/loss &amp; DNS switcher <i>(IPs redacted)</i></sub>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td align="center" width="50%">
+      <img src="assets/widget-elsewhen.png" alt="World Orbit Solar Grid"/><br/>
+      <sub><b>World Orbit (acid.elsewhen)</b> — Live mini globe + 24-block solar daylight strip</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/widget-weather.png" alt="Weather Floating Sky Island"/><br/>
+      <sub><b>Weather (acid.weather)</b> — Floating pixel sky island &amp; 3-day outlook <i>(city redacted)</i></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/widget-monitor.png" alt="Display Pixel Calibration Bars"/><br/>
+      <sub><b>Display (acid.monitor)</b> — 1920×1080 · 180Hz reticle &amp; pixel calibration bars</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/widget-pixel-monitor.png" alt="SYS Monitor Fuel Cells"/><br/>
+      <sub><b>SYS Monitor (acid.pixel-monitor)</b> — RAM, CPU, temp, swap &amp; disk fuel cells</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/widget-atk-a9.png" alt="ATK Dragonfly A9 Blueprint"/><br/>
+      <sub><b>ATK A9 Blueprint</b> — DPI stages, polling rate &amp; hard-shadow keycap controls</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/widget-dnd.png" alt="Space Bot Bedtime Card"/><br/>
+      <sub><b>DND Space Bot (acid.dnd)</b> — Mini <i>Good night…</i> bedtime card under the bar icon</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
       <img src="assets/nearby.png" alt="LocalSend Beam Transfer Bay"/><br/>
       <sub><b>LocalSend (oma.nearby)</b> — Beam Transfer Bay UI + IPC state bridge</sub>
     </td>
-    <td align="center">
+    <td align="center" width="50%">
       <img src="assets/gamemode.png" alt="GameMode Starfighter Warp"/><br/>
-      <sub><b>GameMode Overlay</b> — Starfighter Warp notification banner</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="assets/icon-maker.png" alt="Orbital Icon Maker"/><br/>
-      <sub><b>Orbital Icon Maker</b> — Tiny floating 470×510 tool exporting exact Style C keycaps</sub>
-    </td>
-    <td align="center">
-      <img src="assets/cursor-4a.png" alt="Orbital Pixel Cursor 4A"/><br/>
-      <sub><b>Orbital-Pixel-Cursor (4A)</b> — Crisp custom binary XCursor pack (24/32/36px)</sub>
+      <sub><b>GameMode Overlay</b> — Starfighter Warp performance banner</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/icon-sheet-keycap.png" alt="46 Style C Keycap Icons Sheet" width="92%"/><br/>
-  <sub><b>All 46 Style C Keycap App Icons</b> — harmonized pixel logos with colored 3D bottom bevels</sub>
+  <img src="assets/appgrid-keycap.png" alt="Style C Keycap App Grid" width="88%"/><br/>
+  <sub><b>Style C Keycap App Grid</b> — 20×20 harmonized logos inside 30×30 beveled keycaps + per-app VPN routing</sub>
 </p>
 
 <p align="center">
-  <img src="assets/wallpapers.png" alt="Added Space Wallpapers" width="92%"/><br/>
-  <sub><b>9 Newly Curated Space Wallpapers</b> (13 total inside <code>theme/orbital-drift/backgrounds/</code>)</sub>
+  <img src="assets/widget-lock.png" alt="Orbital Vault Lock Screen" width="88%"/><br/>
+  <sub><b>Orbital Vault Lock Screen (acid.lock)</b> — Drifting Saturn &amp; moon, Space-Bot guard &amp; Shamsi Finglish date <i>(non-locking preview)</i></sub>
+</p>
+
+---
+
+## 🖥️ Themed Apps — One by One
+
+Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` corners, `Terminess Nerd Font` + `Vazirmatn NL` Persian RTL), captured cleanly on **Workspace 5**:
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/firefox-keycaps.png" alt="Firefox Space Home Keycaps"/><br/>
+      <sub><b>Firefox · Space Home</b> — Fullscreen <code>userChrome.css</code> + 8 Style C mechanical keycap shortcuts</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/spotify.png" alt="Spotify Spicetify Orbital Drift"/><br/>
+      <sub><b>Spotify · Spicetify</b> — Fullscreen deep-space Browse UI w/ unobstructed player bar</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/steam.png" alt="Steam Millennium Orbital Drift"/><br/>
+      <sub><b>Steam · Millennium</b> — Fullscreen sharp gold-accented cockpit Store view</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/app-obs.png" alt="OBS Studio OrbitalDrift.ovt"/><br/>
+      <sub><b>OBS Studio</b> — Custom <code>OrbitalDrift.ovt</code> zero-radius studio theme</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/app-mpv.png" alt="mpv Orbital Drift OSD"/><br/>
+      <sub><b>mpv</b> — Custom <code>Terminess</code> OSD bar + crisp <code>Vazirmatn NL</code> Persian subtitles</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/app-alacritty.png" alt="Alacritty + Starship T4 + Branding"/><br/>
+      <sub><b>Alacritty · Starship T4</b> — Saturn ASCII branding + Block Keycap prompt</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/app-lf.png" alt="lf File Manager"/><br/>
+      <sub><b>lf</b> — Custom Orbital colors, nerd icons, preview scripts &amp; bottom keybind ruler</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/app-cliamp.png" alt="cliamp Terminal Player"/><br/>
+      <sub><b>cliamp</b> — Terminal radio &amp; player styled via <code>orbital-drift.toml</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/app-folio.png" alt="Folio File Manager"/><br/>
+      <sub><b>Folio (Files)</b> — Multi-column browser styled by Omarchy's Qt palette</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/app-chromium.png" alt="Chromium Managed Color Policy"/><br/>
+      <sub><b>Chromium</b> — Managed <code>#0f1226</code> theme policy matching the deck surface</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/app-gtk4-papers.png" alt="GTK4 Document Viewer (Papers)"/><br/>
+      <sub><b>GTK3 / GTK4 (Papers)</b> — Sharp <code>0px</code> containers &amp; gold action buttons</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/icon-maker.png" alt="Orbital Icon Maker"/><br/>
+      <sub><b>Orbital Icon Maker</b> — Floating <code>470×510</code> tool exporting exact Style C keycap SVGs</sub>
+    </td>
+  </tr>
+</table>
+
+> **Privacy note:** **Discord (Vencord)**, **Telegram Desktop** (`.tdesktop-theme` with mint seen-tick fix), and **TeamSpeak 3** (`orbital_drift.qss`) are fully themed inside this repository but intentionally excluded from screenshots because launching them opens live private chats, usernames, or server connections.
+
+---
+
+## 🛠️ Custom Craft
+
+<p align="center">
+  <img src="assets/icon-sheet-keycap.png" alt="All 46 Style C Keycap App Icons" width="92%"/><br/>
+  <sub><b>46 Style C Keycap App Icons</b> — <code>20×20</code> harmonized logos centered inside <code>30×30</code> beveled keycaps</sub>
+</p>
+
+<p align="center">
+  <img src="assets/cursor-4a.png" alt="Orbital-Pixel-Cursor 4A Pack" width="76%"/><br/>
+  <sub><b>Orbital-Pixel-Cursor (4A)</b> — Crisp binary XCursor theme built at <code>24px</code>, <code>32px</code>, and <code>36px</code></sub>
+</p>
+
+<p align="center">
+  <img src="assets/wallpapers.png" alt="9 Newly Curated Space Wallpapers" width="92%"/><br/>
+  <sub><b>9 Newly Curated Space Wallpapers</b> — 13 total inside <code>theme/orbital-drift/backgrounds/</code></sub>
 </p>
 
 ---
@@ -123,72 +245,94 @@
 
 | Swatch | Token | Hex | Role |
 | :---: | :--- | :--- | :--- |
-| ![#060812](https://img.shields.io/badge/-%20-060812?style=flat-square) | `void` | `#060812` | Deepest backdrop & drop shadow |
-| ![#0a0c1a](https://img.shields.io/badge/-%20-0a0c1a?style=flat-square) | `abyss` | `#0a0c1a` | Popovers, headers, base panels |
+| ![#060812](https://img.shields.io/badge/-%20-060812?style=flat-square) | `void` | `#060812` | Deepest backdrop & hard drop shadow |
+| ![#0a0c1a](https://img.shields.io/badge/-%20-0a0c1a?style=flat-square) | `abyss` | `#0a0c1a` | Popovers, headers & base panels |
 | ![#0f1226](https://img.shields.io/badge/-%20-0f1226?style=flat-square) | `deck` | `#0f1226` | Primary window / surface fill |
-| ![#141933](https://img.shields.io/badge/-%20-141933?style=flat-square) | `keycap` | `#141933` | Cards, keycap tiles, bar chips |
+| ![#141933](https://img.shields.io/badge/-%20-141933?style=flat-square) | `keycap` | `#141933` | Cards, keycap tiles & bar chips |
 | ![#1a1f3d](https://img.shields.io/badge/-%20-1a1f3d?style=flat-square) | `elevated` | `#1a1f3d` | Hover states & recessed strips |
 | ![#28305c](https://img.shields.io/badge/-%20-28305c?style=flat-square) | `slate` | `#28305c` | Crisp `0px` frame borders |
 | ![#f0be67](https://img.shields.io/badge/-%20-f0be67?style=flat-square) | `gold` | `#f0be67` | Primary starlight accent |
-| ![#ffd580](https://img.shields.io/badge/-%20-ffd580?style=flat-square) | `amber` | `#ffd580` | Active highlight / key bevel |
-| ![#5ce1e6](https://img.shields.io/badge/-%20-5ce1e6?style=flat-square) | `cyan` | `#5ce1e6` | Network, telemetry, VPN stripe |
-| ![#6fd6a7](https://img.shields.io/badge/-%20-6fd6a7?style=flat-square) | `mint` | `#6fd6a7` | Online, success, seen ticks |
-| ![#b38cd9](https://img.shields.io/badge/-%20-b38cd9?style=flat-square) | `violet` | `#b38cd9` | Nebula accent, media badges |
-| ![#e06c75](https://img.shields.io/badge/-%20-e06c75?style=flat-square) | `coral` | `#e06c75` | Alerts, stop actions, danger |
+| ![#ffd580](https://img.shields.io/badge/-%20-ffd580?style=flat-square) | `amber` | `#ffd580` | Active highlight & keycap bevel |
+| ![#5ce1e6](https://img.shields.io/badge/-%20-5ce1e6?style=flat-square) | `cyan` | `#5ce1e6` | Network, telemetry & VPN stripe |
+| ![#6fd6a7](https://img.shields.io/badge/-%20-6fd6a7?style=flat-square) | `mint` | `#6fd6a7` | Online, success & Telegram seen ticks |
+| ![#b38cd9](https://img.shields.io/badge/-%20-b38cd9?style=flat-square) | `violet` | `#b38cd9` | Nebula accent, DND & media badges |
+| ![#e06c75](https://img.shields.io/badge/-%20-e06c75?style=flat-square) | `coral` | `#e06c75` | Alerts, stop actions & danger |
 | ![#dfe6fa](https://img.shields.io/badge/-%20-dfe6fa?style=flat-square) | `fg` | `#dfe6fa` | Primary text |
 | ![#91a0c9](https://img.shields.io/badge/-%20-91a0c9?style=flat-square) | `sub` | `#91a0c9` | Secondary labels |
 | ![#6f7ba8](https://img.shields.io/badge/-%20-6f7ba8?style=flat-square) | `dim` | `#6f7ba8` | Muted metadata |
 
-**Typography:** `Terminess Nerd Font` for headers, badges, OSD, timestamps, and code · clean sans-serif for readable body text · **`Vazirmatn NL`** as primary Persian (RTL) fallback across fontconfig and apps.
+**Typography:** `Terminess Nerd Font` for headers, tabs, badges, OSD, timestamps & code · readable sans-serif for body copy · **`Vazirmatn NL`** as primary Persian (RTL) fallback across fontconfig, Firefox, mpv & desktop apps.
 
 ---
 
-## 🛰️ What's Inside
+## 🛰️ Architecture & Inventory
 
 ```text
 orbital-drift/
 ├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme, 13 space wallpapers
-├── icons/                   # 46 Style C Keycap SVGs + icon.svg + rebuild_app_icons_keycap.py
-├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor theme (24/32/36px)
+├── icons/app-icons/         # 46 Style C Keycap SVGs + icon.svg + rebuild_app_icons_keycap.py
+├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor pack (24/32/36px)
 ├── plugins/                 # 23 active Omarchy shell plugins (QML / JS)
-├── hypr/                    # Hyprland Lua configs (no hyprbars, cursor persist, float rules, ShellIpc binds)
-├── shell/                   # shell.json, Starship T4 prompt, fontconfig, gamemode.ini, xdg-terminals.list
+├── hypr/                    # Hyprland Lua configs (cursor persist, float rules, ShellIpc knob binds)
+├── shell/                   # shell.json, Starship T4 prompt, fontconfig, gamemode.ini, terminal defaults
 ├── tools/                   # Orbital Icon Maker (HTML + .desktop), gamemode-notify, btop-zoom, quit helper
 ├── apps/                    # Firefox, Spicetify, Vencord, Millennium, TS3, OBS, mpv, cliamp, lf, GTK3/4, Chromium, Branding
-├── assets/                  # Animated galaxy SVG banner + live screenshots
-└── install.sh               # Safe installer with automatic timestamped backups
+├── assets/                  # Fixed animated banner.svg, showcase.mp4, showcase-preview.gif & WS5 screenshots
+└── install.sh               # Safe installer with automatic timestamped backups (never runs sudo)
 ```
 
-### Active Omarchy Plugins (`23`)
+<details>
+<summary><b>📦 All 23 Active Omarchy Shell Plugins</b></summary>
+
 | Category | Plugins |
 | :--- | :--- |
 | **Core Shell & Bar** | `acid.orbital-bar`, `acid.workspaces`, `bibek.menu`, `acid.dock`, `acid.osd`, `acid.system-update`, `acid.tray` |
-| **Clock, Sky & Status** | `acid.clock` (Shamsi + Almanac), `acid.elsewhen` (24-block solar grid), `acid.weather`, `acid.dnd` (Space Bot Awake/Sleep + bedtime notif), `acid.pixel-monitor` |
-| **Media & Controls** | `acid.pixel-music` (with `ShellIpc` knob controls), `acid.audio` (Slim Studio Strip + Spotify mute), `acid.network` (Address Ledger), `acid.monitor` (Pixel Calibration Bars), `acid.keyboard-layout` |
-| **Lock, Alerts & Extras** | `acid.lock` (Reticle + Space-Bot Guard + Shamsi Finglish date), `acid.notifications` (Starfighter Warp GameMode OSD), `io.github.acid-hastam.vpn-spaces` (Passport Booth cat), `local.atk-a9`, `oma.nearby` (Beam Transfer Bay), `com.codazzel.input-osd` |
+| **Clock, Sky & Status** | `acid.clock` *(Shamsi Almanac)*, `acid.elsewhen` *(24-block solar grid)*, `acid.weather` *(floating sky island)*, `acid.dnd` *(Space Bot bedtime card)*, `acid.pixel-monitor` *(fuel cells)* |
+| **Media & Controls** | `acid.pixel-music` *(`ShellIpc` knob)*, `acid.audio` *(Slim Studio Strip + Spotify mute)*, `acid.network` *(Address Ledger)*, `acid.monitor` *(calibration bars)*, `acid.keyboard-layout` |
+| **Lock, Alerts & Extras** | `acid.lock` *(Orbital Vault + Space-Bot Guard)*, `acid.notifications` *(GameMode Starfighter Warp)*, `io.github.acid-hastam.vpn-spaces` *(Passport Booth cat)*, `local.atk-a9`, `oma.nearby` *(Beam Transfer Bay)*, `com.codazzel.input-osd` |
 
-### Themed Apps
-- **Firefox:** Deep-space `about:home` + `userChrome.css` + **8 Style C Mechanical Keycap shortcuts** (`ip-api`, `github`, `steam`, `steamdb`, `youtube`, `twitch`, `omarchy plugins`, `spotify`).
-- **Spotify (Spicetify)** · **Discord (Vencord)** · **Steam (Millennium)** · **TeamSpeak 3** · **OBS Studio (`OrbitalDrift.ovt`)** · **Telegram Desktop** (rebuilt `.tdesktop-theme` with mint seen-tick fix)
-- **mpv** · **cliamp** · **lf** · **GTK3 & GTK4** · **Chromium** (`color.json`) · **Alacritty** (default terminal) · **Starship (`T4 · Block Keycap`)** · **Omarchy branding (`about.txt`, `screensaver.txt`)**
+</details>
+
+<details>
+<summary><b>🎨 All Themed Apps &amp; Configs</b></summary>
+
+| App / Tool | Path | Highlights |
+| :--- | :--- | :--- |
+| **Firefox** | `apps/firefox/chrome/` | Deep-space `about:home`, `userChrome.css`, 8 Style C keycaps (`ip-api`, `github`, `steam`, `steamdb`, `youtube`, `twitch`, `plugins`, `spotify`) |
+| **Spotify** | `apps/spicetify/orbital-drift/` | Night Voyage Spicetify theme with `Vazirmatn NL` Persian typography |
+| **Steam** | `apps/millennium/` | Sharp gold-accented Millennium cockpit CSS & config |
+| **Discord** | `apps/vencord/orbital-drift.theme.css` | Sharp deep-space Vencord theme *(skipped in shots for DM privacy)* |
+| **Telegram Desktop** | `theme/orbital-drift/orbital-drift.tdesktop-theme` | Full palette + mint seen-tick fix *(skipped in shots for chat privacy)* |
+| **TeamSpeak 3** | `apps/teamspeak3/styles/` | Matching `orbital_drift.qss` + chat QSS *(skipped in shots for server privacy)* |
+| **OBS Studio** | `apps/obs-studio/themes/OrbitalDrift.ovt` | Zero-radius deep-space studio theme |
+| **mpv** | `apps/mpv/` | `Terminess` OSD progress bar + `Vazirmatn NL` subtitles |
+| **cliamp** | `apps/cliamp/themes/orbital-drift.toml` | Matching deep-space terminal music player |
+| **lf** | `apps/lf/` | Colors, nerd icons, preview scripts & custom keybind ruler |
+| **GTK3 / GTK4** | `apps/gtk/` | Sharp `0px` containers, headers & gold action buttons |
+| **Chromium** | `apps/chromium/color.json` | Managed `#0f1226` color policy |
+| **Alacritty & Starship** | `shell/starship.toml`, `shell/xdg-terminals.list` | Alacritty default + `T4 · Block Keycap` prompt |
+| **Omarchy Branding** | `apps/branding/` | Pixel Saturn `about.txt` & `screensaver.txt` |
+
+</details>
 
 ---
 
-## 🚀 Quick Install
+## 🚀 Install
 
 ```bash
 git clone https://github.com/Acid-hastam/orbital-drift.git
 cd orbital-drift
 
-# Install theme + icons + cursor + plugins + tools + app themes
-# (Automatically backs up any overwritten file to ~/.orbital-drift-backup-<timestamp>/)
+# Full suite: theme + icons + cursor + 23 plugins + tools + app themes
+# (Automatically backs up overwritten files to ~/.orbital-drift-backup-<timestamp>/)
 ./install.sh
 
-# Or install only the base theme & wallpapers:
+# Or install only the base theme & 13 wallpapers:
 ./install.sh --theme-only
 ```
 
-Then finish syncing system caches:
+Refresh caches & reload:
+
 ```bash
 gtk-update-icon-cache -f -t ~/.local/share/icons/hicolor || true
 fc-cache -f
@@ -197,19 +341,19 @@ hyprctl setcursor Orbital-Pixel-Cursor 24
 omarchy restart shell
 ```
 
-> **Note:**
-> - **Chromium** color policy is not auto-copied with `sudo` by `install.sh`. Apply it manually if desired:
+> **Important notes:**
+> - **Chromium policy** is not auto-copied with `sudo` by `install.sh`. Apply it manually if desired:  
 >   `sudo install -Dm644 apps/chromium/color.json /etc/chromium/policies/managed/color.json`
-> - **Telegram Desktop:** Apply `theme/orbital-drift/orbital-drift.tdesktop-theme` from Telegram settings.
-> - **Firefox:** Copy `apps/firefox/chrome` into your Firefox profile directory (and symlink it into any VPN Firefox profiles — never symlink `user.js`).
-> - **`hypr/bindings.lua`:** Uses `acid.pixel-music` `ShellIpc` for the keyboard knob (`XF86AudioRaise/LowerVolume/Mute`) and `CTRL+ALT+LEFT/RIGHT/SPACE`, while `SUPER + knob` controls system volume. Review `hypr/` before overwriting personal bindings!
+> - **Telegram Desktop:** Import `theme/orbital-drift/orbital-drift.tdesktop-theme` in Telegram → Settings → Chat Settings.
+> - **Firefox:** Copy `apps/firefox/chrome/` into your main Firefox profile directory (and symlink `chrome/` only into any VPN Firefox profiles — never symlink `user.js`).
+> - **`hypr/bindings.lua`:** Maps `XF86AudioRaise/LowerVolume/Mute` and `CTRL+ALT+LEFT/RIGHT/SPACE` to `acid.pixel-music` via `ShellIpc`, while `SUPER + knob` controls system volume. Review `hypr/` before overwriting personal bindings.
 
 ---
 
 ## 🙏 Credits & Licenses
 
 - Original **Orbital Drift** palette, custom plugins (`acid.*`), configs, `Orbital-Pixel-Cursor`, `Orbital Icon Maker`, and `rebuild_app_icons_keycap.py`: **MIT License** — see [`LICENSE`](LICENSE).
-- Built on top of and extending awesome upstream plugins (`.git` stripped for clean bundling):
+- Built on top of and extending awesome upstream Omarchy plugins (`.git` stripped for clean bundling):
   - [`BibekBhusal0/omarchy-better-menu`](https://github.com/BibekBhusal0/omarchy-better-menu) (`bibek.menu`)
   - [`jfg96/omarchy-nearby`](https://github.com/jfg96/omarchy-nearby) (`oma.nearby`)
   - [`rezar-84/omarchy-input-osd`](https://github.com/rezar-84/omarchy-input-osd) (`com.codazzel.input-osd`)
