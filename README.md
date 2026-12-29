@@ -316,7 +316,7 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 ```text
 orbital-drift/
 ├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme (B+C bg), 13 space wallpapers
-├── icons/                   # 4 switchable 49-icon packs (Glyph, Sticker, Neon, Cartridge) + legacy orbital-pixel
+├── icons/                   # 4 switchable 49-icon packs (Glyph, Sticker, Neon, Cartridge), app-icons & orbital-pixel (47 each), rebuild_app_icons_keycap.py
 ├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor pack (24/32/36px, incl. diagonal resize)
 ├── plugins/                 # 24 active Omarchy shell plugins (QML / JS)
 ├── hypr/                    # Hyprland Lua configs (cursor persist, float rules, autostart lock-on-boot, ShellIpc binds)
@@ -398,7 +398,8 @@ omarchy restart shell
 
 ## 🙏 Credits & Licenses
 
-- Original **Orbital Drift** palette, custom plugins (`acid.*`), configs, `Orbital-Pixel-Cursor`, `Orbital Icon Maker`, and `rebuild_app_icons_keycap.py`: **MIT License** — see [`LICENSE`](LICENSE).
+- Original **Orbital Drift** palette, custom plugins (`acid.*`), configs, `Orbital-Pixel-Cursor`, `Orbital Icon Maker`, and [`icons/rebuild_app_icons_keycap.py`](icons/rebuild_app_icons_keycap.py): **MIT License** — see [`LICENSE`](LICENSE).
+- Third-party plugin, `omarchy.lock` clone, and wallpaper notices: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 - Built on top of and extending awesome upstream Omarchy plugins (`.git` stripped for clean bundling):
   - [`BibekBhusal0/omarchy-better-menu`](https://github.com/BibekBhusal0/omarchy-better-menu) (`bibek.menu`)
   - [`jfg96/omarchy-nearby`](https://github.com/jfg96/omarchy-nearby) (`oma.nearby`)

@@ -277,12 +277,12 @@
     <g transform="translate(-225, 0)">
       <rect x="-66" y="0" width="132" height="26" fill="#141933" stroke="#28305c" stroke-width="2"/>
       <rect x="-66" y="22" width="132" height="4" fill="#f0be67"/>
-      <text x="0" y="17" fill="#ffd580">23 PLUGINS</text>
+      <text x="0" y="17" fill="#ffd580">24 PLUGINS</text>
     </g>
     <g transform="translate(-75, 0)">
       <rect x="-66" y="0" width="132" height="26" fill="#141933" stroke="#28305c" stroke-width="2"/>
       <rect x="-66" y="22" width="132" height="4" fill="#5ce1e6"/>
-      <text x="0" y="17" fill="#5ce1e6">46 KEYCAP ICONS</text>
+      <text x="0" y="17" fill="#5ce1e6">4×49 ICONS</text>
     </g>
     <g transform="translate(75, 0)">
       <rect x="-66" y="0" width="132" height="26" fill="#141933" stroke="#28305c" stroke-width="2"/>
