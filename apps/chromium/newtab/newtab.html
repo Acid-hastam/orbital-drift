@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbital Drift</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23060812'/%3E%3Crect x='4' y='1' width='8' height='2' fill='%235ce1e6'/%3E%3Crect x='2' y='3' width='2' height='2' fill='%235ce1e6'/%3E%3Crect x='12' y='3' width='2' height='2' fill='%23f0be67'/%3E%3Crect x='1' y='5' width='2' height='6' fill='%232c7f99'/%3E%3Crect x='13' y='5' width='2' height='6' fill='%23f0be67'/%3E%3Crect x='2' y='11' width='2' height='2' fill='%236fd6a7'/%3E%3Crect x='12' y='11' width='2' height='2' fill='%23d99b38'/%3E%3Crect x='4' y='13' width='8' height='2' fill='%236fd6a7'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23060812'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%235ce1e6'/%3E%3Crect x='6' y='6' width='2' height='2' fill='%23dfe6fa'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="newtab.css" />
+</head>
+<body>
+  <div class="od-bg-stars-a" aria-hidden="true"></div>
+  <div class="od-bg-stars-b" aria-hidden="true"></div>
+
+  <!-- Floating deep-space pixel art matching Firefox Space Home -->
+  <div class="od-saturn" aria-hidden="true"></div>
+  <div class="od-moon" aria-hidden="true"></div>
+  <div class="od-probe" aria-hidden="true"></div>
+  <div class="od-meteor od-meteor-cyan" aria-hidden="true"></div>
+  <div class="od-meteor od-meteor-gold" aria-hidden="true"></div>
+
+  <!-- Top-right Shamsi + Live Clock HUD Card -->
+  <aside class="od-hud-card" id="hudCard">
+    <div class="od-hud-top">
+      <span class="od-dot"></span>
+      <span id="hudClock">--:--</span>
+    </div>
+    <div class="od-hud-sub" id="hudDate">Loading date…</div>
+    <div class="od-hud-meta">NIGHT VOYAGE · 0PX</div>
+  </aside>
+
+  <main class="od-center">
+    <!-- Crisp Orbital Chromium Emblem -->
+    <div class="od-hero">
+      <svg class="od-logo" viewBox="0 0 24 24" width="64" height="64" shape-rendering="crispEdges" aria-hidden="true">
+        <!-- Outer pixel ring -->
+        <rect x="7" y="1" width="10" height="2" fill="#5ce1e6"/>
+        <rect x="4" y="3" width="3" height="2" fill="#5ce1e6"/>
+        <rect x="17" y="3" width="3" height="2" fill="#f0be67"/>
+        <rect x="2" y="5" width="2" height="3" fill="#5ce1e6"/>
+        <rect x="20" y="5" width="2" height="3" fill="#f0be67"/>
+        <rect x="1" y="8" width="2" height="8" fill="#2c7f99"/>
+        <rect x="21" y="8" width="2" height="8" fill="#f0be67"/>
+        <rect x="2" y="16" width="2" height="3" fill="#6fd6a7"/>
+        <rect x="20" y="16" width="2" height="3" fill="#d99b38"/>
+        <rect x="4" y="19" width="3" height="2" fill="#6fd6a7"/>
+        <rect x="17" y="19" width="3" height="2" fill="#d99b38"/>
+        <rect x="7" y="21" width="10" height="2" fill="#6fd6a7"/>
+        <!-- Color sectors -->
+        <rect x="7" y="3" width="10" height="5" fill="#1a3b5c"/>
+        <rect x="4" y="5" width="4" height="7" fill="#154f5e"/>
+        <rect x="16" y="5" width="4" height="10" fill="#5e4418"/>
+        <rect x="5" y="12" width="6" height="8" fill="#174d3b"/>
+        <rect x="11" y="15" width="7" height="5" fill="#2e2452"/>
+        <!-- Center orb -->
+        <rect x="8" y="8" width="8" height="8" fill="#060812"/>
+        <rect x="9" y="9" width="6" height="6" fill="#5ce1e6"/>
+        <rect x="10" y="10" width="2" height="2" fill="#dfe6fa"/>
+        <!-- Diagonal divider rays -->
+        <rect x="9" y="8" width="11" height="1" fill="#060812"/>
+        <rect x="4" y="6" width="5" height="2" fill="#060812"/>
+        <rect x="10" y="16" width="2" height="5" fill="#060812"/>
+        <!-- Tiny gold spark -->
+        <rect x="20" y="2" width="2" height="2" fill="#ffd580"/>
+      </svg>
+      <div class="od-wordmark">Chromium</div>
+    </div>
+
+    <div class="od-subtitle">◆ ORBITAL DRIFT  //  NIGHT VOYAGE</div>
+
+    <!-- Command-Deck Search Bar w/ gold/cyan corner reticle brackets -->
+    <form class="od-search" id="searchForm" autocomplete="off">
+      <div class="od-engine-badge" id="engineBtn" title="Click or press Tab to switch search engine">
+        <span id="engineIcon">G</span>
+      </div>
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search or enter address…"
+        spellcheck="false"
+        autofocus
+      />
+      <button type="submit" class="od-search-go" title="Search">↵</button>
+    </form>
+
+    <!-- 8 Style C Mechanical Keycap Shortcuts (exact Firefox pins) -->
+    <section class="od-keycaps" id="keycapsGrid" aria-label="Pinned shortcuts"></section>
+  </main>
+
+  <!-- Subtle bottom-left status hint -->
+  <div class="od-footer-hint">
+    <span class="od-kbd">/</span> search · <span class="od-kbd">Tab</span> engine · <span class="od-kbd">1-8</span> launch
+  </div>
+
+  <!-- Customize button (bottom-right, matches Firefox gold pixel button) -->
+  <button class="od-customize-btn" id="customizeBtn" title="Customize Space Home" aria-label="Customize Space Home">✎</button>
+
+  <!-- Compact Customize Drawer -->
+  <div class="od-panel hidden" id="customizePanel">
+    <div class="od-panel-head">
+      <span>◆ SPACE HOME</span>
+      <button class="od-icon-close" id="closePanelBtn">✕</button>
+    </div>
+    <label class="od-toggle-row">
+      <span>Space animations</span>
+      <input type="checkbox" id="animToggle" checked />
+    </label>
+    <label class="od-toggle-row">
+      <span>Show Shamsi clock HUD</span>
+      <input type="checkbox" id="hudToggle" checked />
+    </label>
+    <div class="od-panel-actions">
+      <button id="addShortcutBtn" class="od-btn-gold">+ Add Keycap</button>
+      <button id="resetPinsBtn" class="od-btn-slate">Reset 8 Pins</button>
+    </div>
+    <form id="addForm" class="od-add-form hidden">
+      <input type="text" id="newLabel" placeholder="Label (e.g. reddit)" maxlength="16" required />
+      <input type="url" id="newUrl" placeholder="https://..." required />
+      <button type="submit" class="od-btn-gold">Save</button>
+    </form>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

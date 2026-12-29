@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Orbital Drift — Space Home",
+  "version": "1.0.1",
+  "description": "Animated Night Voyage deep-space New Tab page with 8 Style C mechanical pixel keycaps.",
+  "permissions": ["tabs"],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  }
+}

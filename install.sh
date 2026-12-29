@@ -121,6 +121,7 @@ echo "  hyprctl setcursor Orbital-Pixel-Cursor 24"
 echo "  omarchy restart shell"
 echo ""
 echo "Manual optional steps:"
-echo "  - Chromium policy: sudo install -Dm644 apps/chromium/color.json /etc/chromium/policies/managed/color.json"
+echo "  - Chromium policy: sudo install -Dm644 apps/chromium/color.json /etc/chromium/policies/managed/color.json
+  - Chromium Space Home: copy apps/chromium/newtab/ to ~/.config/chromium-orbital-drift/newtab, append it to --load-extension= and add --disable-features=NtpFooter,NewTabFooter in ~/.config/chromium-flags.conf (apps/chromium/theme/ is optional; only works if managed color.json is moved/removed)"
 echo "  - Firefox: copy apps/firefox/chrome/ into your Firefox profile directory"
 echo "  - Telegram: apply theme/orbital-drift/orbital-drift.tdesktop-theme inside Telegram Desktop"

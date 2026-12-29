@@ -36,12 +36,12 @@
   <a href="assets/showcase.mp4" title="Click to watch full 1080p60 trailer with beat-synced pixel SFX">
     <img src="assets/showcase-preview.webp" alt="Orbital Drift True-Color Animated Preview" width="96%"/>
   </a><br/>
-  <sub><b>True-Color Animated Preview (24-bit WebP)</b> — Click the preview or badge below for the full <code>1080p60</code> trailer with <b>beat-synced cosmic music &amp; pixel SFX</b> (audio-reactive EQ · 10 retro transitions · all 24 plugins &amp; apps)</sub>
+  <sub><b>True-Color Animated Preview (24-bit WebP)</b> — Click the preview or badge below for the full <code>1080p60 · 60s</code> trailer packed with <b>real live desktop animations</b> (Firefox &amp; Chromium Space Home, Orbital Vault lock screen, Dock Cat, all 5 animated toasts/OSD &amp; rebalanced sidechained SFX)</sub>
 </p>
 
 <p align="center">
   <a href="assets/showcase.mp4">
-    <img src="https://img.shields.io/badge/▶_WATCH_FULL_TRAILER-1080P60_·_43S_·_BEAT--SYNCED_SFX-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Full Showcase Trailer"/>
+    <img src="https://img.shields.io/badge/▶_WATCH_FULL_TRAILER-1080P60_·_60S_·_LIVE_DESKTOP_%26_SFX-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Full Showcase Trailer"/>
   </a>
 </p>
 
@@ -56,132 +56,132 @@
 </p>
 
 <p align="center">
-  <img src="assets/dock.png" alt="Arcade Cartridge Dock & Music Pet (1:1)" width="68%"/><br/>
-  <sub><b>Arcade Cartridge Dock (1:1)</b> — Synced music pet + Style C Keycap app icons</sub>
+  <img src="assets/anim-dock.webp" alt="Orbital Dock & Living Pet (Live Animated)" width="68%"/><br/>
+  <sub><b>Orbital Dock (Live · 1:1)</b> — Living pixel pet + latest <b>Full-Bleed Pixel Glyph</b> app icons (<code>orbital-glyph</code>)</sub>
 </p>
 
 ---
 
 ## 🧩 Shell Widgets & Overlays
 
-All screenshots below are captured cleanly on **Workspace 5** with sensitive local network IPs and city labels pixel-redacted.
+Every single widget, popup, pet, toast, and overlay below is a **live, dead-centered, 24-bit animated WebP** captured on **Workspace 5** inside uniform Night Voyage frames (private local IPs and city labels redacted).
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/menu.png" alt="Color-coded Pixel Menu"/><br/>
-      <sub><b>Pixel Sprite Menu</b> — Zero-duplicate 16×16 color-coded icons across every submenu</sub>
+      <img src="assets/anim-menu.webp" alt="Pixel Sprite Menu (Live Animated)"/><br/>
+      <sub><b>Pixel Sprite Menu (Live)</b> — Zero-duplicate 16×16 color-coded icons &amp; animated arrows</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/clock.png" alt="Shamsi Almanac Deck"/><br/>
-      <sub><b>Shamsi Almanac Deck</b> — Dual Jalali / Gregorian calendar, constellations &amp; year progress</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/vpn-passport-booth.png" alt="VPN Spaces Passport Booth"/><br/>
-      <sub><b>VPN Spaces Booth</b> — Iran ↔ DE/TR cat animation with <code>✓ OK</code> stamp squish</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/music.png" alt="Pixel Music Deck"/><br/>
-      <sub><b>Pixel Music Deck</b> — Live Spotify vinyl spinner + <code>ShellIpc</code> knob controls</sub>
+      <img src="assets/anim-clock.webp" alt="Shamsi Almanac Deck (Live Animated)"/><br/>
+      <sub><b>Shamsi Almanac Deck (Live)</b> — Dual Jalali / Gregorian calendar, constellations &amp; year progress</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/widget-audio.png" alt="Audio Mixer Slim Studio Strip"/><br/>
-      <sub><b>Audio Mixer (acid.audio)</b> — Slim Studio Strip with amber output &amp; cyan mic meters</sub>
+      <img src="assets/anim-todo.webp" alt="acid.todo Dock Cat Helper (Live Animated)"/><br/>
+      <sub><b>To-Do · Dock Cat Helper (Live)</b> — Golden cat blink &amp; hop, mint check-off, RTL + EN &amp; Shamsi calendar flip</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/widget-network.png" alt="Network Address Ledger"/><br/>
-      <sub><b>Network Ledger (acid.network)</b> — Route diagram, ping/loss &amp; DNS switcher <i>(IPs redacted)</i></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/todo-panel.png" alt="acid.todo Dock Cat Helper"/><br/>
-      <sub><b>To-Do · Dock Cat Helper (acid.todo)</b> — Zero-jitter <code>452px</code> rows, right-click copy, in-row marquee &amp; 5h auto-expiry</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/todo-calendar.png" alt="acid.todo Shamsi Calendar Picker"/><br/>
-      <sub><b>Shamsi Calendar &amp; Parser</b> — Mini <code>Dey 1405</code> picker + natural FA / Finglish / EN time parser (<code>saat 5:30</code>)</sub>
+      <img src="assets/anim-vpn.webp" alt="VPN Spaces Passport Booth (Live Animated)"/><br/>
+      <sub><b>VPN Spaces Booth (Live)</b> — Animated Iran ↔ DE/TR cat round-trip with <code>✓ OK</code> stamp squish</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/todo-pager-toast.png" alt="Cat Pager Hop Reminder Toast"/><br/>
-      <sub><b>Cat Pager Hop (acid.todo)</b> — Animated buzzing pager, <i>Alo! Yaaadet nareee!</i> &amp; working <code>✓ DONE</code> / <code>+10M</code> pills</sub>
+      <img src="assets/anim-music.webp" alt="Pixel Music Deck (Live Animated)"/><br/>
+      <sub><b>Pixel Music Deck (Live)</b> — Live Spotify vinyl spinner + <code>ShellIpc</code> knob controls</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/cat-courier-toast.png" alt="Cat Courier Screenshot Toast"/><br/>
-      <sub><b>Cat Courier → Folder (omasnap)</b> — Buttonless click-to-open toast (<code>~/Pictures</code> → <code>OPEN ↗</code> on hover)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/widget-weather.png" alt="Weather Floating Sky Island"/><br/>
-      <sub><b>Weather (acid.weather)</b> — Instant disk-cached pixel sprite + 3-day outlook <i>(city redacted)</i></sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/widget-elsewhen.png" alt="World Orbit Solar Grid"/><br/>
-      <sub><b>World Orbit (acid.elsewhen)</b> — Live mini globe + 24-block solar daylight strip</sub>
+      <img src="assets/anim-audio.webp" alt="Audio Mixer Slim Studio Strip (Live Animated)"/><br/>
+      <sub><b>Audio Mixer (Live · acid.audio)</b> — Slim Studio Strip with amber output &amp; cyan mic meters</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/widget-monitor.png" alt="Display Pixel Calibration Bars"/><br/>
-      <sub><b>Display (acid.monitor)</b> — 1920×1080 · 180Hz reticle &amp; pixel calibration bars</sub>
+      <img src="assets/anim-weather.webp" alt="Weather Floating Sky Island (Live Animated)"/><br/>
+      <sub><b>Weather (Live · acid.weather)</b> — Instant disk-cached sprite &amp; shooting meteor <i>(city redacted)</i></sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/widget-pixel-monitor.png" alt="SYS Monitor Fuel Cells"/><br/>
-      <sub><b>SYS Monitor (acid.pixel-monitor)</b> — RAM, CPU, temp, swap &amp; disk fuel cells</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/widget-atk-a9.png" alt="ATK Dragonfly A9 Blueprint"/><br/>
-      <sub><b>ATK A9 Blueprint</b> — DPI stages, polling rate &amp; hard-shadow keycap controls</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/widget-dnd.png" alt="Space Bot Bedtime Card"/><br/>
-      <sub><b>DND Space Bot (acid.dnd)</b> — Mini <i>Good night…</i> bedtime card under the bar icon</sub>
+      <img src="assets/anim-elsewhen.webp" alt="World Orbit Solar Grid (Live Animated)"/><br/>
+      <sub><b>World Orbit (Live · acid.elsewhen)</b> — Rotating mini globe + 24-block solar daylight strip</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/gsr-vhs-deck.png" alt="Orbital VHS Tape Deck GSR Notification"/><br/>
-      <sub><b>GSR VHS Tape Deck (acid.gsr)</b> — Spinning reels, duration &amp; file size (<code>01:01 · MP4 · 48.2MB</code>)</sub>
+      <img src="assets/anim-network.webp" alt="Network Address Ledger (Live Animated)"/><br/>
+      <sub><b>Network Ledger (Live · acid.network)</b> — Live route packets, ping/loss &amp; DNS switcher <i>(IPs redacted)</i></sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/osd-pixel.png" alt="Compact Pixel OSD"/><br/>
-      <sub><b>Compact Pixel OSD (acid.osd)</b> — Sleek <code>226×42</code> 8-cell volume, brightness &amp; mute bars</sub>
+      <img src="assets/anim-sysmon.webp" alt="SYS Monitor Fuel Cells (Live Animated)"/><br/>
+      <sub><b>SYS Monitor (Live · acid.pixel-monitor)</b> — RAM, CPU, temp, swap &amp; disk fuel cells</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/nearby.png" alt="LocalSend Beam Transfer Bay"/><br/>
-      <sub><b>LocalSend (oma.nearby)</b> — Beam Transfer Bay UI + IPC state bridge</sub>
+      <img src="assets/anim-display.webp" alt="Display Pixel Calibration Bars (Live Animated)"/><br/>
+      <sub><b>Display (Live · acid.monitor)</b> — 1920×1080 · 180Hz reticle &amp; pixel calibration bars</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/gamemode.png" alt="GameMode Starfighter Warp"/><br/>
-      <sub><b>GameMode Overlay</b> — Starfighter Warp performance banner (<code>380px</code> aligned stack)</sub>
+      <img src="assets/anim-atka9.webp" alt="ATK Dragonfly A9 Blueprint (Live Animated)"/><br/>
+      <sub><b>ATK A9 Blueprint (Live)</b> — DPI stages, polling rate &amp; floating ember particles</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><sub><b>Animated Notifications, Micro-Cards &amp; OSD</b> — Uniform <code>640×216</code> centered strips</sub></p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/anim-cat-pager.webp" alt="Cat Pager Hop Reminder Toast (Live Animated)"/><br/>
+      <sub><b>Cat Pager Hop (Live)</b> — Animated buzzing pager, <i>Alo! Yaaadet nareee!</i> &amp; <code>✓ DONE</code> / <code>+10M</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/anim-cat-courier.webp" alt="Cat Courier Screenshot Toast (Live Animated)"/><br/>
+      <sub><b>Cat Courier → Folder (Live)</b> — Trotting cat tosses shot into folder, buttonless click-to-open</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/anim-gsr-vhs.webp" alt="Orbital VHS Tape Deck GSR Notification (Live Animated)"/><br/>
+      <sub><b>GSR VHS Tape Deck (Live)</b> — Spinning reels: <code>REC → SAVED (01:02 · 42 MB) → +60S</code></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/anim-gamemode.webp" alt="GameMode Starfighter Warp (Live Animated)"/><br/>
+      <sub><b>GameMode Overlay (Live)</b> — Starfighter Warp performance boost &amp; power-down</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/anim-dnd.webp" alt="Space Bot Bedtime Card (Live Animated)"/><br/>
+      <sub><b>DND Space Bot (Live)</b> — Cozy <i>Good night…</i> sleep animation w/ floating <code>Zzz</code> &amp; wake</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/anim-osd.webp" alt="Compact Pixel OSD & Living Dock Pet (Live Animated)"/><br/>
+      <sub><b>Compact Pixel OSD + Dock Pet (Live)</b> — Stepped volume/brightness bars above the headphone pet</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/anim-nearby.webp" alt="LocalSend Beam Transfer Bay (Live Animated)"/><br/>
+      <sub><b>LocalSend (Live · oma.nearby)</b> — Beam Transfer Bay UI + IPC state bridge</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/anim-icon-packs.webp" alt="4 Switchable Orbital Icon Packs Live in Notifications"/><br/>
+      <sub><b>Live 4-Pack Sync (Live)</b> — Cycling <code>Glyph · Sticker · Neon · Cartridge</code> w/ zero restart</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/icon-packs-live.png" alt="4 Switchable Orbital Icon Packs Live in Notifications" width="90%"/><br/>
-  <sub><b>Unified 380px Notifications + Live Icon Sync</b> — Switching <i>Appearance → Icons</i> updates notification icons live with zero restart (includes <b>Cat Pager Hop</b>, <b>VHS Tape Deck</b> &amp; buttonless <b>Cat Courier → Folder</b>)</sub>
+  <img src="assets/anim-appgrid.webp" alt="Orbital App Grid (Live Animated)" width="88%"/><br/>
+  <sub><b>Orbital App Grid (Live)</b> — Latest <b>Full-Bleed Pixel Glyph</b> icons + per-app VPN routing</sub>
 </p>
 
 <p align="center">
-  <img src="assets/appgrid-keycap.png" alt="Style C Keycap App Grid" width="88%"/><br/>
-  <sub><b>Style C Keycap App Grid</b> — 20×20 harmonized logos inside 30×30 beveled keycaps + per-app VPN routing</sub>
-</p>
-
-<p align="center">
-  <img src="assets/widget-lock.png" alt="Orbital Vault Lock Screen" width="88%"/><br/>
-  <sub><b>Orbital Vault Lock Screen (acid.lock)</b> — Drifting Saturn &amp; moon, Space-Bot guard &amp; Shamsi Finglish date <i>(non-locking preview)</i></sub>
+  <img src="assets/anim-lock.webp" alt="Orbital Vault Lock Screen (Live Animated)" width="90%"/><br/>
+  <sub><b>Orbital Vault Lock Screen (Live · acid.lock)</b> — Floating Saturn &amp; moon, dual meteors, typing dots, wrong-passkey shake &amp; cyan verifying pulse <i>(safe non-locking preview)</i></sub>
 </p>
 
 ---
@@ -193,18 +193,38 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/firefox-keycaps.png" alt="Firefox Space Home Keycaps"/><br/>
-      <sub><b>Firefox · Space Home</b> — Fullscreen <code>userChrome.css</code> + 8 Style C mechanical keycap shortcuts</sub>
+      <img src="assets/anim-firefox.webp" alt="Firefox Space Home Keycaps (Live Animated)"/><br/>
+      <sub><b>Firefox · Space Home (Live)</b> — Breathing nebula, Saturn, shooting meteors &amp; live 8-keycap hover press</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/spotify.png" alt="Spotify Spicetify Orbital Drift"/><br/>
-      <sub><b>Spotify · Spicetify</b> — Fullscreen deep-space Browse UI w/ unobstructed player bar</sub>
+      <img src="assets/anim-chromium.webp" alt="Chromium Space Home (Live Animated)"/><br/>
+      <sub><b>Chromium · Space Home (Live)</b> — Animated MV3 New Tab, Shamsi HUD &amp; exact 8 Firefox keycaps</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
+      <img src="assets/spotify.png" alt="Spotify Spicetify Orbital Drift"/><br/>
+      <sub><b>Spotify · Spicetify</b> — Fullscreen deep-space Browse UI w/ unobstructed player bar</sub>
+    </td>
+    <td align="center" width="50%">
       <img src="assets/steam.png" alt="Steam Millennium Orbital Drift"/><br/>
       <sub><b>Steam · Millennium</b> — Fullscreen sharp gold-accented cockpit Store view</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/app-alacritty.png" alt="Alacritty + Starship T4 + Branding"/><br/>
+      <sub><b>Alacritty · Starship T4</b> — Saturn ASCII branding, bold <code>Terminess</code> &amp; Block Keycap prompt</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/app-lf.png" alt="lf File Manager"/><br/>
+      <sub><b>lf v3</b> — Orbital colors, 2×2 quadrant image/video previews &amp; ModTime bottom ruler</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/app-cliamp.png" alt="cliamp Terminal Player"/><br/>
+      <sub><b>cliamp</b> — Terminal radio &amp; player styled via <code>orbital-drift.toml</code></sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/app-obs.png" alt="OBS Studio OrbitalDrift.ovt"/><br/>
@@ -213,48 +233,22 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/app-mpv.png" alt="mpv Orbital Drift OSD"/><br/>
-      <sub><b>mpv</b> — Custom <code>Terminess</code> OSD bar + crisp <code>Vazirmatn NL</code> Persian subtitles</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/app-alacritty.png" alt="Alacritty + Starship T4 + Branding"/><br/>
-      <sub><b>Alacritty · Starship T4</b> — <code>Terminess 12pt Bold</code>, Saturn ASCII branding &amp; Block Keycap prompt</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/app-lf.png" alt="lf File Manager"/><br/>
-      <sub><b>lf v3</b> — Orbital colors, 2×2 quadrant image/video previews &amp; ModTime bottom ruler</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/app-cliamp.png" alt="cliamp Terminal Player"/><br/>
-      <sub><b>cliamp</b> — Terminal radio &amp; player styled via <code>orbital-drift.toml</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
       <img src="assets/app-folio.png" alt="Folio File Manager"/><br/>
       <sub><b>Folio (Files)</b> — Multi-column browser styled by Omarchy's Qt palette</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/app-chromium.png" alt="Chromium Managed Color Policy"/><br/>
-      <sub><b>Chromium</b> — Managed <code>#0f1226</code> theme policy matching the deck surface</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
       <img src="assets/app-gtk4-papers.png" alt="GTK4 Document Viewer (Papers)"/><br/>
       <sub><b>GTK3 / GTK4 (Papers)</b> — Sharp <code>0px</code> containers &amp; gold action buttons</sub>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="50%">
       <img src="assets/icon-maker.png" alt="Orbital Icon Maker"/><br/>
       <sub><b>Orbital Icon Maker</b> — Floating <code>470×510</code> tool exporting pixel SVGs</sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="100%" colspan="2">
-      <img src="assets/telegram-bg-nebula.png" alt="Telegram Dark Nebula + Radar Wallpaper" width="84%"/><br/>
-      <sub><b>Telegram · Dark Nebula + Radar (B+C)</b> — Lossless <code>1920×1080</code> Bayer-dithered chat background for maximum readability</sub>
+    <td align="center" width="50%">
+      <img src="assets/telegram-bg-nebula.png" alt="Telegram Dark Nebula + Radar Wallpaper"/><br/>
+      <sub><b>Telegram · Dark Nebula + Radar (B+C)</b> — Lossless <code>1920×1080</code> Bayer-dithered chat background</sub>
     </td>
   </tr>
 </table>
@@ -264,6 +258,11 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 ---
 
 ## 🛠️ Custom Craft
+
+<p align="center">
+  <img src="assets/icon-packs-showcase.png" alt="4 Switchable Orbital Icon Packs on Orbital Drift Wallpaper" width="94%"/><br/>
+  <sub><b>4 Switchable Orbital Icon Packs (4×49 = 196 Pixel SVGs)</b> — <b>Glyph</b>, <b>Sticker</b>, <b>Neon</b> &amp; <b>Cartridge</b> framed over the Orbital Drift planet-horizon preset wallpaper</sub>
+</p>
 
 <p align="center">
   <img src="assets/cat-clipboard-icons.png" alt="Cat Clipboard Icon Across All 4 Packs" width="90%"/><br/>
@@ -356,7 +355,7 @@ orbital-drift/
 | **cliamp** | `apps/cliamp/themes/orbital-drift.toml` | Matching deep-space terminal music player |
 | **lf v3** | `apps/lf/` | Night Voyage colors, 2×2 quadrant image/video previews in Alacritty & ModTime bottom ruler |
 | **GTK3 / GTK4** | `apps/gtk/` | Sharp `0px` containers, `settings.ini`, `Terminess`/`Vazirmatn` font pairing & gold action buttons |
-| **Chromium** | `apps/chromium/color.json` | Managed `#0f1226` color policy |
+| **Chromium** | `apps/chromium/` | Managed `#0f1226` color policy + MV3 animated Space Home New Tab (8 Firefox pins, Shamsi HUD, search engine switcher; optional `theme/`) |
 | **Alacritty & Starship** | `apps/alacritty/alacritty.toml`, `shell/starship.toml` | `Terminess Nerd Font 12pt Bold` + bright bold colors + `T4 · Block Keycap` prompt |
 | **Omarchy Branding** | `apps/branding/` | Pixel Saturn `about.txt` & `screensaver.txt` |
 

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Orbital Drift — Night Voyage Theme",
+  "version": "1.0.0",
+  "description": "Deep-space Night Voyage browser frame, tab bar, toolbar & omnibox palette for Chromium.",
+  "theme": {
+    "colors": {
+      "frame": [6, 8, 18],
+      "frame_inactive": [6, 8, 18],
+      "frame_incognito": [12, 10, 28],
+      "frame_incognito_inactive": [10, 8, 22],
+      "toolbar": [10, 12, 26],
+      "toolbar_text": [223, 230, 250],
+      "toolbar_button_icon": [145, 160, 201],
+      "tab_text": [240, 190, 103],
+      "tab_background_text": [145, 160, 201],
+      "tab_background_text_inactive": [111, 123, 168],
+      "tab_background_text_incognito": [179, 140, 217],
+      "bookmark_text": [223, 230, 250],
+      "omnibox_background": [6, 8, 18],
+      "omnibox_text": [223, 230, 250],
+      "ntp_background": [6, 8, 18],
+      "ntp_text": [223, 230, 250],
+      "ntp_link": [92, 225, 230],
+      "ntp_header": [15, 18, 38],
+      "button_background": [20, 25, 51]
+    },
+    "tints": {
+      "buttons": [0.11, 0.72, 0.70],
+      "frame": [-1.0, -1.0, -1.0],
+      "frame_inactive": [-1.0, -1.0, 0.9],
+      "background_tab": [-1.0, -1.0, 0.85]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}
