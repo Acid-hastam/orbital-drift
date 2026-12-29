@@ -126,6 +126,18 @@ Item {
     function ping(): string { return "ok" }
   }
 
+  readonly property bool isVolume: iconKey.indexOf("volume") >= 0
+  readonly property bool isBrightness: iconKey.indexOf("brightness") >= 0 || iconKey.indexOf("display") >= 0
+  readonly property bool isMuted: iconKey.indexOf("muted") >= 0 || iconKey.indexOf("mute") >= 0 || (hasProgress && value === 0 && !isBrightness)
+  readonly property bool isMic: iconKey.indexOf("mic") >= 0 || iconKey.indexOf("input") >= 0
+  readonly property color accentColor: isMuted ? "#e06c75" : (isBrightness ? "#f0be67" : (isMic ? "#b38cd9" : "#5ce1e6"))
+  readonly property string badgeText: isMuted ? "MUTE" : (isBrightness ? "BRI" : (isMic ? "MIC" : (isVolume || hasProgress ? "VOL" : "OSD")))
+  readonly property string headerText: isBrightness ? "BRIGHTNESS" : (isMic ? "MICROPHONE" : (hasProgress ? (isMuted ? "AUDIO MUTED" : "VOLUME") : "STATUS"))
+
+  readonly property int padX: Style.space(12)
+  readonly property int padY: Style.space(10)
+  readonly property int cardWidth: root.hasProgress ? Style.space(300) : Math.min(Style.space(380), Math.max(Style.space(220), root.iconWidth + root.messageWidth + 110))
+
   OverlayWindow {
     id: panel
     shown: root.opened
@@ -135,100 +147,185 @@ Item {
     // never blocks clicks to the desktop below it.
     mask: Region {}
 
-    // Hard retro pixel drop shadow behind the Alert Cartridge.
+    // Hard retro pixel drop shadow behind the Night Voyage card.
     Rectangle {
-      x: card.x + 5
-      y: card.y + 5
+      x: card.x + 4
+      y: card.y + 4
       width: card.width
       height: card.height
       radius: 0
-      color: "#060812"
-      opacity: card.opacity * 0.92
+      color: "#03040a"
+      opacity: card.opacity * 0.96
       visible: card.opacity > 0.01
     }
 
-    BorderSurface {
+    Rectangle {
       id: card
-      width: card.borderLeft + root.pad + root.contentWidth + root.pad + card.borderRight
-      height: card.borderTop + root.pad + Style.font.displayLarge + root.pad + card.borderBottom
+      width: root.cardWidth
+      height: Style.space(76)
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      anchors.bottomMargin: Style.space(67)
-      color: "#0a0c1a"
-      borderSpec: Border.flat(Commons.Color.accent, 2)
+      anchors.bottomMargin: Style.space(74)
+      color: "#0f1226"
+      border.width: 2
+      border.color: root.isMuted ? "#e06c75" : "#28305c"
       radius: 0
       opacity: root.opened ? 1 : 0
 
+      // Top status accent rail
+      Rectangle {
+        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: 2
+        color: root.accentColor
+      }
+
+      // Left accent stripe
+      Rectangle {
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        width: 3
+        color: root.accentColor
+      }
+
       Row {
         anchors.fill: parent
-        anchors.topMargin: card.borderTop + root.pad
-        anchors.rightMargin: card.borderRight + root.pad
-        anchors.bottomMargin: card.borderBottom + root.pad
-        anchors.leftMargin: card.borderLeft + root.pad
-        spacing: root.hasProgress ? root.gap : root.messageGap
-        Item {
-          width: root.iconWidth
-          height: parent.height
-          Text {
-            textFormat: Text.PlainText
-            // Sit the glyph's ink flush in the column, centered when the
-            // column is wider than this particular glyph.
-            x: Math.round((root.iconWidth - root.iconInkWidth) / 2 - iconMetrics.tightBoundingRect.x)
-            anchors.verticalCenter: parent.verticalCenter
-            text: root.icon
-            font: iconMetrics.font
-            color: Commons.Color.accent
-          }
-        }
-        // Stepped Alert Cartridge progress bar (14 pixel blocks).
+        anchors.leftMargin: root.padX
+        anchors.rightMargin: root.padX
+        anchors.topMargin: root.padY
+        anchors.bottomMargin: root.padY
+        spacing: Style.space(11)
+
+        // Boxed pixel icon stage (matches GSR & GameMode aesthetic)
         Rectangle {
-          id: progressTrack
-          visible: root.hasProgress
-          width: root.barWidth
-          height: Math.max(Style.space(12), Style.spacing.md + 2)
+          id: iconStage
+          width: 48
+          height: 48
           anchors.verticalCenter: parent.verticalCenter
           radius: 0
           color: "#060812"
           border.width: 1
-          border.color: "#485182"
+          border.color: root.isMuted ? "#e06c75" : "#28305c"
 
-          readonly property int segments: 14
-          readonly property real ratio: root.hasProgress && root.maxValue > 0
-            ? Math.max(0, Math.min(1, root.value / root.maxValue)) : 0
-          readonly property int activeSegments: Math.round(ratio * segments)
+          Text {
+            textFormat: Text.PlainText
+            anchors.centerIn: parent
+            text: root.icon
+            font.family: Style.font.family
+            font.pixelSize: Style.font.displayLarge
+            color: root.accentColor
+          }
+        }
 
-          Row {
-            anchors.fill: parent
-            anchors.margins: 2
-            spacing: 2
+        Column {
+          width: parent.width - iconStage.width - Style.space(11)
+          anchors.verticalCenter: parent.verticalCenter
+          spacing: Style.space(6)
 
-            Repeater {
-              model: progressTrack.segments
-              Rectangle {
-                required property int index
-                width: (progressTrack.width - 4 - (progressTrack.segments - 1) * 2) / progressTrack.segments
-                height: progressTrack.height - 4
-                radius: 0
-                color: index < progressTrack.activeSegments
-                  ? (index >= 11 ? "#f0be67" : (index >= 8 ? "#6fd6a7" : "#5ce1e6"))
-                  : "#1a1f3d"
+          Item {
+            width: parent.width
+            height: Style.space(18)
+
+            Text {
+              textFormat: Text.PlainText
+              anchors.left: parent.left
+              anchors.right: osdBadge.left
+              anchors.rightMargin: 6
+              anchors.verticalCenter: parent.verticalCenter
+              elide: Text.ElideRight
+              text: root.hasProgress ? root.headerText : root.message.toUpperCase()
+              color: "#dfe6fa"
+              font.family: Style.font.family
+              font.pixelSize: Math.max(13, Style.font.bodySmall)
+              font.bold: true
+            }
+
+            Rectangle {
+              id: osdBadge
+              anchors.right: parent.right
+              anchors.verticalCenter: parent.verticalCenter
+              width: osdBadgeTxt.implicitWidth + 10
+              height: Style.space(17)
+              radius: 0
+              color: "#060812"
+              border.width: 1
+              border.color: root.accentColor
+
+              Text {
+                id: osdBadgeTxt
+                textFormat: Text.PlainText
+                anchors.centerIn: parent
+                text: root.hasProgress ? (root.message || (Math.round(root.value) + "%")) : root.badgeText
+                color: root.accentColor
+                font.family: Style.font.family
+                font.pixelSize: Math.max(11, Style.font.caption)
+                font.bold: true
               }
             }
           }
+
+          // 6-cell stepped pixel meter bar (matches GSR & GameMode!)
+          Row {
+            visible: root.hasProgress
+            width: parent.width
+            spacing: 4
+
+            Repeater {
+              model: 10
+
+              Rectangle {
+                required property int index
+                readonly property real ratio: root.maxValue > 0 ? Math.max(0, Math.min(1, root.value / root.maxValue)) : 0
+                readonly property int activeCount: Math.round(ratio * 10)
+                width: Math.floor((parent.width - 36) / 10)
+                height: 8
+                radius: 0
+                color: index < activeCount
+                  ? (root.isMuted ? "#e06c75"
+                     : root.isBrightness ? (index >= 7 ? "#ffd580" : "#f0be67")
+                     : (index >= 8 ? "#f0be67" : (index >= 5 ? "#6fd6a7" : "#5ce1e6")))
+                  : "#141933"
+                border.width: 1
+                border.color: index < activeCount
+                  ? (root.isMuted ? "#e06c75"
+                     : root.isBrightness ? "#f0be67"
+                     : (index >= 8 ? "#f0be67" : (index >= 5 ? "#6fd6a7" : "#5ce1e6")))
+                  : "#28305c"
+              }
+            }
+          }
+
+          Text {
+            visible: !root.hasProgress && root.message !== ""
+            textFormat: Text.PlainText
+            text: root.badgeText
+            color: "#ffd580"
+            font.family: Style.font.family
+            font.pixelSize: Math.max(11, Style.font.caption)
+            font.bold: true
+          }
         }
-        Text {
-          textFormat: Text.PlainText
-          visible: root.message !== ""
-          width: root.hasProgress ? root.valueWidth : root.messageWidth
-          // The readout hugs the card edge so a short percentage doesn't leave
-          // a hole in the padding; the slack lands in the gap after the bar.
-          horizontalAlignment: root.hasProgress ? Text.AlignRight : Text.AlignLeft
-          anchors.verticalCenter: parent.verticalCenter
-          text: root.message
-          font: messageMetrics.font
-          color: "#f4f7ff"
-          elide: Text.ElideRight
-          maximumLineCount: 1
+      }
+
+      // Bottom subtle rail
+      Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.leftMargin: 3
+        height: 2
+        color: "#1a1f3d"
+
+        Rectangle {
+          anchors.left: parent.left
+          anchors.top: parent.top
+          anchors.bottom: parent.bottom
+          width: root.hasProgress && root.maxValue > 0
+            ? Math.round(parent.width * Math.max(0, Math.min(1, root.value / root.maxValue)))
+            : parent.width
+          color: root.accentColor
         }
       }
     }

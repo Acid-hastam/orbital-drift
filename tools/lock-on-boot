@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Lock Hyprland into acid.lock immediately after autologin on boot,
+# only once per session and only when Passwordless Login is active
+# (so users who still unlock LUKS at boot never get double-prompted).
+
+set -euo pipefail
+
+# Only auto-lock when Passwordless Login is active.
+if ! omarchy-setup-security-passwordless-login --active >/dev/null 2>&1; then
+  exit 0
+fi
+
+# Guard against re-locking on Hyprland config reloads within the same session.
+flag="${XDG_RUNTIME_DIR:-/tmp}/orbital-lock-on-boot.done"
+if [[ -e "$flag" ]]; then
+  exit 0
+fi
+: > "$flag"
+
+# Wait for omarchy-shell and acid.lock IPC to come up (up to 15s).
+for _ in $(seq 1 75); do
+  if omarchy-shell lock status >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.2
+done
+
+# Brief settle so acid.lock finishes binding PAM & monitors cleanly.
+sleep 0.3
+exec omarchy system lock

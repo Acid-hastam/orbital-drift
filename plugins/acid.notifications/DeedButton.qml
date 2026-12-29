@@ -30,8 +30,16 @@ Item {
 
   Rectangle {
     anchors { fill: parent; topMargin: button.rule; leftMargin: button.leftRule ? button.rule : 0 }
-    color: button.hot ? "#1a1f3d" : "#060812"
+    color: button.hot ? "#1a1f3d" : "#0a0c1a"
     Behavior on color { ColorAnimation { duration: Style.duration(120) } }
+  }
+
+  // Subtle top highlight stripe on hover
+  Rectangle {
+    visible: button.hot
+    anchors { left: parent.left; right: parent.right; top: parent.top; topMargin: button.rule; leftMargin: button.leftRule ? button.rule : 0 }
+    height: 2
+    color: "#5ce1e6"
   }
 
   Rectangle { width: parent.width; height: button.rule; color: button.ruleColor }
@@ -56,7 +64,7 @@ Item {
       textFormat: Text.PlainText
       color: Commons.Color.accent
       font.family: Style.font.family
-      font.pixelSize: Style.font.body
+      font.pixelSize: Math.max(12, Style.font.bodySmall)
       font.bold: true
     }
 
@@ -69,12 +77,13 @@ Item {
       readonly property bool tooLong: labelMetrics.advanceWidth > room
       // Never its own implicit width, which would bind the width to itself.
       width: tooLong ? room : Math.ceil(labelMetrics.advanceWidth)
-      text: button.labelText
+      text: button.labelText.toUpperCase()
       textFormat: Text.PlainText
       elide: tooLong ? Text.ElideRight : Text.ElideNone
-      color: button.hot ? Commons.Color.notifications.text : Qt.darker(Commons.Color.notifications.text, 1.15)
+      color: button.hot ? "#5ce1e6" : "#dfe6fa"
       font.family: Style.font.family
-      font.pixelSize: Style.font.body
+      font.pixelSize: Math.max(12, Style.font.bodySmall)
+      font.bold: true
     }
   }
 

@@ -269,3 +269,28 @@ a:hover {
 .TextMessage_OfflineLink {
   color: #f0be67;
 }
+
+/* === Orbital Drift v2 — Chat & InfoFrame Readability === */
+body, p, .TextMessage_Text {
+  font-family: "Vazirmatn NL", "Terminess Nerd Font", sans-serif;
+  color: #dfe6fa;
+}
+.TextMessage_Message.Outgoing .TextMessage_UserLink {
+  color: #f0be67;
+}
+.TextMessage_Message.Friend .TextMessage_UserLink {
+  color: #6fd6a7;
+}
+.TextMessage_Message.Blocked .TextMessage_UserLink,
+.TextMessage_Message.Blocked .TextMessage_Text {
+  color: #e06c75;
+}
+.TextMessage_Poke {
+  color: #ffd580;
+  font-weight: bold;
+}
+.InfoFrame_Title {
+  font-family: "Terminess Nerd Font", "Vazirmatn NL", monospace;
+  color: #f0be67;
+  font-weight: bold;
+}

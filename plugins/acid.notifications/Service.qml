@@ -24,6 +24,49 @@ Item {
   // Injected by omarchy-shell (the first-party service loader).
   property var shell: null
 
+  // --------------------------------------------------- Orbital pixel icons
+  // Maps lowercased icon stem -> file:// URL from the active Orbital Drift
+  // icon pack so notification cards always prefer crisp pixel app icons over
+  // Qt's cached Adwaita/hicolor artwork.
+  readonly property string pixelIconsDir: Quickshell.env("HOME") + "/.local/state/omarchy/current/icons"
+  readonly property string pixelIconsFallbackDir: Quickshell.env("HOME") + "/.config/omarchy/icons/orbital-pixel"
+  property var pixelIconMap: ({})
+  property int pixelIconRevision: 0
+
+  function pixelIconUrl(name) {
+    var raw = String(name || "").trim()
+    if (!raw) return ""
+    var key = raw.toLowerCase().replace(/\.(svg|png)$/, "")
+    if (pixelIconMap && Object.prototype.hasOwnProperty.call(pixelIconMap, key))
+      return pixelIconMap[key]
+    return ""
+  }
+
+  function refreshPixelIcons() {
+    if (!pixelIconScan.running) pixelIconScan.running = true
+  }
+
+  Process {
+    id: pixelIconScan
+    command: ["sh", "-c", "for d in \"$1\" \"$2\"; do [ -d \"$d\" ] && find \"$d\" -maxdepth 1 \\( -name '*.svg' -o -name '*.png' \\) -print; done", "sh", service.pixelIconsDir, service.pixelIconsFallbackDir]
+    stdout: StdioCollector {
+      onStreamFinished: {
+        var lines = String(text || "").split("\n")
+        var map = {}
+        for (var i = 0; i < lines.length; i++) {
+          var p = lines[i].trim()
+          if (!p) continue
+          var base = p.split("/").pop().replace(/\.(svg|png)$/i, "").toLowerCase()
+          // First directory (current/icons) wins over fallback directory.
+          if (base && !Object.prototype.hasOwnProperty.call(map, base))
+            map[base] = "file://" + p
+        }
+        service.pixelIconMap = map
+        service.pixelIconRevision += 1
+      }
+    }
+  }
+
   // ------------------------------------------------------------- displays
   //
   // A new deck lands on the focused output and stays there until it empties.
@@ -1487,7 +1530,10 @@ Item {
     onExited: function(code) { service.storeReady = code === 0 }
   }
 
-  Component.onCompleted: storePrepare.running = true
+  Component.onCompleted: {
+    storePrepare.running = true
+    service.refreshPixelIcons()
+  }
   // A reload or a clean exit inside the save delay still writes.
   Component.onDestruction: flushStore(true)
 
@@ -1636,6 +1682,7 @@ Item {
     // What the daemon thinks is true, for scripts to check.
     function probe(): string {
       return JSON.stringify({ toasts: toasts.count,
+        pixelIcons: Object.keys(service.pixelIconMap || {}).length,
         doNotDisturb: service.doNotDisturb, expanded: service.expanded,
         keyboardMode: service.keyboardMode, keyboardKey: service.keyboardKey,
         displays: service.displayNames, focusedDisplay: service.focusedDisplayName,
@@ -1949,35 +1996,40 @@ Item {
       exclusionMode: ExclusionMode.Ignore
 
       anchors { top: true; right: true }
-      implicitWidth: Style.space(304) + gmSurface.margins.right
-      implicitHeight: Style.space(82) + gmSurface.margins.top
+      readonly property real stackOffset: service.deckHeight > 0 ? service.deckHeight + service.gap : 0
+      readonly property real topOffset: gmSurface.margins.top + stackOffset
+      readonly property int shadowPad: 4
+      implicitWidth: service.notificationWidth + gmSurface.margins.right + gmSurface.shadowPad
+      implicitHeight: Style.space(82) + gmSurface.shadowPad + topOffset
       mask: Region {}
 
       Item {
         id: gmHolder
         anchors.top: parent.top
         anchors.right: parent.right
-        anchors.topMargin: gmSurface.margins.top
-        anchors.rightMargin: gmSurface.margins.right
-        width: Style.space(304)
-        height: Style.space(82)
+        anchors.topMargin: gmSurface.topOffset
+        anchors.rightMargin: Math.max(0, gmSurface.margins.right - gmSurface.shadowPad)
+        width: service.notificationWidth + gmSurface.shadowPad
+        height: Style.space(82) + gmSurface.shadowPad
 
-        // Hard pixel drop shadow
+        // Hard pixel drop shadow (extends inside margin so card edge aligns flush with Toast deck)
         Rectangle {
-          x: 4
-          y: 4
+          x: gmSurface.shadowPad
+          y: gmSurface.shadowPad
           width: gmCard.width
           height: gmCard.height
           radius: 0
-          color: "#060812"
+          color: "#03040a"
         }
 
         Rectangle {
           id: gmCard
-          width: Style.space(300)
-          height: Style.space(78)
+          x: 0
+          y: 0
+          width: service.notificationWidth
+          height: Style.space(82)
           radius: 0
-          color: "#0a0c1a"
+          color: "#0f1226"
           border.width: 2
           border.color: "#28305c"
 
@@ -2001,17 +2053,17 @@ Item {
 
           Row {
             anchors.fill: parent
-            anchors.leftMargin: Style.space(11)
-            anchors.rightMargin: Style.space(10)
+            anchors.leftMargin: Style.space(12)
+            anchors.rightMargin: Style.space(11)
             anchors.topMargin: Style.space(10)
             anchors.bottomMargin: Style.space(10)
-            spacing: Style.space(10)
+            spacing: Style.space(11)
 
             // Animated Starfighter Warp pixel stage
             Rectangle {
               id: warpStage
-              width: 64
-              height: 44
+              width: 68
+              height: 48
               anchors.verticalCenter: parent.verticalCenter
               radius: 0
               color: "#060812"
@@ -2080,13 +2132,13 @@ Item {
 
             // Telemetry readout
             Column {
-              width: parent.width - warpStage.width - Style.space(10)
+              width: parent.width - warpStage.width - Style.space(11)
               anchors.verticalCenter: parent.verticalCenter
-              spacing: Style.space(5)
+              spacing: Style.space(6)
 
               Item {
                 width: parent.width
-                height: Style.space(16)
+                height: Style.space(22)
 
                 Text {
                   textFormat: Text.PlainText
@@ -2095,15 +2147,15 @@ Item {
                   text: gmState.engaged ? "GAMEMODE ON" : "GAMEMODE OFF"
                   color: gmState.engaged ? "#f0be67" : "#dfe6fa"
                   font.family: Style.font.family
-                  font.pixelSize: Style.font.bodySmall
+                  font.pixelSize: Math.max(16, Style.font.title)
                   font.bold: true
                 }
 
                 Rectangle {
                   anchors.right: parent.right
                   anchors.verticalCenter: parent.verticalCenter
-                  width: gmBadge.implicitWidth + 8
-                  height: Style.space(14)
+                  width: gmBadge.implicitWidth + 12
+                  height: Style.space(20)
                   radius: 0
                   color: "#060812"
                   border.width: 1
@@ -2116,7 +2168,7 @@ Item {
                     text: gmState.engaged ? "BOOST" : "COOL"
                     color: gmState.engaged ? "#5ce1e6" : "#6fd6a7"
                     font.family: Style.font.family
-                    font.pixelSize: Style.font.caption
+                    font.pixelSize: Math.max(13, Style.font.bodySmall)
                     font.bold: true
                   }
                 }
@@ -2134,7 +2186,7 @@ Item {
                     required property string modelData
                     required property int index
                     width: Math.floor((parent.width - 15) / 6)
-                    height: 6
+                    height: 7
                     radius: 0
                     color: modelData
                     opacity: gmState.engaged
@@ -2147,10 +2199,11 @@ Item {
               Text {
                 textFormat: Text.PlainText
                 text: gmState.engaged ? "POWER: PERFORMANCE" : "POWER: BALANCED"
-                color: gmState.engaged ? "#dfe6fa" : "#6f7ba8"
-                opacity: gmState.engaged ? 0.85 : 1.0
+                color: gmState.engaged ? "#dfe6fa" : "#91a0c9"
+                opacity: gmState.engaged ? 0.95 : 1.0
                 font.family: Style.font.family
-                font.pixelSize: Style.font.caption
+                font.pixelSize: Math.max(13, Style.font.bodySmall)
+                font.bold: true
               }
             }
           }
@@ -2170,6 +2223,725 @@ Item {
               anchors.bottom: parent.bottom
               width: Math.max(0, Math.round(parent.width * gmState.drainFrac))
               color: gmState.engaged ? "#5ce1e6" : "#6fd6a7"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // ---- Orbital Drift GPU Screen Recorder · A · Orbital VHS Tape Deck (top-right, click-through) ----
+  QtObject {
+    id: gsrState
+    property bool active: false
+    property string mode: "info"
+    property string title: "GSR READY"
+    property string subtitle: "GPU SCREEN RECORDER"
+    property string badge: "INFO"
+    property string meta: "MP4"
+    property int durationMs: 3000
+
+    property int reelTick: 0
+    property int blinkTick: 0
+    property int waveTick: 0
+    property int cellLit: 6
+    property real drainFrac: 1
+    property real flashOpacity: 0
+    property real clipY: 8
+    property real polaroidY: 12
+    property real shakeX: 0
+    property real slideX: 0
+
+    readonly property bool isError: mode === "error"
+    readonly property bool isRec: mode === "rec_start" || mode === "rec_resume"
+    readonly property bool isPause: mode === "rec_pause"
+    readonly property bool isSaved: mode === "rec_stop"
+    readonly property bool isReplayOn: mode === "replay_on"
+    readonly property bool isReplayOff: mode === "replay_off"
+    readonly property bool isReplaySave: mode === "replay_save"
+    readonly property bool isShot: mode === "screenshot"
+    readonly property bool isStreamOn: mode === "stream_on"
+    readonly property bool isStreamOff: mode === "stream_off"
+
+    readonly property color accentColor: {
+      if (isRec || isError) return "#e06c75"
+      if (isPause) return "#f0be67"
+      if (isSaved) return "#6fd6a7"
+      if (isReplayOn || isReplaySave || isStreamOn) return "#b38cd9"
+      if (isShot || mode === "info") return "#5ce1e6"
+      return "#6f7ba8"
+    }
+
+    readonly property color stripeColor: {
+      if (isRec || isError) return "#e06c75"
+      if (isPause) return "#f0be67"
+      if (isSaved) return "#6fd6a7"
+      if (isReplaySave) return "#b38cd9"
+      if (isReplayOn || isStreamOn) return "#5ce1e6"
+      if (isShot) return "#5ce1e6"
+      return "#6f7ba8"
+    }
+
+    readonly property color titleColor: {
+      if (isRec || isError) return "#e06c75"
+      if (isPause) return "#f0be67"
+      if (isSaved) return "#6fd6a7"
+      if (isReplayOn || isReplaySave) return "#b38cd9"
+      if (isShot) return "#5ce1e6"
+      if (isStreamOn) return "#dfe6fa"
+      return "#91a0c9"
+    }
+
+    function cellColor(index) {
+      if (isError) return "#e06c75"
+      if (isRec) return index < 3 ? "#e06c75" : "#f0be67"
+      if (isPause) return "#f0be67"
+      if (isSaved) return "#6fd6a7"
+      if (isReplaySave) return index < 4 ? "#b38cd9" : (index === 4 ? "#5ce1e6" : "#6fd6a7")
+      if (isReplayOn) return index < 4 ? "#b38cd9" : "#5ce1e6"
+      if (isShot) return "#5ce1e6"
+      if (isStreamOn) return index < 2 ? "#b38cd9" : (index < 4 ? "#5ce1e6" : "#6fd6a7")
+      if (mode === "info") return "#5ce1e6"
+      return "#6f7ba8"
+    }
+
+    function cellOn(index) {
+      if (isError) return index % 2 === 0
+      if (isPause) return index < 3
+      if (isReplayOff || isStreamOff) return index < 2
+      if (isSaved) return index < cellLit
+      if (isRec) return index <= Math.min(5, (cellLit % 4) + 2)
+      if (isStreamOn) return index < 5
+      return true
+    }
+
+    function defaultFor(m) {
+      switch (m) {
+        case "rec_start":   return { title: "REC STARTED",    badge: "● REC", sub: "HDMI-A-1 · 60 FPS", meta: "MP4" }
+        case "rec_pause":   return { title: "REC PAUSED",     badge: "HOLD",  sub: "TAPE STANDBY",      meta: "WAIT" }
+        case "rec_resume":  return { title: "REC RESUMED",    badge: "● REC", sub: "RECORDING LIVE",    meta: "MP4" }
+        case "rec_stop":    return { title: "RECORD SAVED",   badge: "SAVED", sub: "~/Videos",          meta: "MP4" }
+        case "replay_on":   return { title: "REPLAY ACTIVE",  badge: "ARMED", sub: "RAM BUFFER 60S",    meta: "LOOP" }
+        case "replay_off":  return { title: "REPLAY OFF",     badge: "IDLE",  sub: "BUFFER STOPPED",    meta: "OFF" }
+        case "replay_save": return { title: "REPLAY SAVED",   badge: "+60S",  sub: "RAM BUFFER → DISK", meta: "MP4" }
+        case "screenshot":  return { title: "SHOT CAPTURED",  badge: "JPG",   sub: "~/Pictures",        meta: "ULTRA" }
+        case "stream_on":   return { title: "STREAM ONLINE",  badge: "LIVE",  sub: "BROADCAST ACTIVE",  meta: "60FPS" }
+        case "stream_off":  return { title: "STREAM STOPPED", badge: "OFF",   sub: "SIGNAL CLOSED",     meta: "END" }
+        case "error":       return { title: "CAPTURE FAILED", badge: "ERR",   sub: "CHECK ENCODER",     meta: "!" }
+        default:            return { title: "GSR READY",      badge: "INFO",  sub: "GPU SCREEN RECORDER", meta: "UI" }
+      }
+    }
+
+    function triggerPayload(raw) {
+      var data = {}
+      try { data = JSON.parse(String(raw || "{}")) } catch (e) { data = {} }
+      var m = String(data.mode || "info").toLowerCase()
+      var d = defaultFor(m)
+
+      gsrHideTimer.stop()
+      gsrDrainAnim.stop()
+      gsrFlashAnim.stop()
+      gsrClipAnim.stop()
+      gsrPolaroidAnim.stop()
+      gsrShakeAnim.stop()
+      gsrSlideAnim.stop()
+
+      mode = m
+      title = String(data.title || d.title).slice(0, 28)
+      badge = String(data.badge || d.badge).slice(0, 10)
+      subtitle = String(data.subtitle || d.sub).slice(0, 34)
+      meta = String(data.meta || d.meta).slice(0, 16)
+      var ms = Number(data.durationMs || (m === "error" ? 4200 : 3000))
+      durationMs = Math.max(1200, Math.min(12000, isNaN(ms) ? 3000 : Math.round(ms)))
+
+      drainFrac = 1
+      reelTick = 0
+      blinkTick = 0
+      waveTick = 0
+      cellLit = m === "rec_stop" ? 1 : 6
+      flashOpacity = 0
+      clipY = 8
+      polaroidY = 6
+      shakeX = 0
+      slideX = 0
+      active = true
+
+      gsrDrainAnim.duration = durationMs
+      gsrDrainAnim.restart()
+      gsrHideTimer.interval = durationMs
+      gsrHideTimer.restart()
+
+      if (!Style.reduceMotion) {
+        gsrSlideAnim.restart()
+        if (m === "screenshot") {
+          flashOpacity = 0.92
+          gsrFlashAnim.restart()
+          polaroidY = -6
+          gsrPolaroidAnim.restart()
+        } else if (m === "replay_save") {
+          clipY = 12
+          gsrClipAnim.restart()
+        } else if (m === "error") {
+          gsrShakeAnim.restart()
+        }
+      } else {
+        clipY = 2
+        polaroidY = 6
+        cellLit = 6
+      }
+    }
+  }
+
+  Timer {
+    id: gsrHideTimer
+    repeat: false
+    onTriggered: gsrState.active = false
+  }
+
+  NumberAnimation {
+    id: gsrDrainAnim
+    target: gsrState
+    property: "drainFrac"
+    from: 1
+    to: 0
+    duration: 3000
+    easing.type: Easing.Linear
+  }
+
+  NumberAnimation {
+    id: gsrSlideAnim
+    target: gsrState
+    property: "slideX"
+    from: 24
+    to: 0
+    duration: 180
+    easing.type: Easing.OutCubic
+  }
+
+  NumberAnimation {
+    id: gsrFlashAnim
+    target: gsrState
+    property: "flashOpacity"
+    from: 0.92
+    to: 0
+    duration: 240
+    easing.type: Easing.OutQuad
+  }
+
+  SequentialAnimation {
+    id: gsrClipAnim
+    NumberAnimation { target: gsrState; property: "clipY"; from: 12; to: 1; duration: 240; easing.type: Easing.OutBack }
+    NumberAnimation { target: gsrState; property: "clipY"; to: 3; duration: 140; easing.type: Easing.InOutQuad }
+  }
+
+  NumberAnimation {
+    id: gsrPolaroidAnim
+    target: gsrState
+    property: "polaroidY"
+    from: -6
+    to: 6
+    duration: 240
+    easing.type: Easing.OutBack
+  }
+
+  SequentialAnimation {
+    id: gsrShakeAnim
+    NumberAnimation { target: gsrState; property: "shakeX"; to: -5; duration: 55 }
+    NumberAnimation { target: gsrState; property: "shakeX"; to: 5; duration: 55 }
+    NumberAnimation { target: gsrState; property: "shakeX"; to: -4; duration: 55 }
+    NumberAnimation { target: gsrState; property: "shakeX"; to: 4; duration: 55 }
+    NumberAnimation { target: gsrState; property: "shakeX"; to: -2; duration: 45 }
+    NumberAnimation { target: gsrState; property: "shakeX"; to: 0; duration: 45 }
+  }
+
+  // Spinning cassette reels + cell sweep ticker
+  Timer {
+    interval: gsrState.isReplaySave ? 95 : 150
+    repeat: true
+    running: gsrState.active && !Style.reduceMotion
+    onTriggered: {
+      if (gsrState.isReplaySave || gsrState.isReplayOn) {
+        gsrState.reelTick = (gsrState.reelTick + 3) % 4
+      } else if (gsrState.isRec) {
+        gsrState.reelTick = (gsrState.reelTick + 1) % 4
+        gsrState.cellLit = (gsrState.cellLit + 1) % 4
+      } else if (gsrState.isSaved) {
+        if (gsrState.cellLit < 6) gsrState.cellLit += 1
+      } else if (gsrState.isStreamOn) {
+        gsrState.waveTick = (gsrState.waveTick + 1) % 3
+      }
+    }
+  }
+
+  // Classic crisp pixel blink clock
+  Timer {
+    interval: 420
+    repeat: true
+    running: gsrState.active
+    onTriggered: gsrState.blinkTick = (gsrState.blinkTick + 1) % 2
+  }
+
+  ShellIpc {
+    target: "acid.gsr"
+    function show(payloadJson: string): void { gsrState.triggerPayload(payloadJson) }
+    function hide(): void { gsrHideTimer.stop(); gsrState.active = false }
+  }
+
+  Variants {
+    model: Quickshell.screens
+
+    PanelWindow {
+      id: gsrSurface
+      required property var modelData
+      screen: modelData
+      readonly property var margins: service.marginsFor(String(modelData.name))
+      visible: gsrState.active && service.showsOn(String(modelData.name))
+      color: "transparent"
+
+      WlrLayershell.namespace: "acid-gsr-toast"
+      WlrLayershell.layer: WlrLayer.Overlay
+      WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+      exclusionMode: ExclusionMode.Ignore
+
+      anchors { top: true; right: true }
+      readonly property real stackOffset: service.deckHeight > 0 ? service.deckHeight + service.gap : 0
+      readonly property real topOffset: gsrSurface.margins.top + stackOffset + (gmState.active ? Style.space(82) + service.gap : 0)
+      readonly property int shadowPad: 4
+      implicitWidth: service.notificationWidth + gsrSurface.margins.right + gsrSurface.shadowPad
+      implicitHeight: Style.space(86) + gsrSurface.shadowPad + topOffset
+      mask: Region {}
+
+      Item {
+        id: gsrHolder
+        anchors.top: parent.top
+        anchors.right: parent.right
+        anchors.topMargin: gsrSurface.topOffset
+        anchors.rightMargin: Math.max(0, gsrSurface.margins.right - gsrSurface.shadowPad)
+        width: service.notificationWidth + gsrSurface.shadowPad
+        height: Style.space(82) + gsrSurface.shadowPad
+        transform: Translate { x: Math.round(gsrState.slideX + gsrState.shakeX) }
+
+        // Hard pixel drop shadow (extends right/down inside margin so card edge aligns flush with Toast deck)
+        Rectangle {
+          x: gsrSurface.shadowPad
+          y: gsrSurface.shadowPad
+          width: gsrCard.width
+          height: gsrCard.height
+          radius: 0
+          color: "#03040a"
+        }
+
+        Rectangle {
+          id: gsrCard
+          x: 0
+          y: 0
+          width: service.notificationWidth
+          height: Style.space(82)
+          radius: 0
+          color: "#0f1226"
+          border.width: 2
+          border.color: gsrState.isError ? "#e06c75" : "#28305c"
+
+          // Top status accent rail
+          Rectangle {
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: 2
+            color: gsrState.accentColor
+          }
+
+          // Left accent stripe
+          Rectangle {
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            width: 3
+            color: gsrState.stripeColor
+          }
+
+          Row {
+            anchors.fill: parent
+            anchors.leftMargin: Style.space(12)
+            anchors.rightMargin: Style.space(11)
+            anchors.topMargin: Style.space(10)
+            anchors.bottomMargin: Style.space(10)
+            spacing: Style.space(11)
+
+            // ---- A · Orbital VHS Tape Deck Pixel Stage (68x48) ----
+            Rectangle {
+              id: vhsStage
+              width: 68
+              height: 48
+              anchors.verticalCenter: parent.verticalCenter
+              radius: 0
+              color: "#060812"
+              border.width: 1
+              border.color: gsrState.isError ? "#e06c75" : (gsrState.isReplaySave ? "#b38cd9" : "#28305c")
+              clip: true
+
+              // 1) CASSETTE DECK (Record / Pause / Saved / Replay / Info)
+              Item {
+                anchors.fill: parent
+                visible: gsrState.isRec || gsrState.isPause || gsrState.isSaved
+                      || gsrState.isReplayOn || gsrState.isReplayOff || gsrState.isReplaySave
+                      || gsrState.mode === "info"
+
+                // Popping clip cartridge (replay_save)
+                Rectangle {
+                  visible: gsrState.isReplaySave
+                  x: 24
+                  y: Math.round(gsrState.clipY)
+                  width: 20
+                  height: 9
+                  color: "#6fd6a7"
+                  Rectangle { x: 2; y: 2; width: 10; height: 3; color: "#060812" }
+                  Rectangle { x: 14; y: 2; width: 4; height: 3; color: "#0f1226" }
+                }
+
+                // Cassette outer shell
+                Rectangle {
+                  x: 6
+                  y: gsrState.isReplaySave ? 14 : 10
+                  width: 56
+                  height: gsrState.isReplaySave ? 26 : 28
+                  color: "#0f1226"
+                  border.width: 2
+                  border.color: gsrState.isReplaySave ? "#b38cd9" : (gsrState.isSaved ? "#6fd6a7" : "#28305c")
+
+                  // Inner tape bay
+                  Rectangle {
+                    x: 4; y: 4; width: 48; height: gsrState.isReplaySave ? 16 : 18
+                    color: "#060812"
+
+                    // Tape ribbon connecting both reels
+                    Rectangle { x: 12; y: 12; width: 24; height: 2; color: gsrState.isRec ? "#91a0c9" : "#28305c" }
+
+                    // Left spinning reel
+                    Rectangle {
+                      x: 6; y: 3; width: 12; height: 12
+                      color: gsrState.isRec ? "#e06c75"
+                           : gsrState.isSaved ? "#6fd6a7"
+                           : (gsrState.isReplayOn || gsrState.isReplaySave) ? "#b38cd9"
+                           : "#28305c"
+                      Rectangle { x: 2; y: 2; width: 8; height: 8; color: "#060812" }
+                      // Rotating pixel spokes (4-step)
+                      Rectangle {
+                        visible: !gsrState.isPause && !gsrState.isReplayOff
+                        x: (gsrState.reelTick % 2 === 0) ? 5 : 0
+                        y: (gsrState.reelTick % 2 === 0) ? 0 : 5
+                        width: (gsrState.reelTick % 2 === 0) ? 2 : 12
+                        height: (gsrState.reelTick % 2 === 0) ? 12 : 2
+                        color: gsrState.isSaved ? "#6fd6a7" : "#f0be67"
+                      }
+                      Rectangle {
+                        visible: !gsrState.isPause && !gsrState.isReplayOff
+                        x: (gsrState.reelTick % 2 === 0) ? 0 : 5
+                        y: (gsrState.reelTick % 2 === 0) ? 5 : 0
+                        width: (gsrState.reelTick % 2 === 0) ? 12 : 2
+                        height: (gsrState.reelTick % 2 === 0) ? 2 : 12
+                        color: gsrState.isReplaySave ? "#5ce1e6" : "#f0be67"
+                        opacity: gsrState.reelTick >= 2 ? 0.65 : 1.0
+                      }
+                      Rectangle { x: 4; y: 4; width: 4; height: 4; color: gsrState.isPause ? "#6f7ba8" : "#dfe6fa" }
+                    }
+
+                    // Right spinning reel
+                    Rectangle {
+                      x: 30; y: 3; width: 12; height: 12
+                      color: gsrState.isRec ? "#e06c75"
+                           : gsrState.isSaved ? "#6fd6a7"
+                           : (gsrState.isReplayOn || gsrState.isReplaySave) ? "#b38cd9"
+                           : "#28305c"
+                      Rectangle { x: 2; y: 2; width: 8; height: 8; color: "#060812" }
+                      Rectangle {
+                        visible: !gsrState.isPause && !gsrState.isReplayOff
+                        x: (gsrState.reelTick % 2 === 0) ? 5 : 0
+                        y: (gsrState.reelTick % 2 === 0) ? 0 : 5
+                        width: (gsrState.reelTick % 2 === 0) ? 2 : 12
+                        height: (gsrState.reelTick % 2 === 0) ? 12 : 2
+                        color: gsrState.isSaved ? "#6fd6a7" : "#f0be67"
+                      }
+                      Rectangle {
+                        visible: !gsrState.isPause && !gsrState.isReplayOff
+                        x: (gsrState.reelTick % 2 === 0) ? 0 : 5
+                        y: (gsrState.reelTick % 2 === 0) ? 5 : 0
+                        width: (gsrState.reelTick % 2 === 0) ? 12 : 2
+                        height: (gsrState.reelTick % 2 === 0) ? 2 : 12
+                        color: gsrState.isReplaySave ? "#5ce1e6" : "#f0be67"
+                        opacity: gsrState.reelTick >= 2 ? 0.65 : 1.0
+                      }
+                      Rectangle { x: 4; y: 4; width: 4; height: 4; color: gsrState.isPause ? "#6f7ba8" : "#dfe6fa" }
+                    }
+
+                    // Blinking gold pause bars ▮▮
+                    Item {
+                      visible: gsrState.isPause
+                      x: 19; y: 3; width: 10; height: 12
+                      opacity: gsrState.blinkTick === 0 ? 1.0 : 0.55
+                      Rectangle { x: 0; y: 0; width: 4; height: 12; color: "#f0be67" }
+                      Rectangle { x: 6; y: 0; width: 4; height: 12; color: "#f0be67" }
+                    }
+
+                    // Rewind pixel chevrons ◄◄ (replay_save / replay_on)
+                    Item {
+                      visible: gsrState.isReplaySave || gsrState.isReplayOn
+                      x: 19; y: 5; width: 10; height: 8
+                      opacity: gsrState.blinkTick === 0 ? 1.0 : 0.78
+                      Rectangle { x: 3; y: 0; width: 2; height: 8; color: "#5ce1e6" }
+                      Rectangle { x: 1; y: 2; width: 2; height: 4; color: "#5ce1e6" }
+                      Rectangle { x: 8; y: 0; width: 2; height: 8; color: "#f0be67" }
+                      Rectangle { x: 6; y: 2; width: 2; height: 4; color: "#f0be67" }
+                    }
+
+                    // Saved mint pixel checkmark ✓
+                    Item {
+                      visible: gsrState.isSaved
+                      x: 19; y: 5; width: 10; height: 8
+                      Rectangle { x: 1; y: 4; width: 2; height: 2; color: "#6fd6a7" }
+                      Rectangle { x: 3; y: 6; width: 2; height: 2; color: "#6fd6a7" }
+                      Rectangle { x: 5; y: 4; width: 2; height: 2; color: "#6fd6a7" }
+                      Rectangle { x: 7; y: 2; width: 2; height: 2; color: "#6fd6a7" }
+                      Rectangle { x: 8; y: 0; width: 2; height: 2; color: "#6fd6a7" }
+                    }
+                  }
+
+                  // Bottom tape deck LED rail
+                  Rectangle {
+                    visible: !gsrState.isReplaySave
+                    x: 4; y: 24; width: 48; height: 2
+                    color: gsrState.isPause ? "#f0be67"
+                         : gsrState.isSaved ? "#6fd6a7"
+                         : gsrState.isReplayOn ? "#b38cd9"
+                         : "#28305c"
+                  }
+                }
+
+                // Blinking top-right tally REC dot
+                Rectangle {
+                  visible: gsrState.isRec || gsrState.isReplayOn
+                  x: 56; y: 3; width: 6; height: 6
+                  color: gsrState.isRec ? "#e06c75" : "#b38cd9"
+                  opacity: gsrState.blinkTick === 0 ? 1.0 : 0.2
+                }
+              }
+
+              // 2) POLAROID SCREENSHOT + SHUTTER FLASH
+              Item {
+                anchors.fill: parent
+                visible: gsrState.isShot
+
+                Rectangle {
+                  x: 17; y: Math.round(gsrState.polaroidY); width: 34; height: 36
+                  color: "#dfe6fa"
+                  Rectangle {
+                    x: 3; y: 3; width: 28; height: 24; color: "#0a0c1a"
+                    // Tiny ringed planet inside captured photo
+                    Rectangle { x: 9; y: 7; width: 10; height: 10; color: "#5ce1e6" }
+                    Rectangle { x: 5; y: 11; width: 18; height: 2; color: "#f0be67" }
+                    Rectangle { x: 2; y: 2; width: 2; height: 2; color: "#dfe6fa" }
+                    Rectangle { x: 24; y: 18; width: 2; height: 2; color: "#b38cd9" }
+                  }
+                }
+                // Cyan flash cross sparkle
+                Item {
+                  x: 49; y: 4; width: 12; height: 12
+                  opacity: gsrState.blinkTick === 0 ? 1.0 : 0.35
+                  Rectangle { x: 4; y: 0; width: 4; height: 12; color: "#5ce1e6" }
+                  Rectangle { x: 0; y: 4; width: 12; height: 4; color: "#5ce1e6" }
+                }
+                // Full-stage shutter flash decay
+                Rectangle {
+                  anchors.fill: parent
+                  color: "#dfe6fa"
+                  opacity: gsrState.flashOpacity
+                }
+              }
+
+              // 3) BROADCAST TOWER (Stream ON / OFF)
+              Item {
+                anchors.fill: parent
+                visible: gsrState.isStreamOn || gsrState.isStreamOff
+
+                Rectangle { x: 32; y: 18; width: 4; height: 24; color: "#91a0c9" }
+                Rectangle { x: 26; y: 38; width: 16; height: 4; color: "#28305c" }
+                Rectangle {
+                  x: 31; y: 12; width: 6; height: 6
+                  color: gsrState.isStreamOn ? "#e06c75" : "#6f7ba8"
+                  opacity: gsrState.isStreamOn ? (gsrState.blinkTick === 0 ? 1.0 : 0.25) : 0.8
+                }
+                // Animated radio waves
+                Rectangle {
+                  x: 22; y: 10; width: 2; height: 10
+                  color: gsrState.isStreamOn ? "#b38cd9" : "#28305c"
+                  opacity: gsrState.isStreamOn && gsrState.waveTick === 0 ? 1.0 : 0.45
+                }
+                Rectangle {
+                  x: 44; y: 10; width: 2; height: 10
+                  color: gsrState.isStreamOn ? "#b38cd9" : "#28305c"
+                  opacity: gsrState.isStreamOn && gsrState.waveTick === 0 ? 1.0 : 0.45
+                }
+                Rectangle {
+                  x: 16; y: 6; width: 2; height: 18
+                  color: gsrState.isStreamOn ? "#5ce1e6" : "#28305c"
+                  opacity: gsrState.isStreamOn && gsrState.waveTick === 1 ? 1.0 : 0.4
+                }
+                Rectangle {
+                  x: 50; y: 6; width: 2; height: 18
+                  color: gsrState.isStreamOn ? "#5ce1e6" : "#28305c"
+                  opacity: gsrState.isStreamOn && gsrState.waveTick === 1 ? 1.0 : 0.4
+                }
+                Rectangle {
+                  x: 10; y: 10; width: 2; height: 10
+                  color: gsrState.isStreamOn ? "#6fd6a7" : "#1a1f3d"
+                  opacity: gsrState.isStreamOn && gsrState.waveTick === 2 ? 1.0 : 0.35
+                }
+                Rectangle {
+                  x: 56; y: 10; width: 2; height: 10
+                  color: gsrState.isStreamOn ? "#6fd6a7" : "#1a1f3d"
+                  opacity: gsrState.isStreamOn && gsrState.waveTick === 2 ? 1.0 : 0.35
+                }
+              }
+
+              // 4) BROKEN TAPE ERROR
+              Item {
+                anchors.fill: parent
+                visible: gsrState.isError
+
+                Rectangle { x: 6; y: 10; width: 56; height: 28; color: "#140b18"; border.width: 2; border.color: "#e06c75" }
+                Rectangle { x: 10; y: 16; width: 48; height: 2; color: "#e06c75"; opacity: 0.35 }
+                Rectangle { x: 10; y: 30; width: 48; height: 2; color: "#e06c75"; opacity: 0.35 }
+                Rectangle { x: 12; y: 22; width: 10; height: 2; color: "#f0be67" }
+                Rectangle { x: 46; y: 24; width: 10; height: 2; color: "#f0be67" }
+                // Crisp pixel X
+                Item {
+                  x: 26; y: 16; width: 16; height: 16
+                  opacity: gsrState.blinkTick === 0 ? 1.0 : 0.78
+                  Rectangle { x: 0; y: 0; width: 4; height: 4; color: "#e06c75" }
+                  Rectangle { x: 12; y: 0; width: 4; height: 4; color: "#e06c75" }
+                  Rectangle { x: 4; y: 4; width: 8; height: 8; color: "#e06c75" }
+                  Rectangle { x: 0; y: 12; width: 4; height: 4; color: "#e06c75" }
+                  Rectangle { x: 12; y: 12; width: 4; height: 4; color: "#e06c75" }
+                }
+              }
+            }
+
+            // ---- Telemetry Readout ----
+            Column {
+              width: parent.width - vhsStage.width - Style.space(11)
+              anchors.verticalCenter: parent.verticalCenter
+              spacing: Style.space(6)
+
+              Item {
+                width: parent.width
+                height: Style.space(22)
+
+                Text {
+                  textFormat: Text.PlainText
+                  anchors.left: parent.left
+                  anchors.right: gsrBadgeBox.left
+                  anchors.rightMargin: 8
+                  anchors.verticalCenter: parent.verticalCenter
+                  elide: Text.ElideRight
+                  text: gsrState.title
+                  color: gsrState.titleColor
+                  font.family: Style.font.family
+                  font.pixelSize: Math.max(16, Style.font.title)
+                  font.bold: true
+                }
+
+                Rectangle {
+                  id: gsrBadgeBox
+                  anchors.right: parent.right
+                  anchors.verticalCenter: parent.verticalCenter
+                  width: gsrBadgeText.implicitWidth + 12
+                  height: Style.space(20)
+                  radius: 0
+                  color: "#060812"
+                  border.width: 1
+                  border.color: gsrState.accentColor
+
+                  Text {
+                    id: gsrBadgeText
+                    textFormat: Text.PlainText
+                    anchors.centerIn: parent
+                    text: gsrState.badge
+                    color: gsrState.accentColor
+                    font.family: Style.font.family
+                    font.pixelSize: Math.max(13, Style.font.bodySmall)
+                    font.bold: true
+                  }
+                }
+              }
+
+              // 6-cell segmented pixel deck meter
+              Row {
+                width: parent.width
+                spacing: 3
+
+                Repeater {
+                  model: 6
+
+                  Rectangle {
+                    required property int index
+                    width: Math.floor((parent.width - 15) / 6)
+                    height: 7
+                    radius: 0
+                    color: gsrState.cellOn(index) ? gsrState.cellColor(index) : "#141933"
+                    border.width: 1
+                    border.color: gsrState.cellOn(index) ? gsrState.cellColor(index) : "#28305c"
+                  }
+                }
+              }
+
+              Item {
+                width: parent.width
+                height: Style.space(18)
+
+                Text {
+                  textFormat: Text.PlainText
+                  anchors.left: parent.left
+                  anchors.right: gsrMetaText.left
+                  anchors.rightMargin: 8
+                  anchors.verticalCenter: parent.verticalCenter
+                  elide: Text.ElideRight
+                  text: gsrState.subtitle
+                  color: "#dfe6fa"
+                  font.family: Style.font.family
+                  font.pixelSize: Math.max(13, Style.font.bodySmall)
+                  font.bold: true
+                }
+
+                Text {
+                  id: gsrMetaText
+                  textFormat: Text.PlainText
+                  anchors.right: parent.right
+                  anchors.verticalCenter: parent.verticalCenter
+                  text: gsrState.meta
+                  color: gsrState.isError ? "#e06c75" : "#ffd580"
+                  font.family: Style.font.family
+                  font.pixelSize: Math.max(12, Style.font.bodySmall)
+                  font.bold: true
+                }
+              }
+            }
+          }
+
+          // Lifetime drain rail flush along card bottom
+          Rectangle {
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.leftMargin: 3
+            height: 2
+            color: "#1a1f3d"
+
+            Rectangle {
+              anchors.left: parent.left
+              anchors.top: parent.top
+              anchors.bottom: parent.bottom
+              width: Math.max(0, Math.round(parent.width * gsrState.drainFrac))
+              color: gsrState.accentColor
             }
           }
         }

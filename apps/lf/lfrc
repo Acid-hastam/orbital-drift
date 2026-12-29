@@ -1,5 +1,5 @@
 # ==============================================================================
-#  lf — Orbital Drift (Night Voyage) Configuration (Omarchy / System-wide + User)
+#  lf — Orbital Drift (Night Voyage) Configuration
 # ==============================================================================
 
 # --- Core Behavior ------------------------------------------------------------
@@ -14,7 +14,8 @@ set dircounts false
 set info custom
 set icons true
 set mouse true
-set drawbox false
+set drawbox true
+set borderstyle "box"
 set ratios 1:2:3
 set truncatechar "…"
 set incsearch true
@@ -24,7 +25,7 @@ set smartcase true
 set showbinds true
 set preload true
 set preview true
-set previewer /etc/lf/scripts/preview.sh
+set previewer ~/.config/lf/scripts/preview.sh
 set rulerfile ~/.config/lf/ruler
 set timefmt "2006-01-02 15:04"
 set infotimefmtnew "Jan _2 15:04"
@@ -34,15 +35,16 @@ set infotimefmtold "Jan _2  2006"
 set user_vidjob ""
 set user_arcjob ""
 
-# --- Orbital Drift Theme (Night Voyage Palette) ----------------------------------------
-# bg:#0f1226  sel:#1a1f3d  muted:#28305c  accent:#f0be67  green:#6fd6a7
-# cyan:#5ce1e6  teal:#6fd6a7  blue:#6cb4f5  fg:#dfe6fa  dim:#6f7ba8
+# --- Orbital Drift Theme (Night Voyage Palette) -------------------------------
+# void:#060812  deck:#0f1226  keycap:#141933  elev:#1a1f3d  slate:#28305c
+# gold:#f0be67  amber:#ffd580  cyan:#5ce1e6  mint:#6fd6a7
+# violet:#b38cd9  coral:#e06c75  blue:#6cb4f5  fg:#dfe6fa  dim:#6f7ba8
 set borderfmt "\033[38;2;40;48;92m"
-set promptfmt "\033[38;2;240;190;103;1m%u@%h\033[38;2;111;123;168m:\033[38;2;92;225;230;1m%d\033[38;2;223;230;250;1m%f\033[0m"
+set promptfmt "\033[48;2;20;25;51;38;2;240;190;103;1m ◆ %u@%h \033[48;2;40;48;92;38;2;92;225;230;1m %d\033[38;2;255;213;128;1m%f \033[0m"
 set cursoractivefmt "\033[48;2;40;48;92;38;2;240;190;103;1m"
 set cursorparentfmt "\033[48;2;20;25;51;38;2;108;180;245m"
 set cursorpreviewfmt "\033[48;2;20;25;51;38;2;92;225;230m"
-set selectfmt "\033[48;2;40;48;92;38;2;240;190;103;1m"
+set selectfmt "\033[48;2;179;140;217;38;2;15;18;38;1m"
 set copyfmt "\033[48;2;111;214;167;38;2;15;18;38;1m"
 set cutfmt "\033[48;2;224;108;117;38;2;15;18;38;1m"
 set tagfmt "\033[38;2;240;190;103;1m"
@@ -54,16 +56,16 @@ set menuselectfmt "\033[48;2;40;48;92;38;2;92;225;230;1m"
 
 # --- Auto Folder & File Sizes + Terminal Title --------------------------------
 cmd on-cd &{{
-    lf -remote "send $id tty-write \"\033]0;lf: $PWD\007\""
+    lf -remote "send $id tty-write \"\033]0;lf // $PWD\007\""
 }}
 
 cmd on-load &{{
-    python3 /etc/lf/scripts/dirsize.py "$id" "$@"
+    python3 ~/.config/lf/scripts/dirsize.py "$id" "$@"
 }}
 
 cmd calc-dir-exact &{{
     set -f
-    python3 /etc/lf/scripts/dirsize.py --exact "$id" $fx
+    python3 ~/.config/lf/scripts/dirsize.py --exact "$id" $fx
     lf -remote "send $id calcdirsize"
 }}
 
@@ -140,38 +142,38 @@ cmd bulk-rename ${{
 # --- Archives (background with live bottom-corner % progress) -----------------
 cmd extract-smart &{{
     set -f
-    python3 /etc/lf/scripts/archive.py --lf-id "$id" extract-smart $fx
+    python3 ~/.config/lf/scripts/archive.py --lf-id "$id" extract-smart $fx
 }}
 
 cmd extract-here &{{
     set -f
-    python3 /etc/lf/scripts/archive.py --lf-id "$id" extract-here $fx
+    python3 ~/.config/lf/scripts/archive.py --lf-id "$id" extract-here $fx
 }}
 
 cmd password &{{
     set -f
-    LF_ARC_PASS="$*" python3 /etc/lf/scripts/archive.py --lf-id "$id" resume-pending
+    LF_ARC_PASS="$*" python3 ~/.config/lf/scripts/archive.py --lf-id "$id" resume-pending
 }}
 
 cmd archive-zip &{{
     set -f
-    python3 /etc/lf/scripts/archive.py --lf-id "$id" create zip $fx
+    python3 ~/.config/lf/scripts/archive.py --lf-id "$id" create zip $fx
 }}
 
 cmd archive-tar &{{
     set -f
-    python3 /etc/lf/scripts/archive.py --lf-id "$id" create tar.zst $fx
+    python3 ~/.config/lf/scripts/archive.py --lf-id "$id" create tar.zst $fx
 }}
 
 # --- Video GPU Compression (background with live bottom-corner % progress) ----
 cmd compress-video &{{
     set -f
-    python3 /etc/lf/scripts/compress_video.py --lf-id "$id" $fx
+    python3 ~/.config/lf/scripts/compress_video.py --lf-id "$id" $fx
 }}
 
 # --- Fuzzy Jump (fzf / zoxide) ------------------------------------------------
 cmd fzf-jump ${{
-    res=$(fd --hidden --follow --exclude .git 2>/dev/null | fzf --reverse --header="Jump to file/dir" --color="bg:#0f1226,bg+:#1a1f3d,fg:#dfe6fa,fg+:#f0be67,hl:#5ce1e6,hl+:#f0be67,border:#28305c,header:#5ce1e6,pointer:#f0be67,prompt:#f0be67")
+    res=$(fd --hidden --follow --exclude .git 2>/dev/null | fzf --reverse --header="◆ ORBITAL JUMP // file or dir" --color="bg:#0f1226,bg+:#1a1f3d,fg:#dfe6fa,fg+:#f0be67,hl:#5ce1e6,hl+:#f0be67,border:#28305c,header:#5ce1e6,pointer:#f0be67,prompt:#f0be67")
     if [ -n "$res" ]; then
         if [ -d "$res" ]; then
             lf -remote "send $id cd \"$res\""
@@ -183,7 +185,7 @@ cmd fzf-jump ${{
 
 cmd zoxide-jump ${{
     if command -v zoxide >/dev/null 2>&1; then
-        res=$(zoxide query -l | fzf --reverse --header="Zoxide jump" --color="bg:#0f1226,bg+:#1a1f3d,fg:#dfe6fa,fg+:#f0be67,hl:#5ce1e6,hl+:#f0be67,border:#28305c,header:#5ce1e6,pointer:#f0be67,prompt:#f0be67")
+        res=$(zoxide query -l | fzf --reverse --header="◆ ORBITAL WARP // zoxide" --color="bg:#0f1226,bg+:#1a1f3d,fg:#dfe6fa,fg+:#f0be67,hl:#5ce1e6,hl+:#f0be67,border:#28305c,header:#5ce1e6,pointer:#f0be67,prompt:#f0be67")
         [ -n "$res" ] && lf -remote "send $id cd \"$res\""
     fi
 }}
@@ -209,9 +211,9 @@ cmd copy-name %{{
     fi
 }}
 
-cmd pager-preview $LESSOPEN='| /etc/lf/scripts/preview.sh %s 120 40 0 0 preview' less -R "$f"
+cmd pager-preview $LESSOPEN='| ~/.config/lf/scripts/preview.sh %s 120 42 0 0 preview' less -R "$f"
 
-cmd show-help $/etc/lf/scripts/help.sh
+cmd show-help $~/.config/lf/scripts/help.sh
 
 # --- Keybindings --------------------------------------------------------------
 # Navigation & Basics

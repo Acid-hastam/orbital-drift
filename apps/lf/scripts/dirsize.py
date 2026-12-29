@@ -12,11 +12,11 @@ import sys
 
 SKIP_ROOTS = {"/", "/proc", "/sys", "/dev", "/run", "/mnt", "/media"}
 
-# Hackerman ANSI colors (avoiding raw ESC confusion in lf remote parsing by using real ESC)
-C_FILE = "\033[38;2;181;197;219m"   # #b5c5db
-C_DIR = "\033[38;2;124;248;247m"    # #7cf8f7
-C_BIG = "\033[38;2;130;251;156;1m"  # #82FB9C bold
-C_DIM = "\033[38;2;106;110;149m"    # #6a6e95
+# Orbital Drift (Night Voyage) ANSI colors
+C_FILE = "\033[38;2;145;160;201m"   # #91a0c9 sub
+C_DIR = "\033[38;2;92;225;230m"     # #5ce1e6 cyan
+C_BIG = "\033[38;2;240;190;103;1m"  # #f0be67 gold bold
+C_DIM = "\033[38;2;111;123;168m"    # #6f7ba8 dim
 RESET = "\033[0m"
 
 

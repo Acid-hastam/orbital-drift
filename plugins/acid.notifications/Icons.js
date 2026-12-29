@@ -30,6 +30,84 @@ function siteNames(source) {
   return unique(names)
 }
 
+// Notification senders often emit friendly names ("Telegram Desktop",
+// "Spotify", "OBS") that differ from the Orbital Drift pixel SVG filenames.
+var PIXEL_ALIASES = {
+  "alacritty": ["Alacritty"],
+  "terminal": ["utilities-terminal", "Alacritty"],
+  "foot": ["utilities-terminal", "Alacritty"],
+  "shell": ["utilities-terminal"],
+  "telegram": ["org.telegram.desktop"],
+  "telegram-desktop": ["org.telegram.desktop"],
+  "telegramdesktop": ["org.telegram.desktop"],
+  "spotify": ["spotify-client", "spotify-terminal"],
+  "spotify-client": ["spotify-client"],
+  "spotiterm": ["spotify-terminal", "spotify-client"],
+  "discord": ["discord"],
+  "vesktop": ["discord"],
+  "vencord": ["discord"],
+  "obs": ["com.obsproject.Studio"],
+  "obs-studio": ["com.obsproject.Studio"],
+  "teamspeak": ["teamspeak3"],
+  "teamspeak-3": ["teamspeak3"],
+  "ts3": ["teamspeak3"],
+  "ts3client": ["teamspeak3"],
+  "localsend": ["localsend"],
+  "nearby": ["localsend"],
+  "oma-nearby": ["localsend"],
+  "oma.nearby": ["localsend"],
+  "gpu-screen-recorder": ["gpu-screen-recorder"],
+  "gpu-screen-recorder-ui": ["gpu-screen-recorder"],
+  "gsr": ["gpu-screen-recorder"],
+  "gsr-ui": ["gpu-screen-recorder"],
+  "gsr-notify": ["gpu-screen-recorder"],
+  "disks": ["org.gnome.DiskUtility"],
+  "gnome-disks": ["org.gnome.DiskUtility"],
+  "document-viewer": ["org.gnome.Papers"],
+  "papers": ["org.gnome.Papers"],
+  "evince": ["org.gnome.Papers"],
+  "openrgb": ["org.openrgb.OpenRGB"],
+  "deadlock": ["steam_icon_1422450"],
+  "antigravity": ["antigravity", "omarchy-agent-agy"],
+  "agy": ["omarchy-agent-agy", "antigravity"],
+  "settings": ["applications-system"],
+  "system": ["applications-system"],
+  "files": ["folio"],
+  "nautilus": ["folio"],
+  "file-manager": ["folio"],
+  "screenshot": ["omasnap"],
+  "omasnap": ["omasnap"],
+  "omaview": ["omaview"],
+  "omacut": ["omacut"],
+  "monologue": ["monologue"],
+  "plain": ["plain"],
+  "hype": ["hype"],
+  "signed": ["signed"],
+  "cmake": ["CMakeSetup"],
+  "cmakesetup": ["CMakeSetup"],
+  "vscode": ["omarchy-agent"],
+  "neovim": ["nvim"],
+  "vim": ["nvim"],
+  "google-chrome": ["chromium"],
+  "chrome": ["chromium"],
+  "librewolf": ["firefox"]
+}
+
+function expandAliases(names) {
+  var out = []
+  for (var i = 0; i < names.length; i++) {
+    var name = String(names[i] || "")
+    if (!name) continue
+    out.push(name)
+    var key = slug(name)
+    var extra = PIXEL_ALIASES[key] || PIXEL_ALIASES[name.toLowerCase()]
+    if (extra) {
+      for (var j = 0; j < extra.length; j++) out.push(extra[j])
+    }
+  }
+  return out
+}
+
 // What to look for, in order. A site comes first and its browser last, and a
 // site's names only as exact icon names: a fuzzy desktop-entry match on
 // a domain label is how mail.google.com ends up wearing Google Contacts. The
@@ -44,6 +122,7 @@ function candidates(row) {
   var own = [appIcon, source, app]
   var themed = site.length ? site : [appIcon]
   for (var i = 0; i < own.length; i++) themed = themed.concat([own[i], slug(own[i])])
+  themed = expandAliases(themed)
   return {
     themed: unique(themed.map(function(name) { return /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,255}$/.test(name) ? name : "" })),
     entries: unique(site.length ? [appIcon, app] : own)

@@ -1,0 +1,40 @@
+general.import = [ "~/.local/state/omarchy/current/theme/alacritty.toml" ]
+
+[env]
+TERM = "xterm-256color"
+
+[terminal]
+osc52 = "CopyPaste"
+
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[font]
+normal = { family = "Terminess Nerd Font", style = "Bold" }
+bold = { family = "Terminess Nerd Font", style = "Bold" }
+italic = { family = "Terminess Nerd Font", style = "Bold Italic" }
+bold_italic = { family = "Terminess Nerd Font", style = "Bold Italic" }
+size = 12
+
+[window]
+padding.x = 14
+padding.y = 14
+decorations = "None"
+
+[keyboard]
+bindings = [
+{ key = "C", mods = "Control", action = "Copy" },
+{ key = "ز", mods = "Control", action = "Copy" },
+{ key = "V", mods = "Control", action = "Paste" },
+{ key = "ر", mods = "Control", action = "Paste" },
+{ key = "V", mods = "Control|Shift", action = "Paste" },
+{ key = "C", mods = "Control|Shift", chars = "\u0003" },
+{ key = "ژ", mods = "Control|Shift", chars = "\u0003" },
+{ key = "ز", mods = "Control|Shift", chars = "\u0003" },
+{ key = "Insert", mods = "Shift", action = "Paste" },
+{ key = "Insert", mods = "Control", action = "Copy" },
+# Send Shift+Return as CSI-u so TUIs can distinguish it from Return without treating it as Alt+Return.
+{ key = "Return", mods = "Shift", chars = "\u001B[13;2u" },
+# Legacy encoding sends Alt+Shift+Return the same as Alt+Return; send CSI-u so tmux can match M-S-Enter.
+{ key = "Return", mods = "Alt|Shift", chars = "\u001B[13;4u" }
+]

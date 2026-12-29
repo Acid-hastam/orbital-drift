@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160" viewBox="0 0 360 160" shape-rendering="crispEdges">
+  <!-- Distant orbital arc -->
+  <ellipse cx="290" cy="186" rx="140" ry="72" fill="none" stroke="#28305c" stroke-width="1" stroke-dasharray="4 6" opacity="0.45"/>
+
+  <!-- Subtle stars -->
+  <rect x="38" y="54" width="2" height="2" fill="#28305c" opacity="0.7"/>
+  <rect x="92" y="34" width="2" height="2" fill="#5ce1e6" opacity="0.26"/>
+  <rect x="148" y="72" width="2" height="2" fill="#f0be67" opacity="0.28"/>
+  <rect x="204" y="26" width="3" height="3" fill="#b38cd9" opacity="0.28"/>
+  <rect x="262" y="44" width="2" height="2" fill="#dfe6fa" opacity="0.26"/>
+  <rect x="318" y="22" width="2" height="2" fill="#f0be67" opacity="0.34"/>
+  <rect x="116" y="112" width="2" height="2" fill="#28305c" opacity="0.6"/>
+  <rect x="176" y="128" width="2" height="2" fill="#6fd6a7" opacity="0.24"/>
+
+  <!-- Pixel comet trail -->
+  <rect x="64" y="78" width="6" height="2" fill="#b38cd9" opacity="0.10"/>
+  <rect x="70" y="76" width="8" height="2" fill="#5ce1e6" opacity="0.18"/>
+  <rect x="78" y="74" width="3" height="3" fill="#dfe6fa" opacity="0.30"/>
+
+  <!-- Subtle Pixel Starfighter flying right -->
+  <g transform="translate(210, 68)" opacity="0.42">
+    <rect x="0" y="5" width="8" height="2" fill="#e06c75"/>
+    <rect x="8" y="4" width="6" height="4" fill="#f0be67"/>
+    <rect x="14" y="3" width="16" height="6" fill="#28305c"/>
+    <rect x="30" y="4" width="6" height="4" fill="#5ce1e6"/>
+    <rect x="36" y="5" width="4" height="2" fill="#f0be67"/>
+    <rect x="16" y="-2" width="10" height="5" fill="#1e2444"/>
+    <rect x="16" y="9" width="10" height="5" fill="#1e2444"/>
+    <rect x="20" y="4" width="6" height="2" fill="#5ce1e6"/>
+  </g>
+
+  <!-- Tiny Space-Bot silhouette sitting on the bottom horizon -->
+  <g transform="translate(284, 108)" opacity="0.40">
+    <rect x="11" y="0" width="2" height="4" fill="#28305c"/>
+    <rect x="10" y="-2" width="4" height="2" fill="#f0be67"/>
+    <rect x="2" y="4" width="20" height="16" fill="#1e2444"/>
+    <rect x="0" y="9" width="2" height="6" fill="#5ce1e6"/>
+    <rect x="22" y="9" width="2" height="6" fill="#5ce1e6"/>
+    <rect x="5" y="8" width="14" height="8" fill="#060812"/>
+    <rect x="8" y="10" width="3" height="3" fill="#5ce1e6"/>
+    <rect x="13" y="10" width="3" height="3" fill="#5ce1e6"/>
+    <rect x="6" y="20" width="12" height="3" fill="#28305c"/>
+  </g>
+
+  <!-- Bottom-right corner reticle -->
+  <rect x="322" y="142" width="22" height="2" fill="#28305c" opacity="0.65"/>
+  <rect x="342" y="122" width="2" height="22" fill="#28305c" opacity="0.65"/>
+  <rect x="316" y="142" width="2" height="2" fill="#f0be67" opacity="0.45"/>
+  <rect x="342" y="116" width="2" height="2" fill="#5ce1e6" opacity="0.45"/>
+</svg>

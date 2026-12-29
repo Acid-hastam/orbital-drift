@@ -79,6 +79,12 @@ Item {
   readonly property color accentColor: critical ? Commons.Color.urgent
                                                : (row.urgency === 0 ? dimColor : Commons.Color.notifications.countdown)
   readonly property bool hasBody: String(row.body || "").length > 0
+  readonly property bool isScreenshotToast: {
+    var a = String(row.app || "").toLowerCase()
+    var s = String(row.summary || "").toLowerCase()
+    return a === "omasnap" || a === "screenshot" || s.indexOf("screenshot ") === 0
+  }
+  readonly property bool screenshotCopied: String(row.summary || "").toLowerCase().indexOf("copied") >= 0
   readonly property string ageText: ago()
   readonly property bool redacted: Store.redacted(row)
   // Omarchy's own toasts and bare notify-send calls name no source worth a
@@ -154,12 +160,16 @@ Item {
   // An update (replaces_id) rewrites the row in place with a new arrival
   // time, and gets a fresh display period of its own duration. Its picture
   // may be new at the same path, so the image is read again too.
-  property real remaining: Number(row.duration || 0)
-  readonly property bool ticking: Number(row.duration || 0) > 0 && !paused
+  // Screenshots stay crisp and snappy (3.5s total) instead of lingering for 10s.
+  readonly property real effectiveDuration: isScreenshotToast
+      ? Math.min(Number(row.duration || 0) > 0 ? Number(row.duration) : 3500, 3500)
+      : Number(row.duration || 0)
+  property real remaining: effectiveDuration
+  readonly property bool ticking: effectiveDuration > 0 && !paused
   readonly property string arrival: String(row.ts) + ":" + String(row.duration)
   property bool reloading: false
   onArrivalChanged: {
-    remaining = Number(row.duration || 0)
+    remaining = effectiveDuration
     thumb.failed = 0
     reloading = true
     Qt.callLater(function() { card.reloading = false })
@@ -180,7 +190,7 @@ Item {
   // [minWidth, maxWidth]); body and button cards keep the standard column.
   // At rest, single-line toasts omit the right-side stamp/close slot so left
   // and right padding stay even, expanding smoothly on hover for the close mark.
-  readonly property bool dynamicWidth: !hasBody && allDeeds.length === 0
+  readonly property bool dynamicWidth: !isScreenshotToast && !hasBody && allDeeds.length === 0
   readonly property bool rightSideReserved: !dynamicWidth || hovered || ageText.length > 0
   readonly property real naturalWidth: Math.ceil(
     plate.contentLeftInset + plate.contentRightInset
@@ -218,8 +228,12 @@ Item {
   // A block shorter than the mark is centred against it, measured at rest.
   readonly property real textOffset: Math.max(0, (thumb.height - restingBlock) / 2)
 
-  readonly property real fixedHeight: plate.borderTop + plate.borderBottom
-      + contentPaddingY * 2 + Math.max(thumb.height, textOffset + textBlock)
+  readonly property real catStageHeight: 46
+  readonly property real catMetaHeight: 34
+  readonly property real catGap: Style.space(5)
+  readonly property real fixedHeight: isScreenshotToast
+      ? (plate.borderTop + plate.borderBottom + Style.space(7) * 2 + catStageHeight + catGap + catMetaHeight)
+      : (plate.borderTop + plate.borderBottom + contentPaddingY * 2 + Math.max(thumb.height, textOffset + textBlock))
 
   // The height this card's *state* implies, a step function the deck lays out
   // from. Feeding a mid-animation height back into the layout stalls the stack.
@@ -243,9 +257,9 @@ Item {
   // Alert Cartridge plate: crisp 0px border colored by urgency, left accent strip, and hard shadow inside slot bounds.
   readonly property color cartridgeBorderColor: card.critical
     ? "#e06c75"
-    : (card.row.urgency === 0 ? "#5ce1e6" : Commons.Color.accent)
-  readonly property real totalDuration: Math.max(1, Number(card.row.duration || 1))
-  readonly property real remainingFraction: Number(card.row.duration || 0) > 0
+    : (card.isScreenshotToast ? "#5ce1e6" : (card.row.urgency === 0 ? "#5ce1e6" : Commons.Color.accent))
+  readonly property real totalDuration: Math.max(1, card.effectiveDuration || 1)
+  readonly property real remainingFraction: card.effectiveDuration > 0
     ? Math.max(0, Math.min(1, card.remaining / totalDuration))
     : 0
 
@@ -254,7 +268,7 @@ Item {
     width: body.width
     height: body.height
     radius: 0
-    color: "#0a0c1a"
+    color: "#0f1226"
     borderSpec: Border.flat(card.cartridgeBorderColor, 2)
   }
 
@@ -265,19 +279,20 @@ Item {
     width: 3
     height: Math.max(0, body.height - plate.borderTop - plate.borderBottom)
     radius: 0
-    color: card.cartridgeBorderColor
+    color: card.isScreenshotToast ? "#f0be67" : card.cartridgeBorderColor
     opacity: card.contentOpacity
   }
 
-  // Bottom cyan/coral countdown rail.
+  // Bottom cyan/coral countdown rail (kept cleanly flush under the action bar).
   Rectangle {
+    z: 10
     visible: Number(card.row.duration || 0) > 0
     x: plate.borderLeft
-    y: body.height - plate.borderBottom - 3
+    y: body.height - plate.borderBottom - 2
     width: Math.max(0, body.width - plate.borderLeft - plate.borderRight)
-    height: 3
+    height: 2
     radius: 0
-    color: "#060812"
+    color: "#1a1f3d"
 
     Rectangle {
       anchors.left: parent.left
@@ -303,14 +318,389 @@ Item {
     color: Style.hoverFillFor(Commons.Color.notifications.text, Commons.Color.accent)
   }
 
+  // ---- Cat Courier -> Folder animation state (compact & snappy!) ----
+  QtObject {
+    id: catAnim
+    property real catX: 16
+    property real hopY: 0
+    property real photoX: 16
+    property real photoY: 3
+    property real photoScale: 1
+    property real photoOpacity: 1
+    property real folderPop: 0
+    property real checkScale: 0
+    property int stepTick: 0
+    property bool delivered: false
+    property bool blinking: false
+
+    function replay() {
+      catSeq.stop()
+      if (!card.isScreenshotToast) return
+      if (Style.reduceMotion) {
+        catX = 132
+        hopY = 0
+        photoX = 286
+        photoY = 14
+        photoScale = 0.78
+        photoOpacity = 0.9
+        folderPop = 0
+        checkScale = 1
+        delivered = true
+        return
+      }
+      catX = 16
+      hopY = 0
+      photoX = 16
+      photoY = 3
+      photoScale = 1
+      photoOpacity = 1
+      folderPop = 0
+      checkScale = 0
+      delivered = false
+      catSeq.restart()
+    }
+  }
+
+  Connections {
+    target: card
+    function onArrivalChanged() { catAnim.replay() }
+    function onIsScreenshotToastChanged() { if (card.isScreenshotToast) catAnim.replay() }
+  }
+  Component.onCompleted: if (card.isScreenshotToast) catAnim.replay()
+
+  Timer {
+    interval: 140
+    repeat: true
+    running: card.isScreenshotToast && !Style.reduceMotion
+    onTriggered: {
+      catAnim.stepTick = (catAnim.stepTick + 1) % 2
+      catAnim.blinking = (Math.floor(Date.now() / 320) % 10 === 0)
+    }
+  }
+
+  SequentialAnimation {
+    id: catSeq
+    // Phase 1: Snappy trot carrying real screenshot overhead (520ms)
+    ParallelAnimation {
+      NumberAnimation { target: catAnim; property: "catX"; from: 16; to: 132; duration: 520; easing.type: Easing.InOutQuad }
+      NumberAnimation { target: catAnim; property: "photoX"; from: 16; to: 132; duration: 520; easing.type: Easing.InOutQuad }
+      SequentialAnimation {
+        NumberAnimation { target: catAnim; property: "hopY"; to: 3; duration: 130; easing.type: Easing.OutQuad }
+        NumberAnimation { target: catAnim; property: "hopY"; to: 0; duration: 130; easing.type: Easing.InQuad }
+        NumberAnimation { target: catAnim; property: "hopY"; to: 3; duration: 130; easing.type: Easing.OutQuad }
+        NumberAnimation { target: catAnim; property: "hopY"; to: 0; duration: 130; easing.type: Easing.InQuad }
+      }
+    }
+    // Phase 2: Quick toss hop + photo arcs into ~/Pictures folder (300ms)
+    ParallelAnimation {
+      SequentialAnimation {
+        NumberAnimation { target: catAnim; property: "hopY"; to: 7; duration: 120; easing.type: Easing.OutQuad }
+        NumberAnimation { target: catAnim; property: "hopY"; to: 0; duration: 150; easing.type: Easing.InQuad }
+      }
+      NumberAnimation { target: catAnim; property: "photoX"; to: 288; duration: 300; easing.type: Easing.OutCubic }
+      SequentialAnimation {
+        NumberAnimation { target: catAnim; property: "photoY"; to: 0; duration: 120; easing.type: Easing.OutQuad }
+        NumberAnimation { target: catAnim; property: "photoY"; to: 15; duration: 180; easing.type: Easing.InQuad }
+      }
+      NumberAnimation { target: catAnim; property: "photoScale"; to: 0.72; duration: 300; easing.type: Easing.InOutQuad }
+    }
+    // Phase 3: Folder snaps + mint check pops (180ms)
+    ScriptAction { script: catAnim.delivered = true }
+    ParallelAnimation {
+      SequentialAnimation {
+        NumberAnimation { target: catAnim; property: "folderPop"; to: 2; duration: 75; easing.type: Easing.OutQuad }
+        NumberAnimation { target: catAnim; property: "folderPop"; to: 0; duration: 95; easing.type: Easing.InQuad }
+      }
+      NumberAnimation { target: catAnim; property: "checkScale"; from: 0; to: 1; duration: 160; easing.type: Easing.OutBack }
+      SequentialAnimation {
+        NumberAnimation { target: catAnim; property: "hopY"; to: 4; duration: 90; easing.type: Easing.OutQuad }
+        NumberAnimation { target: catAnim; property: "hopY"; to: 0; duration: 100; easing.type: Easing.InQuad }
+      }
+    }
+  }
+
   Item {
     id: body
     width: parent.width
     height: card.drawnHeight
     clip: true
 
+    // ---- A · Cat Courier -> Folder layout (compact screenshot notification) ----
+    Column {
+      id: catShotLayout
+      visible: card.isScreenshotToast
+      opacity: card.contentOpacity
+      anchors {
+        left: parent.left
+        top: parent.top
+        leftMargin: plate.contentLeftInset + Style.space(11)
+        topMargin: plate.contentTopInset + Style.space(7)
+      }
+      width: Math.max(1, card.targetWidth - plate.contentLeftInset - plate.contentRightInset - Style.space(11) * 2)
+      spacing: card.catGap
+
+      // Compact 46px deep-space pixel stage
+      Rectangle {
+        id: catStage
+        width: parent.width
+        height: card.catStageHeight
+        radius: 0
+        color: "#060812"
+        border.width: 1
+        border.color: "#28305c"
+        clip: true
+
+        // Distant stars
+        Rectangle { x: 24;  y: 8;  width: 2; height: 2; color: "#6f7ba8" }
+        Rectangle { x: 102; y: 11; width: 2; height: 2; color: "#5ce1e6" }
+        Rectangle { x: 204; y: 7;  width: 2; height: 2; color: "#b38cd9" }
+        Rectangle { x: 246; y: 14; width: 2; height: 2; color: "#6f7ba8" }
+
+        // Dotted cyan/mint runway
+        Rectangle { x: 10; y: 39; width: parent.width - 20; height: 2; color: "#28305c" }
+        Repeater {
+          model: 7
+          Rectangle {
+            required property int index
+            x: 18 + index * 44
+            y: 39
+            width: 12
+            height: 2
+            color: index >= 5 ? "#6fd6a7" : "#5ce1e6"
+          }
+        }
+
+        // Dotted throw arc
+        Rectangle { visible: catAnim.photoX > 142; x: 178; y: 9;  width: 4; height: 2; color: "#5ce1e6"; opacity: catAnim.delivered ? 0.5 : 1 }
+        Rectangle { visible: catAnim.photoX > 162; x: 198; y: 6;  width: 4; height: 2; color: "#5ce1e6"; opacity: catAnim.delivered ? 0.5 : 1 }
+        Rectangle { visible: catAnim.photoX > 184; x: 218; y: 7;  width: 4; height: 2; color: "#6fd6a7"; opacity: catAnim.delivered ? 0.5 : 1 }
+        Rectangle { visible: catAnim.photoX > 208; x: 238; y: 11; width: 4; height: 2; color: "#6fd6a7"; opacity: catAnim.delivered ? 0.5 : 1 }
+        Rectangle { visible: catAnim.photoX > 232; x: 258; y: 16; width: 4; height: 2; color: "#f0be67"; opacity: catAnim.delivered ? 0.5 : 1 }
+
+        // Motion dash trail
+        Item {
+          visible: !catAnim.delivered && catAnim.catX > 22 && catAnim.catX < 130
+          x: Math.round(catAnim.catX - 20)
+          y: 26
+          Rectangle { x: 0; y: 3; width: 10; height: 2; color: "#28305c" }
+          Rectangle { x: 8; y: 0; width: 7;  height: 2; color: "#5ce1e6"; opacity: 0.7 }
+          Rectangle { x: 4; y: 7; width: 9;  height: 2; color: "#f0be67"; opacity: 0.55 }
+        }
+
+        // Compact ~/Pictures folder (back layer)
+        Item {
+          x: catStage.width - 66
+          y: 12 + Math.round(catAnim.folderPop)
+          width: 48
+          height: 28
+
+          Rectangle { x: 0; y: 1; width: 19; height: 5; color: "#f0be67" }
+          Rectangle { x: 0; y: 6; width: 46; height: 22; color: "#b88a3a" }
+        }
+
+        // Real captured screenshot card (centered directly over cat -> arcs into folder)
+        Rectangle {
+          id: flyingShot
+          x: Math.round(catAnim.photoX)
+          y: Math.round(catAnim.photoY - (catAnim.delivered ? 0 : catAnim.hopY * 0.5))
+          width: 30
+          height: 20
+          color: "#dfe6fa"
+          scale: catAnim.photoScale
+          opacity: catAnim.photoOpacity
+
+          Rectangle {
+            anchors.fill: parent
+            anchors.margins: 1.5
+            color: "#0f1226"
+            clip: true
+
+            Image {
+              id: catShotImg
+              anchors.fill: parent
+              source: card.reloading ? "" : thumb.sent
+              fillMode: Image.PreserveAspectCrop
+              asynchronous: true
+              cache: false
+              visible: status === Image.Ready && thumb.sent !== ""
+            }
+
+            Item {
+              anchors.fill: parent
+              visible: catShotImg.status !== Image.Ready || thumb.sent === ""
+              Rectangle { x: 3;  y: 3; width: 9; height: 9; color: "#5ce1e6" }
+              Rectangle { x: 14; y: 5; width: 9; height: 2; color: "#f0be67" }
+              Rectangle { x: 14; y: 9; width: 6; height: 2; color: "#6fd6a7" }
+            }
+          }
+        }
+
+        // Compact ~/Pictures folder (front flap over photo)
+        Item {
+          x: catStage.width - 66
+          y: 12 + Math.round(catAnim.folderPop)
+          width: 52
+          height: 28
+
+          Rectangle { x: 2; y: 13; width: 46; height: 15; color: "#f0be67" }
+          Rectangle { x: 2; y: 13; width: 46; height: 2;  color: "#ffe4a3" }
+
+          // Popping mint checkmark badge
+          Rectangle {
+            x: 38; y: -2; width: 12; height: 12
+            color: "#060812"
+            border.width: 2
+            border.color: "#6fd6a7"
+            scale: catAnim.checkScale
+            visible: catAnim.checkScale > 0.05
+
+            Rectangle { x: 2; y: 5; width: 2; height: 2; color: "#6fd6a7" }
+            Rectangle { x: 4; y: 7; width: 2; height: 2; color: "#6fd6a7" }
+            Rectangle { x: 6; y: 5; width: 2; height: 2; color: "#6fd6a7" }
+            Rectangle { x: 8; y: 3; width: 2; height: 2; color: "#6fd6a7" }
+          }
+        }
+
+        // Compact golden dock cat sprite (30x20)
+        Item {
+          id: catSprite
+          x: Math.round(catAnim.catX)
+          y: Math.round(21 - catAnim.hopY)
+          width: 30
+          height: 19
+
+          // Tail
+          Rectangle { x: -7; y: 9 + catAnim.stepTick; width: 6; height: 3; color: "#f0be67" }
+          Rectangle { x: -9; y: 6 + catAnim.stepTick; width: 3; height: 4; color: "#ffe4a3" }
+          // Paws
+          Rectangle { visible: !catAnim.delivered; x: 2;  y: -1; width: 3; height: 5; color: "#f0be67" }
+          Rectangle { visible: !catAnim.delivered; x: 25; y: -1; width: 3; height: 5; color: "#f0be67" }
+          Rectangle { visible: catAnim.delivered;  x: 29; y: 3 - catAnim.stepTick * 2; width: 4; height: 7; color: "#f0be67" }
+          // Ears
+          Rectangle { x: 1;  y: 0; width: 5; height: 4; color: "#f0be67" }
+          Rectangle { x: 1;  y: 0; width: 5; height: 1; color: "#ffe4a3" }
+          Rectangle { x: 24; y: 0; width: 5; height: 4; color: "#f0be67" }
+          Rectangle { x: 24; y: 0; width: 5; height: 1; color: "#ffe4a3" }
+          // Head/body
+          Rectangle { x: 0; y: 4; width: 30; height: 15; color: "#f0be67" }
+          Rectangle { x: 0; y: 4; width: 30; height: 1;  color: "#ffe4a3" }
+          // Dark visor
+          Rectangle { x: 4; y: 7; width: 22; height: 8; color: "#060812" }
+          // Glowing cyan eyes
+          Rectangle { x: 12; y: catAnim.blinking ? 11 : 9; width: 4; height: catAnim.blinking ? 1 : 4; color: "#5ce1e6" }
+          Rectangle { x: 20; y: catAnim.blinking ? 11 : 9; width: 4; height: catAnim.blinking ? 1 : 4; color: "#5ce1e6" }
+        }
+      }
+
+      // Clean compact meta row
+      Column {
+        width: parent.width
+        spacing: 2
+
+        Item {
+          width: parent.width
+          height: Style.space(17)
+
+          Text {
+            textFormat: Text.PlainText
+            anchors.left: parent.left
+            anchors.right: shotBadge.left
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            elide: Text.ElideRight
+            text: "SCREENSHOT SAVED"
+            color: "#dfe6fa"
+            font.family: Style.font.family
+            font.pixelSize: Math.max(14, Style.font.body)
+            font.bold: true
+          }
+
+          Rectangle {
+            id: shotBadge
+            anchors.right: card.hovered ? shotClose.left : parent.right
+            anchors.rightMargin: card.hovered ? 6 : 0
+            anchors.verticalCenter: parent.verticalCenter
+            width: shotBadgeTxt.implicitWidth + 10
+            height: Style.space(16)
+            color: "#060812"
+            border.width: 1
+            border.color: card.screenshotCopied ? "#5ce1e6" : "#6fd6a7"
+
+            Text {
+              id: shotBadgeTxt
+              textFormat: Text.PlainText
+              anchors.centerIn: parent
+              text: card.screenshotCopied ? "COPIED" : "SAVED"
+              color: card.screenshotCopied ? "#5ce1e6" : "#6fd6a7"
+              font.family: Style.font.family
+              font.pixelSize: Math.max(10, Style.font.caption)
+              font.bold: true
+            }
+          }
+
+          Item {
+            id: shotClose
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            width: 14; height: 14
+            visible: card.hovered
+            enabled: card.hovered
+            readonly property bool hot: card.pointerOver(shotClose)
+
+            Text {
+              anchors.centerIn: parent
+              textFormat: Text.PlainText
+              text: "✕"
+              color: shotClose.hot ? "#e06c75" : "#91a0c9"
+              font.family: Style.font.family
+              font.pixelSize: 11
+              font.bold: true
+            }
+            MouseArea {
+              anchors.fill: parent
+              anchors.margins: -3
+              cursorShape: Qt.PointingHandCursor
+              onClicked: card.dismissed()
+            }
+          }
+        }
+
+        Item {
+          width: parent.width
+          height: Style.space(14)
+
+          Text {
+            textFormat: Text.PlainText
+            anchors.left: parent.left
+            anchors.right: shotDir.left
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            elide: Text.ElideRight
+            text: String(card.row.body || "1080p capture")
+            color: "#c5d2f2"
+            font.family: Style.font.family
+            font.pixelSize: Math.max(11, Style.font.caption)
+            font.bold: true
+          }
+
+          Text {
+            id: shotDir
+            textFormat: Text.PlainText
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            text: "~/Pictures"
+            color: "#ffd580"
+            font.family: Style.font.family
+            font.pixelSize: Math.max(11, Style.font.caption)
+            font.bold: true
+          }
+        }
+      }
+    }
+
     Row {
       id: layout
+      visible: !card.isScreenshotToast
       // Top-anchored: centred content would slide up as the card grows.
       // Always measure at targetWidth so cards collapsed behind a wider or
       // narrower front card keep a stable wrapped height across deck motion.
@@ -341,6 +731,11 @@ Item {
           var value = String(icon || "")
           if (value.charAt(0) === "/") return Util.fileUrl(value)
           if (!value) return ""
+          // Always prefer Orbital Drift's crisp pixel icon set when available.
+          if (card.scene && typeof card.scene.pixelIconUrl === "function") {
+            var pixelUrl = card.scene.pixelIconUrl(value)
+            if (pixelUrl) return pixelUrl
+          }
           var library = card.scene && card.scene.shell ? card.scene.shell.appLibrary : null
           var indexed = library && library.iconIndex && Object.prototype.hasOwnProperty.call(library.iconIndex, value)
             ? library.iconIndex[value] : ""
@@ -372,8 +767,17 @@ Item {
         }
         readonly property var sources: {
           var appsRevision = DesktopEntries.applications.values.length
+          var pixelRevision = card.scene ? (card.scene.pixelIconRevision || 0) : 0
           var want = Icons.candidates(card.row)
+          var hasPixel = card.scene && typeof card.scene.pixelIconUrl === "function"
+          var pixelFromThemed = hasPixel ? firstOf(want.themed, function(name) { return card.scene.pixelIconUrl(name) }) : ""
+          var pixelFromEntry = hasPixel ? firstOf(want.entries, function(name) {
+            var entry = DesktopEntries.heuristicLookup(name)
+            return entry ? card.scene.pixelIconUrl(entry.icon) : ""
+          }) : ""
           var found = [sent,
+            pixelFromThemed,
+            pixelFromEntry,
             firstOf(want.themed, function(name) { return thumb.entryIcon(name) }),
             firstOf(want.entries, function(name) {
               var entry = DesktopEntries.heuristicLookup(name)
@@ -418,6 +822,17 @@ Item {
           font.pixelSize: (thumb.compact ? Style.font.icon : Style.font.displayLarge)
         }
 
+        // Crisp slate frame around real photo/screenshot thumbnails so dark captures stay distinct.
+        Rectangle {
+          anchors.fill: parent
+          anchors.margins: -1
+          visible: thumb.pictured && thumb.photo
+          radius: 0
+          color: "#060812"
+          border.width: 1
+          border.color: "#28305c"
+        }
+
         Image {
           id: picture
           anchors.fill: parent
@@ -427,8 +842,10 @@ Item {
           // A photo fills its square; an app icon keeps its own shape.
           fillMode: thumb.photo ? Image.PreserveAspectCrop : Image.PreserveAspectFit
           // Constant, so the slot resizing never reloads the image.
-          sourceSize.width: thumb.slot * Screen.devicePixelRatio
-          sourceSize.height: thumb.slot * Screen.devicePixelRatio
+          sourceSize.width: Math.round(thumb.slot * Screen.devicePixelRatio)
+          sourceSize.height: Math.round(thumb.slot * Screen.devicePixelRatio)
+          smooth: thumb.photo
+          mipmap: thumb.photo
           asynchronous: true
           // A sender may write each picture to the same path (cover art, say).
           cache: !(thumb.photo && thumb.best.indexOf("file:") === 0)
@@ -480,8 +897,8 @@ Item {
                    - (titleMarks.visible ? titleMarks.width + Style.space(7) : 0))
             text: card.redacted ? I18n.t("notifications.redactedSummary") : String(card.row.summary || "")
             color: Commons.Color.notifications.text
-            font.family: "Liberation Sans"
-            font.pixelSize: Style.font.title
+            font.family: Style.font.family
+            font.pixelSize: Math.max(14, Style.font.title)
             font.bold: true
             wrapMode: Text.Wrap
             maximumLineCount: card.bodyOpen ? 8 : 3
@@ -568,8 +985,10 @@ Item {
                   anchors.centerIn: parent
                   textFormat: Text.PlainText
                   text: "✕"
-                  color: shut.hot ? Commons.Color.notifications.text : card.dimColor
-                  font.pixelSize: Math.round(Style.font.caption * 1.44)
+                  color: shut.hot ? "#e06c75" : "#91a0c9"
+                  font.family: Style.font.family
+                  font.pixelSize: Math.max(12, Math.round(Style.font.caption * 1.44))
+                  font.bold: true
                 }
 
                 MouseArea {
@@ -585,8 +1004,8 @@ Item {
 
         FontMetrics {
           id: metrics
-          font.family: "Liberation Sans"
-          font.pixelSize: Style.font.title
+          font.family: Style.font.family
+          font.pixelSize: Math.max(12, Style.font.bodySmall)
         }
 
         // StyledText, not RichText: it covers the tags Markup lets through,
@@ -601,10 +1020,10 @@ Item {
 
           textFormat: Text.StyledText
           text: card.redacted ? I18n.t("notifications.redactedBody") : String(card.row.bodyRich || "")
-          color: card.bodyColor
-          linkColor: Commons.Color.notifications.countdown
-          font.family: "Liberation Sans"
-          font.pixelSize: Style.font.title
+          color: "#c5d2f2"
+          linkColor: "#5ce1e6"
+          font.family: Style.font.family
+          font.pixelSize: Math.max(12, Style.font.bodySmall)
           wrapMode: Text.Wrap
           maximumLineCount: card.bodyLines
           elide: Text.ElideRight
@@ -629,12 +1048,12 @@ Item {
       readonly property int columns: Math.max(1, Math.min(3, card.allDeeds.length))
       readonly property int rows: Math.ceil(card.allDeeds.length / columns)
       readonly property real rule: 1
-      readonly property color ruleColor: Qt.rgba(card.dimColor.r, card.dimColor.g, card.dimColor.b, 0.35)
-      readonly property real segmentHeight: Style.spacing.controlHeight + Style.space(6)
+      readonly property color ruleColor: "#28305c"
+      readonly property real segmentHeight: card.isScreenshotToast ? Style.space(22) : Style.space(28)
       readonly property real barHeight: rows * (rule + segmentHeight)
       // What the state asks for; the drawn height is whatever slack the
       // scene has given the card so far.
-      readonly property real wanted: shown ? barHeight : 0
+      readonly property real wanted: shown ? barHeight + 2 : 0
       height: Math.max(0, card.drawnHeight - card.fixedHeight)
       visible: height > 0
       clip: true
@@ -642,6 +1061,7 @@ Item {
       Item {
         id: deedRow
         anchors.bottom: parent.bottom
+        anchors.bottomMargin: Number(card.row.duration || 0) > 0 ? 2 : 0
         width: parent.width
         height: deedArea.barHeight
         opacity: deedArea.shown ? 1 : 0

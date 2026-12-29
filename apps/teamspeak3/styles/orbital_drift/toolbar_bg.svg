@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="36" viewBox="0 0 520 36" shape-rendering="crispEdges">
+  <rect x="20" y="10" width="2" height="2" fill="#28305c"/>
+  <rect x="64" y="24" width="2" height="2" fill="#5ce1e6" opacity="0.45"/>
+  <rect x="108" y="12" width="2" height="2" fill="#f0be67" opacity="0.45"/>
+  <rect x="156" y="26" width="2" height="2" fill="#b38cd9" opacity="0.40"/>
+  <!-- Faint dashed orbital track -->
+  <line x1="184" y1="18" x2="336" y2="18" stroke="#28305c" stroke-width="1" stroke-dasharray="3 6" opacity="0.65"/>
+  <!-- Mini satellite + diamond center -->
+  <rect x="258" y="15" width="4" height="6" fill="#28305c"/>
+  <rect x="250" y="17" width="7" height="2" fill="#5ce1e6" opacity="0.55"/>
+  <rect x="263" y="17" width="7" height="2" fill="#5ce1e6" opacity="0.55"/>
+  <rect x="259" y="17" width="2" height="2" fill="#f0be67" opacity="0.80"/>
+  <!-- Mini pixel crescent moon -->
+  <g fill="#f0be67" opacity="0.48">
+    <rect x="369" y="11" width="6" height="2"/>
+    <rect x="367" y="13" width="3" height="2"/>
+    <rect x="366" y="15" width="3" height="6"/>
+    <rect x="367" y="21" width="3" height="2"/>
+    <rect x="369" y="23" width="6" height="2"/>
+  </g>
+  <!-- Comet -->
+  <rect x="406" y="16" width="8" height="2" fill="#5ce1e6" opacity="0.16"/>
+  <rect x="414" y="16" width="6" height="2" fill="#5ce1e6" opacity="0.30"/>
+  <rect x="420" y="15" width="3" height="3" fill="#ffd580" opacity="0.55"/>
+  <rect x="458" y="24" width="2" height="2" fill="#6fd6a7" opacity="0.40"/>
+  <rect x="494" y="10" width="2" height="2" fill="#28305c"/>
+</svg>

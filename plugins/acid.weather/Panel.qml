@@ -23,6 +23,8 @@ Panel {
   // slot up the same way.
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
+  readonly property string barFontFamily: (root.bar && root.barFontFamily) ? root.barFontFamily : Style.font.family
+  readonly property color barForeground: (root.bar && root.barForeground) ? root.barForeground : Commons.Color.foreground
 
   // Open-Meteo's API answers curl's default User-Agent with 403 Forbidden,
   // which leaves the forecast fetch failing and the bar widget hidden.
@@ -610,7 +612,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "◈ FORECAST"
                 color: Commons.Color.accent
-                font.family: root.bar.fontFamily
+                font.family: root.barFontFamily
                 font.pixelSize: Style.font.bodySmall
                 font.bold: true
                 font.letterSpacing: 1
@@ -633,7 +635,7 @@ Panel {
                   anchors.centerIn: parent
                   text: (root.reportLocation || "").toUpperCase()
                   color: locBadgeMouse.containsMouse ? Commons.Color.accent : "#5ce1e6"
-                  font.family: root.bar.fontFamily
+                  font.family: root.barFontFamily
                   font.pixelSize: Style.font.caption
                   font.bold: true
                 }
@@ -790,7 +792,7 @@ Panel {
                 y: -20
                 text: root.label || "—"
                 color: Commons.Color.accent
-                font.family: root.bar.fontFamily
+                font.family: root.barFontFamily
                 font.pixelSize: 28
               }
 
@@ -821,7 +823,7 @@ Panel {
                   textFormat: Text.PlainText
                   text: root.reportTempNum || "—"
                   color: "#f4f7ff"
-                  font.family: root.bar.fontFamily
+                  font.family: root.barFontFamily
                   font.pixelSize: 42
                   font.bold: true
                 }
@@ -829,7 +831,7 @@ Panel {
                   textFormat: Text.PlainText
                   text: root.current ? root.tempUnit : ""
                   color: Commons.Color.accent
-                  font.family: root.bar.fontFamily
+                  font.family: root.barFontFamily
                   font.pixelSize: Style.font.heading
                   font.bold: true
                   anchors.top: tempBig.top
@@ -843,8 +845,8 @@ Panel {
                 spacing: 4
                 TapHandler { onTapped: root.startEditingLocation() }
                 HoverHandler { cursorShape: Qt.PointingHandCursor }
-                Text { text: ""; color: "#5ce1e6"; font.family: root.bar.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
-                Text { textFormat: Text.PlainText; text: (root.reportLocation || "").toUpperCase(); color: "#91a0c9"; font.family: root.bar.fontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
+                Text { text: ""; color: "#5ce1e6"; font.family: root.barFontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
+                Text { textFormat: Text.PlainText; text: (root.reportLocation || "").toUpperCase(); color: "#91a0c9"; font.family: root.barFontFamily; font.pixelSize: Style.font.caption; anchors.verticalCenter: parent.verticalCenter }
               }
             }
           }
@@ -857,8 +859,8 @@ Panel {
             trailingPadding: locationEditActions.width + Style.space(8)
             enabled: !root.savingLocation
             placeholderText: Commons.I18n.t("weather.searchCity")
-            foreground: root.bar.foreground
-            font.family: root.bar.fontFamily
+            foreground: root.barForeground
+            font.family: root.barFontFamily
             onTextChanged: if (root.editingLocation && !root.savingLocation) geocodeDebounce.restart()
             Keys.onPressed: function(event) {
               if (event.key === Qt.Key_Escape) { root.cancelEditingLocation(); event.accepted = true }
@@ -873,16 +875,16 @@ Panel {
               anchors.rightMargin: Style.space(4)
               anchors.verticalCenter: parent.verticalCenter
               spacing: Style.space(2)
-              PanelActionButton { visible: root.configuredLocation !== ""; iconText: "󰆤"; tooltipText: Commons.I18n.t("weather.useAutoLocation"); foreground: root.bar.foreground; fontFamily: root.bar.fontFamily; onClicked: root.clearLocation() }
-              PanelActionButton { iconText: "✕"; fontSize: Style.font.bodySmall; tooltipText: Commons.I18n.t("common.cancel"); foreground: root.bar.foreground; fontFamily: root.bar.fontFamily; onClicked: root.cancelEditingLocation() }
+              PanelActionButton { visible: root.configuredLocation !== ""; iconText: "󰆤"; tooltipText: Commons.I18n.t("weather.useAutoLocation"); foreground: root.barForeground; fontFamily: root.barFontFamily; onClicked: root.clearLocation() }
+              PanelActionButton { iconText: "✕"; fontSize: Style.font.bodySmall; tooltipText: Commons.I18n.t("common.cancel"); foreground: root.barForeground; fontFamily: root.barFontFamily; onClicked: root.cancelEditingLocation() }
             }
             Text {
               visible: root.savingLocation
               textFormat: Text.PlainText
               anchors.centerIn: locationEditActions
               text: "󰦖"
-              font.family: root.bar.fontFamily
-              color: Qt.darker(root.bar.foreground, 1.4)
+              font.family: root.barFontFamily
+              color: Qt.darker(root.barForeground, 1.4)
               font.pixelSize: Style.font.bodySmall
               RotationAnimator on rotation { running: root.savingLocation && !Style.reduceMotion; from: 0; to: 360; duration: Style.duration(800); loops: Animation.Infinite }
             }
@@ -901,8 +903,8 @@ Panel {
               radius: 0; color: "#060812"; border.width: 1; border.color: "#28305c"
               Column {
                 anchors.centerIn: parent; spacing: 1
-                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: Commons.I18n.t("weather.feels"); color: "#6f7ba8"; font.family: root.bar.fontFamily; font.pixelSize: 9 }
-                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: root.reportFeels; color: "#f4f7ff"; font.family: root.bar.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: Commons.I18n.t("weather.feels"); color: "#6f7ba8"; font.family: root.barFontFamily; font.pixelSize: 9 }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: root.reportFeels; color: "#f4f7ff"; font.family: root.barFontFamily; font.pixelSize: Style.font.caption; font.bold: true }
               }
             }
             Rectangle {
@@ -911,8 +913,8 @@ Panel {
               radius: 0; color: "#060812"; border.width: 1; border.color: "#28305c"
               Column {
                 anchors.centerIn: parent; spacing: 1
-                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: Commons.I18n.t("weather.wind"); color: "#6f7ba8"; font.family: root.bar.fontFamily; font.pixelSize: 9 }
-                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: root.reportWind; color: "#5ce1e6"; font.family: root.bar.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: Commons.I18n.t("weather.wind"); color: "#6f7ba8"; font.family: root.barFontFamily; font.pixelSize: 9 }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: root.reportWind; color: "#5ce1e6"; font.family: root.barFontFamily; font.pixelSize: Style.font.caption; font.bold: true }
               }
             }
             Rectangle {
@@ -921,8 +923,8 @@ Panel {
               radius: 0; color: "#060812"; border.width: 1; border.color: "#28305c"
               Column {
                 anchors.centerIn: parent; spacing: 1
-                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: Commons.I18n.t("weather.humid"); color: "#6f7ba8"; font.family: root.bar.fontFamily; font.pixelSize: 9 }
-                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: root.reportHumidity; color: "#6fd6a7"; font.family: root.bar.fontFamily; font.pixelSize: Style.font.caption; font.bold: true }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: Commons.I18n.t("weather.humid"); color: "#6f7ba8"; font.family: root.barFontFamily; font.pixelSize: 9 }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: root.reportHumidity; color: "#6fd6a7"; font.family: root.barFontFamily; font.pixelSize: Style.font.caption; font.bold: true }
               }
             }
           }
@@ -956,7 +958,7 @@ Panel {
                 textFormat: Text.PlainText
                 text: root.dayName(dayCard.modelData.date).toUpperCase().slice(0, 3)
                 color: dayCard.isToday ? Commons.Color.accent : "#91a0c9"
-                font.family: root.bar.fontFamily
+                font.family: root.barFontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
               }
@@ -967,7 +969,7 @@ Panel {
                 textFormat: Text.PlainText
                 text: root.dayIcon(dayCard.modelData)
                 color: dayCard.isToday ? "#ffd580" : "#5ce1e6"
-                font.family: root.bar.fontFamily
+                font.family: root.barFontFamily
                 font.pixelSize: Style.font.title
               }
 
@@ -981,7 +983,7 @@ Panel {
                   textFormat: Text.PlainText
                   text: root.bareTempForDay(dayCard.modelData, "max")
                   color: "#f4f7ff"
-                  font.family: root.bar.fontFamily
+                  font.family: root.barFontFamily
                   font.pixelSize: Style.font.caption
                   font.bold: true
                 }
@@ -989,7 +991,7 @@ Panel {
                   textFormat: Text.PlainText
                   text: root.bareTempForDay(dayCard.modelData, "min")
                   color: "#6f7ba8"
-                  font.family: root.bar.fontFamily
+                  font.family: root.barFontFamily
                   font.pixelSize: Style.font.caption
                 }
               }
@@ -1027,16 +1029,16 @@ Panel {
               Text {
                 textFormat: Text.PlainText
                 text: modelData.name
-                color: index === root.suggestionIndex ? Style.hoverStateColor(root.bar.foreground, Commons.Color.accent) : root.bar.foreground
-                font.family: root.bar.fontFamily
+                color: index === root.suggestionIndex ? Style.hoverStateColor(root.barForeground, Commons.Color.accent) : root.barForeground
+                font.family: root.barFontFamily
                 font.pixelSize: Style.font.body
               }
               Text {
                 textFormat: Text.PlainText
                 visible: text !== ""
                 text: modelData.description
-                color: Qt.darker(root.bar.foreground, 1.5)
-                font.family: root.bar.fontFamily
+                color: Qt.darker(root.barForeground, 1.5)
+                font.family: root.barFontFamily
                 font.pixelSize: Style.font.bodySmall
                 anchors.verticalCenter: parent.verticalCenter
               }
@@ -1057,8 +1059,8 @@ Panel {
         visible: !root.current
         text: Commons.I18n.t("weather.fetching")
         textFormat: Text.PlainText
-        color: Qt.darker(root.bar.foreground, 1.5)
-        font.family: root.bar.fontFamily
+        color: Qt.darker(root.barForeground, 1.5)
+        font.family: root.barFontFamily
         font.pixelSize: Style.font.bodySmall
         font.italic: true
       }

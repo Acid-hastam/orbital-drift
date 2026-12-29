@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Orbital Drift wrapper for gsr-notify -> acid.gsr (VHS Tape Deck toast).
+
+Intercepts calls made by gpu-screen-recorder-ui (`gsr-ui`), classifies the
+event (record / pause / resume / saved / replay / screenshot / stream / error),
+and forwards it to `omarchy-shell acid.gsr show <json>`. Falls back cleanly to
+/usr/bin/gsr-notify if the shell IPC is unavailable.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import signal
+import subprocess
+import sys
+import time
+
+REAL_GSR_NOTIFY = "/usr/bin/gsr-notify"
+OMARCHY_SHELL = os.environ.get("OMARCHY_PATH", "/usr/share/omarchy") + "/bin/omarchy-shell"
+GSR_CONFIG = os.path.expanduser("~/.config/gpu-screen-recorder/config_ui")
+VIDEO_EXTS = {".mp4", ".mkv", ".webm", ".mov", ".flv", ".avi", ".ts"}
+
+
+def save_dir_for(section: str) -> str:
+    fallback = os.path.expanduser("~/Videos")
+    try:
+        with open(GSR_CONFIG, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        d = cfg.get(section, {}).get("save_directory")
+        if isinstance(d, str) and d.strip():
+            return os.path.expanduser(d.strip())
+    except Exception:
+        pass
+    return fallback
+
+
+def find_latest_video(base_dir: str, max_age_sec: float = 120.0) -> str | None:
+    if not os.path.isdir(base_dir):
+        return None
+    now = time.time()
+    best_path: str | None = None
+    best_mtime = 0.0
+    base_depth = base_dir.rstrip(os.sep).count(os.sep)
+
+    for root, dirs, files in os.walk(base_dir):
+        # Skip hidden dirs and cap recursion depth at 3.
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        if root.count(os.sep) - base_depth >= 3:
+            dirs[:] = []
+        for fn in files:
+            ext = os.path.splitext(fn)[1].lower()
+            if ext not in VIDEO_EXTS:
+                continue
+            path = os.path.join(root, fn)
+            try:
+                st = os.stat(path)
+            except OSError:
+                continue
+            if now - st.st_mtime <= max_age_sec and st.st_mtime > best_mtime:
+                best_mtime = st.st_mtime
+                best_path = path
+    return best_path
+
+
+def probe_duration(path: str) -> float | None:
+    for attempt in range(4):
+        try:
+            res = subprocess.run(
+                [
+                    "ffprobe",
+                    "-v", "error",
+                    "-show_entries", "format=duration",
+                    "-of", "default=nw=1:nk=1",
+                    path,
+                ],
+                capture_output=True,
+                text=True,
+                timeout=2,
+                check=False,
+            )
+            out = (res.stdout or "").strip()
+            if res.returncode == 0 and out and out != "N/A":
+                val = float(out)
+                if val > 0:
+                    return val
+        except Exception:
+            pass
+        if attempt < 3:
+            time.sleep(0.15)
+    return None
+
+
+def format_duration(seconds: float) -> tuple[str, str]:
+    total = max(1, int(round(seconds)))
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    if h > 0:
+        return f"{h}:{m:02d}:{s:02d}", f"{h}H {m:02d}M"
+    if m > 0:
+        return f"{m:02d}:{s:02d}", f"{m}M {s:02d}S"
+    return f"00:{s:02d}", f"{s} SEC"
+
+
+def format_size(size_bytes: int) -> str:
+    mb = size_bytes / (1024 * 1024)
+    if mb >= 100:
+        return f"{mb:.0f}MB"
+    if mb >= 1:
+        return f"{mb:.1f}MB"
+    kb = max(1, round(size_bytes / 1024))
+    return f"{kb}KB"
+
+
+def duration_info(section: str) -> tuple[str, str, str] | None:
+    path = find_latest_video(save_dir_for(section))
+    if not path:
+        return None
+    dur = probe_duration(path)
+    if dur is None:
+        return None
+    clock, human = format_duration(dur)
+    ext = os.path.splitext(path)[1].lstrip(".").upper()[:5] or "MP4"
+    try:
+        sz = format_size(os.path.getsize(path))
+        meta = f"{ext} · {sz}"
+    except OSError:
+        meta = ext
+    return clock, human, meta
+
+
+def parse_args(argv: list[str]) -> dict[str, str]:
+    opts: dict[str, str] = {}
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg.startswith("--") and i + 1 < len(argv):
+            opts[arg[2:]] = argv[i + 1]
+            i += 2
+        else:
+            i += 1
+    return opts
+
+
+def classify(text: str, icon: str) -> dict[str, str]:
+    low = text.lower()
+    icon_low = os.path.basename(icon).lower()
+
+    # Errors / failures take highest priority.
+    if any(k in low for k in ("fail", "error", "couldn't", "could not", "unable", "cannot", "invalid", "no monitor", "canceled")):
+        sub = text.strip().upper()[:32] or "CHECK ENCODER"
+        return {"mode": "error", "title": "CAPTURE FAILED", "badge": "ERR", "subtitle": sub, "meta": "!"}
+
+    # Screenshot events.
+    if "screenshot" in icon_low or "screenshot" in low:
+        badge = "COPY" if "clipboard" in low else "JPG"
+        sub = "COPIED TO CLIPBOARD" if "clipboard" in low else "~/Pictures"
+        title = "SHOT COPIED" if "clipboard" in low else "SHOT CAPTURED"
+        return {"mode": "screenshot", "title": title, "badge": badge, "subtitle": sub, "meta": "ULTRA"}
+
+    # Instant Replay events.
+    if "replay" in icon_low or "replay" in low:
+        if any(k in low for k in ("saved", "saving", "created")):
+            info = duration_info("replay")
+            if info:
+                clock, human, ext = info
+                return {"mode": "replay_save", "title": "REPLAY SAVED", "badge": clock, "subtitle": f"CLIP · {human}", "meta": ext}
+            badge = "+60S"
+            m = re.search(r"(\d+)\s*(min|minute|minutes|sec|second|seconds|s|m)\b", low)
+            if m:
+                n, unit = m.group(1), m.group(2)
+                badge = f"+{n}M" if unit.startswith("m") else f"+{n}S"
+            return {"mode": "replay_save", "title": "REPLAY SAVED", "badge": badge, "subtitle": "RAM BUFFER → DISK", "meta": "MP4"}
+        if any(k in low for k in ("stopped", "turned off", "disabled", "off")):
+            return {"mode": "replay_off", "title": "REPLAY OFF", "badge": "IDLE", "subtitle": "BUFFER STOPPED", "meta": "OFF"}
+        return {"mode": "replay_on", "title": "REPLAY ACTIVE", "badge": "ARMED", "subtitle": "RAM BUFFER 60S", "meta": "LOOP"}
+
+    # Streaming events.
+    if "stream" in icon_low or "stream" in low:
+        if any(k in low for k in ("stopped", "ended", "off")):
+            return {"mode": "stream_off", "title": "STREAM STOPPED", "badge": "OFF", "subtitle": "SIGNAL CLOSED", "meta": "END"}
+        return {"mode": "stream_on", "title": "STREAM ONLINE", "badge": "LIVE", "subtitle": "BROADCAST ACTIVE", "meta": "60FPS"}
+
+    # Recording events.
+    if "record" in icon_low or "record" in low:
+        if "paused" in low:
+            return {"mode": "rec_pause", "title": "REC PAUSED", "badge": "HOLD", "subtitle": "TAPE STANDBY", "meta": "WAIT"}
+        if "resumed" in low or "unpaused" in low:
+            return {"mode": "rec_resume", "title": "REC RESUMED", "badge": "● REC", "subtitle": "RECORDING LIVE", "meta": "MP4"}
+        if any(k in low for k in ("stopped", "saved", "finished")):
+            info = duration_info("record")
+            if info:
+                clock, human, ext = info
+                return {"mode": "rec_stop", "title": "RECORD SAVED", "badge": clock, "subtitle": f"SAVED · {human}", "meta": ext}
+            return {"mode": "rec_stop", "title": "RECORD SAVED", "badge": "SAVED", "subtitle": "~/Videos", "meta": "MP4"}
+        return {"mode": "rec_start", "title": "REC STARTED", "badge": "● REC", "subtitle": "HDMI-A-1 · 60 FPS", "meta": "MP4"}
+
+    # Generic informational GSR message (e.g. "Press Alt+Z to open the UI").
+    sub = re.sub(r"\s+", " ", text).strip().upper()[:32] or "GPU SCREEN RECORDER"
+    return {"mode": "info", "title": "GSR READY", "badge": "INFO", "subtitle": sub, "meta": "UI"}
+
+
+def hide_toast() -> None:
+    try:
+        subprocess.run(
+            [OMARCHY_SHELL, "acid.gsr", "hide"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=2,
+            check=False,
+        )
+    except Exception:
+        pass
+
+
+def main() -> int:
+    raw_args = sys.argv[1:]
+    opts = parse_args(raw_args)
+    text = opts.get("text", "")
+    icon = opts.get("icon", "")
+    try:
+        timeout_sec = float(opts.get("timeout", "3.0"))
+    except ValueError:
+        timeout_sec = 3.0
+    duration_ms = max(1400, min(10000, int(round(timeout_sec * 1000))))
+
+    if not text:
+        if os.path.exists(REAL_GSR_NOTIFY):
+            os.execv(REAL_GSR_NOTIFY, [REAL_GSR_NOTIFY, *raw_args])
+        return 0
+
+    payload = classify(text, icon)
+    payload["durationMs"] = duration_ms
+
+    # Allow gsr-ui to dismiss an active toast via SIGINT.
+    def _on_sigint(_sig, _frame):
+        hide_toast()
+        sys.exit(0)
+
+    signal.signal(signal.SIGINT, _on_sigint)
+
+    if os.path.isfile(OMARCHY_SHELL) and os.access(OMARCHY_SHELL, os.X_OK):
+        try:
+            proc = subprocess.run(
+                [OMARCHY_SHELL, "acid.gsr", "show", json.dumps(payload, ensure_ascii=False)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=3,
+                check=False,
+            )
+            if proc.returncode == 0:
+                return 0
+        except Exception:
+            pass
+
+    if os.path.exists(REAL_GSR_NOTIFY):
+        os.execv(REAL_GSR_NOTIFY, [REAL_GSR_NOTIFY, *raw_args])
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
