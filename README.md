@@ -11,7 +11,7 @@
 </p>
 
 **✦ A cozy deep-space, retro pixel-art desktop suite for Omarchy & Hyprland ✦**  
-*Sharp `0px` mechanical keycaps · living pixel-art shell widgets · Shamsi calendar & Finglish dates · cohesive app themes*
+*Sharp `0px` pixel UI · 4 switchable icon packs · animated GSR/Screenshot/GameMode toasts · Shamsi calendar · cohesive app themes*
 
 <p>
   <a href="#-showcase">Showcase</a> ·
@@ -129,15 +129,30 @@ All screenshots below are captured cleanly on **Workspace 5** with sensitive loc
   </tr>
   <tr>
     <td align="center" width="50%">
+      <img src="assets/gsr-vhs-deck.png" alt="Orbital VHS Tape Deck GSR Notification"/><br/>
+      <sub><b>GSR VHS Tape Deck (acid.gsr)</b> — Spinning reels, duration &amp; file size (<code>01:01 · MP4 · 48.2MB</code>)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/osd-pixel.png" alt="Compact Pixel OSD"/><br/>
+      <sub><b>Compact Pixel OSD (acid.osd)</b> — Sleek <code>226×42</code> 8-cell volume, brightness &amp; mute bars</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
       <img src="assets/nearby.png" alt="LocalSend Beam Transfer Bay"/><br/>
       <sub><b>LocalSend (oma.nearby)</b> — Beam Transfer Bay UI + IPC state bridge</sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/gamemode.png" alt="GameMode Starfighter Warp"/><br/>
-      <sub><b>GameMode Overlay</b> — Starfighter Warp performance banner</sub>
+      <sub><b>GameMode Overlay</b> — Starfighter Warp performance banner (<code>380px</code> aligned stack)</sub>
     </td>
   </tr>
 </table>
+
+<p align="center">
+  <img src="assets/icon-packs-live.png" alt="4 Switchable Orbital Icon Packs Live in Notifications" width="90%"/><br/>
+  <sub><b>Unified 380px Notifications + Live Icon Sync</b> — Switching <i>Appearance → Icons</i> updates notification icons live with zero restart · includes <b>Cat Courier → Folder</b> screenshot animation</sub>
+</p>
 
 <p align="center">
   <img src="assets/appgrid-keycap.png" alt="Style C Keycap App Grid" width="88%"/><br/>
@@ -183,13 +198,13 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
     </td>
     <td align="center" width="50%">
       <img src="assets/app-alacritty.png" alt="Alacritty + Starship T4 + Branding"/><br/>
-      <sub><b>Alacritty · Starship T4</b> — Saturn ASCII branding + Block Keycap prompt</sub>
+      <sub><b>Alacritty · Starship T4</b> — <code>Terminess 12pt Bold</code>, Saturn ASCII branding &amp; Block Keycap prompt</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
       <img src="assets/app-lf.png" alt="lf File Manager"/><br/>
-      <sub><b>lf</b> — Custom Orbital colors, nerd icons, preview scripts &amp; bottom keybind ruler</sub>
+      <sub><b>lf v3</b> — Orbital colors, 2×2 quadrant image/video previews &amp; ModTime bottom ruler</sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/app-cliamp.png" alt="cliamp Terminal Player"/><br/>
@@ -213,20 +228,26 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
     </td>
     <td align="center" width="50%">
       <img src="assets/icon-maker.png" alt="Orbital Icon Maker"/><br/>
-      <sub><b>Orbital Icon Maker</b> — Floating <code>470×510</code> tool exporting exact Style C keycap SVGs</sub>
+      <sub><b>Orbital Icon Maker</b> — Floating <code>470×510</code> tool exporting pixel SVGs</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="100%" colspan="2">
+      <img src="assets/telegram-bg-nebula.png" alt="Telegram Dark Nebula + Radar Wallpaper" width="84%"/><br/>
+      <sub><b>Telegram · Dark Nebula + Radar (B+C)</b> — Lossless <code>1920×1080</code> Bayer-dithered chat background for maximum readability</sub>
     </td>
   </tr>
 </table>
 
-> **Privacy note:** **Discord (Vencord)**, **Telegram Desktop** (`.tdesktop-theme` with mint seen-tick fix), and **TeamSpeak 3** (`orbital_drift.qss`) are fully themed inside this repository but intentionally excluded from screenshots because launching them opens live private chats, usernames, or server connections.
+> **Privacy note:** **Discord (Vencord)**, **Telegram Desktop** (`.tdesktop-theme` with mint seen-tick fix + dark `B+C` galaxy background), and **TeamSpeak 3 v2** (`orbital_drift.qss` + 24 custom SVGs + `OrbitalDrift` 200-icon pack + `JetBrainsMono` zero-gap channel dividers) are fully themed inside this repository but intentionally excluded from live app screenshots because launching them opens private chats, usernames, or server connections.
 
 ---
 
 ## 🛠️ Custom Craft
 
 <p align="center">
-  <img src="assets/icon-sheet-keycap.png" alt="All 46 Style C Keycap App Icons" width="92%"/><br/>
-  <sub><b>46 Style C Keycap App Icons</b> — <code>20×20</code> harmonized logos centered inside <code>30×30</code> beveled keycaps</sub>
+  <img src="assets/icon-sheet-glyph.png" alt="All 47 Full-Bleed Pixel Glyph App Icons" width="92%"/><br/>
+  <sub><b>47 Full-Bleed Pixel Glyph Icons (Orbital Glyph)</b> — Switchable live via <i>Appearance → Icons</i> alongside <b>Orbital Sticker</b>, <b>Orbital Neon</b> &amp; <b>Orbital Cartridge</b></sub>
 </p>
 
 <p align="center">
@@ -269,15 +290,15 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 
 ```text
 orbital-drift/
-├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme, 13 space wallpapers
-├── icons/app-icons/         # 46 Style C Keycap SVGs + icon.svg + rebuild_app_icons_keycap.py
+├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme (B+C bg), 13 space wallpapers
+├── icons/                   # 4 switchable 47-icon packs (Glyph, Sticker, Neon, Cartridge) + legacy orbital-pixel
 ├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor pack (24/32/36px)
 ├── plugins/                 # 23 active Omarchy shell plugins (QML / JS)
-├── hypr/                    # Hyprland Lua configs (cursor persist, float rules, ShellIpc knob binds)
+├── hypr/                    # Hyprland Lua configs (cursor persist, float rules, autostart lock-on-boot, ShellIpc binds)
 ├── shell/                   # shell.json, Starship T4 prompt, fontconfig, gamemode.ini, terminal defaults
-├── tools/                   # Orbital Icon Maker (HTML + .desktop), gamemode-notify, btop-zoom, quit helper
-├── apps/                    # Firefox, Spicetify, Vencord, Millennium, TS3, OBS, mpv, cliamp, lf, GTK3/4, Chromium, Branding
-├── assets/                  # Fixed animated banner.svg, showcase.mp4, showcase-preview.gif & WS5 screenshots
+├── tools/                   # gsr-notify (VHS wrapper), lock-on-boot, Orbital Icon Maker, gamemode-notify, btop-zoom
+├── apps/                    # Alacritty, Firefox, Spicetify, Vencord, Millennium, TS3 v2 (+200 icons), OBS, mpv, cliamp, lf v3, GTK3/4, Chromium
+├── assets/                  # Animated banner.svg, showcase.mp4, showcase-preview.gif & WS5 screenshots
 └── install.sh               # Safe installer with automatic timestamped backups (never runs sudo)
 ```
 
@@ -289,7 +310,7 @@ orbital-drift/
 | **Core Shell & Bar** | `acid.orbital-bar`, `acid.workspaces`, `bibek.menu`, `acid.dock`, `acid.osd`, `acid.system-update`, `acid.tray` |
 | **Clock, Sky & Status** | `acid.clock` *(Shamsi Almanac)*, `acid.elsewhen` *(24-block solar grid)*, `acid.weather` *(floating sky island)*, `acid.dnd` *(Space Bot bedtime card)*, `acid.pixel-monitor` *(fuel cells)* |
 | **Media & Controls** | `acid.pixel-music` *(`ShellIpc` knob)*, `acid.audio` *(Slim Studio Strip + Spotify mute)*, `acid.network` *(Address Ledger)*, `acid.monitor` *(calibration bars)*, `acid.keyboard-layout` |
-| **Lock, Alerts & Extras** | `acid.lock` *(Orbital Vault + Space-Bot Guard)*, `acid.notifications` *(GameMode Starfighter Warp)*, `io.github.acid-hastam.vpn-spaces` *(Passport Booth cat)*, `local.atk-a9`, `oma.nearby` *(Beam Transfer Bay)*, `com.codazzel.input-osd` |
+| **Lock, Alerts & Extras** | `acid.lock` *(Orbital Vault + Space-Bot Guard)*, `acid.notifications` *(380px aligned stack: GameMode Starfighter Warp, GSR VHS Tape Deck, Cat Courier → Folder & live icon sync)*, `io.github.acid-hastam.vpn-spaces` *(Passport Booth cat)*, `local.atk-a9`, `oma.nearby` *(Beam Transfer Bay)*, `com.codazzel.input-osd` |
 
 </details>
 
@@ -302,15 +323,15 @@ orbital-drift/
 | **Spotify** | `apps/spicetify/orbital-drift/` | Night Voyage Spicetify theme with `Vazirmatn NL` Persian typography |
 | **Steam** | `apps/millennium/` | Sharp gold-accented Millennium cockpit CSS & config |
 | **Discord** | `apps/vencord/orbital-drift.theme.css` | Sharp deep-space Vencord theme *(skipped in shots for DM privacy)* |
-| **Telegram Desktop** | `theme/orbital-drift/orbital-drift.tdesktop-theme` | Full palette + mint seen-tick fix *(skipped in shots for chat privacy)* |
-| **TeamSpeak 3** | `apps/teamspeak3/styles/` | Matching `orbital_drift.qss` + chat QSS *(skipped in shots for server privacy)* |
+| **Telegram Desktop** | `theme/orbital-drift/orbital-drift.tdesktop-theme` | Full palette + mint seen-tick fix + `1920×1080` dark `B+C` galaxy wallpaper *(skipped in shots for chat privacy)* |
+| **TeamSpeak 3 v2** | `apps/teamspeak3/` | `orbital_drift.qss` + 24 custom SVGs + `OrbitalDrift` 200-icon pack + `JetBrainsMono` zero-gap dividers *(skipped in shots for server privacy)* |
 | **OBS Studio** | `apps/obs-studio/themes/OrbitalDrift.ovt` | Zero-radius deep-space studio theme |
 | **mpv** | `apps/mpv/` | `Terminess` OSD progress bar + `Vazirmatn NL` subtitles |
 | **cliamp** | `apps/cliamp/themes/orbital-drift.toml` | Matching deep-space terminal music player |
-| **lf** | `apps/lf/` | Colors, nerd icons, preview scripts & custom keybind ruler |
+| **lf v3** | `apps/lf/` | Night Voyage colors, 2×2 quadrant image/video previews in Alacritty & ModTime bottom ruler |
 | **GTK3 / GTK4** | `apps/gtk/` | Sharp `0px` containers, headers & gold action buttons |
 | **Chromium** | `apps/chromium/color.json` | Managed `#0f1226` color policy |
-| **Alacritty & Starship** | `shell/starship.toml`, `shell/xdg-terminals.list` | Alacritty default + `T4 · Block Keycap` prompt |
+| **Alacritty & Starship** | `apps/alacritty/alacritty.toml`, `shell/starship.toml` | `Terminess Nerd Font 12pt Bold` + bright bold colors + `T4 · Block Keycap` prompt |
 | **Omarchy Branding** | `apps/branding/` | Pixel Saturn `about.txt` & `screensaver.txt` |
 
 </details>
