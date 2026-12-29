@@ -134,9 +134,9 @@ Item {
   readonly property string badgeText: isMuted ? "MUTE" : (isBrightness ? "BRI" : (isMic ? "MIC" : (isVolume || hasProgress ? "VOL" : "OSD")))
   readonly property string headerText: isBrightness ? "BRIGHTNESS" : (isMic ? "MICROPHONE" : (hasProgress ? (isMuted ? "AUDIO MUTED" : "VOLUME") : "STATUS"))
 
-  readonly property int padX: Style.space(12)
-  readonly property int padY: Style.space(10)
-  readonly property int cardWidth: root.hasProgress ? Style.space(300) : Math.min(Style.space(380), Math.max(Style.space(220), root.iconWidth + root.messageWidth + 110))
+  readonly property int padX: Style.space(8)
+  readonly property int padY: Style.space(7)
+  readonly property int cardWidth: root.hasProgress ? Style.space(226) : Math.min(Style.space(300), Math.max(Style.space(160), root.iconWidth + root.messageWidth + 76))
 
   OverlayWindow {
     id: panel
@@ -147,10 +147,10 @@ Item {
     // never blocks clicks to the desktop below it.
     mask: Region {}
 
-    // Hard retro pixel drop shadow behind the Night Voyage card.
+    // Hard retro pixel drop shadow behind the compact Night Voyage OSD.
     Rectangle {
-      x: card.x + 4
-      y: card.y + 4
+      x: card.x + 3
+      y: card.y + 3
       width: card.width
       height: card.height
       radius: 0
@@ -162,7 +162,7 @@ Item {
     Rectangle {
       id: card
       width: root.cardWidth
-      height: Style.space(76)
+      height: Style.space(42)
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
       anchors.bottomMargin: Style.space(74)
@@ -192,17 +192,17 @@ Item {
 
       Row {
         anchors.fill: parent
-        anchors.leftMargin: root.padX
+        anchors.leftMargin: root.padX + 2
         anchors.rightMargin: root.padX
         anchors.topMargin: root.padY
         anchors.bottomMargin: root.padY
-        spacing: Style.space(11)
+        spacing: Style.space(8)
 
-        // Boxed pixel icon stage (matches GSR & GameMode aesthetic)
+        // Compact boxed pixel icon
         Rectangle {
           id: iconStage
-          width: 48
-          height: 48
+          width: 26
+          height: 26
           anchors.verticalCenter: parent.verticalCenter
           radius: 0
           color: "#060812"
@@ -214,94 +214,74 @@ Item {
             anchors.centerIn: parent
             text: root.icon
             font.family: Style.font.family
-            font.pixelSize: Style.font.displayLarge
+            font.pixelSize: Style.font.body + 2
             color: root.accentColor
           }
         }
 
-        Column {
-          width: parent.width - iconStage.width - Style.space(11)
+        // Single-row compact 8-cell stepped pixel meter
+        Row {
+          visible: root.hasProgress
           anchors.verticalCenter: parent.verticalCenter
-          spacing: Style.space(6)
+          width: parent.width - iconStage.width - osdBadge.width - Style.space(16)
+          spacing: 3
 
-          Item {
-            width: parent.width
-            height: Style.space(18)
-
-            Text {
-              textFormat: Text.PlainText
-              anchors.left: parent.left
-              anchors.right: osdBadge.left
-              anchors.rightMargin: 6
-              anchors.verticalCenter: parent.verticalCenter
-              elide: Text.ElideRight
-              text: root.hasProgress ? root.headerText : root.message.toUpperCase()
-              color: "#dfe6fa"
-              font.family: Style.font.family
-              font.pixelSize: Math.max(13, Style.font.bodySmall)
-              font.bold: true
-            }
+          Repeater {
+            model: 8
 
             Rectangle {
-              id: osdBadge
-              anchors.right: parent.right
-              anchors.verticalCenter: parent.verticalCenter
-              width: osdBadgeTxt.implicitWidth + 10
-              height: Style.space(17)
+              required property int index
+              readonly property real ratio: root.maxValue > 0 ? Math.max(0, Math.min(1, root.value / root.maxValue)) : 0
+              readonly property int activeCount: Math.round(ratio * 8)
+              width: Math.floor((parent.width - 21) / 8)
+              height: 8
               radius: 0
-              color: "#060812"
+              color: index < activeCount
+                ? (root.isMuted ? "#e06c75"
+                   : root.isBrightness ? (index >= 6 ? "#ffd580" : "#f0be67")
+                   : (index >= 6 ? "#f0be67" : (index >= 4 ? "#6fd6a7" : "#5ce1e6")))
+                : "#141933"
               border.width: 1
-              border.color: root.accentColor
-
-              Text {
-                id: osdBadgeTxt
-                textFormat: Text.PlainText
-                anchors.centerIn: parent
-                text: root.hasProgress ? (root.message || (Math.round(root.value) + "%")) : root.badgeText
-                color: root.accentColor
-                font.family: Style.font.family
-                font.pixelSize: Math.max(11, Style.font.caption)
-                font.bold: true
-              }
+              border.color: index < activeCount
+                ? (root.isMuted ? "#e06c75"
+                   : root.isBrightness ? "#f0be67"
+                   : (index >= 6 ? "#f0be67" : (index >= 4 ? "#6fd6a7" : "#5ce1e6")))
+                : "#28305c"
             }
           }
+        }
 
-          // 6-cell stepped pixel meter bar (matches GSR & GameMode!)
-          Row {
-            visible: root.hasProgress
-            width: parent.width
-            spacing: 4
+        // Text-only message (non-progress OSD)
+        Text {
+          visible: !root.hasProgress && root.message !== ""
+          anchors.verticalCenter: parent.verticalCenter
+          width: parent.width - iconStage.width - osdBadge.width - Style.space(16)
+          elide: Text.ElideRight
+          textFormat: Text.PlainText
+          text: root.message.toUpperCase()
+          color: "#dfe6fa"
+          font.family: Style.font.family
+          font.pixelSize: Math.max(12, Style.font.bodySmall)
+          font.bold: true
+        }
 
-            Repeater {
-              model: 10
-
-              Rectangle {
-                required property int index
-                readonly property real ratio: root.maxValue > 0 ? Math.max(0, Math.min(1, root.value / root.maxValue)) : 0
-                readonly property int activeCount: Math.round(ratio * 10)
-                width: Math.floor((parent.width - 36) / 10)
-                height: 8
-                radius: 0
-                color: index < activeCount
-                  ? (root.isMuted ? "#e06c75"
-                     : root.isBrightness ? (index >= 7 ? "#ffd580" : "#f0be67")
-                     : (index >= 8 ? "#f0be67" : (index >= 5 ? "#6fd6a7" : "#5ce1e6")))
-                  : "#141933"
-                border.width: 1
-                border.color: index < activeCount
-                  ? (root.isMuted ? "#e06c75"
-                     : root.isBrightness ? "#f0be67"
-                     : (index >= 8 ? "#f0be67" : (index >= 5 ? "#6fd6a7" : "#5ce1e6")))
-                  : "#28305c"
-              }
-            }
-          }
+        // Crisp readout badge
+        Rectangle {
+          id: osdBadge
+          anchors.verticalCenter: parent.verticalCenter
+          width: root.hasProgress ? Style.space(38) : (osdBadgeTxt.implicitWidth + 10)
+          height: Style.space(20)
+          radius: 0
+          color: "#060812"
+          border.width: 1
+          border.color: root.accentColor
 
           Text {
-            visible: !root.hasProgress && root.message !== ""
+            id: osdBadgeTxt
             textFormat: Text.PlainText
-            text: root.badgeText
-            color: "#ffd580"
+            anchors.centerIn: parent
+            text: root.hasProgress ? (root.message || (Math.round(root.value) + "%")) : root.badgeText
+            color: root.accentColor
             font.family: Style.font.family
             font.pixelSize: Math.max(11, Style.font.caption)
             font.bold: true

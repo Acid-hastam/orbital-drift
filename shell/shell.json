@@ -30,7 +30,6 @@
           "id": "omarchy.indicators",
           "items": [
             "PasswordlessSudo",
-            "PasswordlessLogin",
             "RemoteSession"
           ]
         }

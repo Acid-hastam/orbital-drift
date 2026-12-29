@@ -29,11 +29,14 @@ Item {
   // icon pack so notification cards always prefer crisp pixel app icons over
   // Qt's cached Adwaita/hicolor artwork.
   readonly property string pixelIconsDir: Quickshell.env("HOME") + "/.local/state/omarchy/current/icons"
-  readonly property string pixelIconsFallbackDir: Quickshell.env("HOME") + "/.config/omarchy/icons/orbital-pixel"
+  readonly property string pixelIconsFallbackDir: Quickshell.env("HOME") + "/.config/omarchy/icons/orbital-glyph"
+  readonly property string iconsNamePath: Quickshell.env("HOME") + "/.local/state/omarchy/current/icons.name"
+  property string activeIconSet: ""
   property var pixelIconMap: ({})
   property int pixelIconRevision: 0
 
   function pixelIconUrl(name) {
+    if (activeIconSet === "original") return ""
     var raw = String(name || "").trim()
     if (!raw) return ""
     var key = raw.toLowerCase().replace(/\.(svg|png)$/, "")
@@ -44,6 +47,26 @@ Item {
 
   function refreshPixelIcons() {
     if (!pixelIconScan.running) pixelIconScan.running = true
+  }
+
+  FileView {
+    id: iconsNameFile
+    path: service.iconsNamePath
+    watchChanges: true
+    preload: true
+    printErrors: false
+    onLoaded: {
+      service.activeIconSet = String(text() || "").trim().toLowerCase()
+      pixelIconReloadTimer.restart()
+    }
+    onFileChanged: reload()
+  }
+
+  Timer {
+    id: pixelIconReloadTimer
+    interval: 350
+    repeat: false
+    onTriggered: service.refreshPixelIcons()
   }
 
   Process {

@@ -847,8 +847,9 @@ Item {
           smooth: thumb.photo
           mipmap: thumb.photo
           asynchronous: true
-          // A sender may write each picture to the same path (cover art, say).
-          cache: !(thumb.photo && thumb.best.indexOf("file:") === 0)
+          // Always disable cache for swapped file:// icon packs and photos so switching
+          // Appearance -> Icons updates notification artwork immediately without restart.
+          cache: !(thumb.best.indexOf("file:") === 0)
           // A one-colour icon is brightened to a silhouette and tinted with the
           // theme's text colour, keeping its anti-aliased edge. A photo is
           // rounded like the card, only when the theme rounds at all.
