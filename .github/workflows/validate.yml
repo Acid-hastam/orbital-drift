@@ -1,0 +1,86 @@
+name: Validate Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Shell syntax checks
+        run: |
+          bash -n install.sh
+          bash -n plugins/acid.lock/poster.sh
+          for f in tools/*; do
+            if [ -f "$f" ] && head -n 1 "$f" | grep -Eq '^#!.*(bash|/sh)\b'; then
+              echo "Checking shell syntax: $f"
+              bash -n "$f"
+            fi
+          done
+
+      - name: Python syntax checks
+        run: |
+          python3 -m py_compile tools/gsr-notify icons/rebuild_app_icons_keycap.py apps/lf/scripts/*.py
+
+      - name: JSON validation
+        run: |
+          python3 - <<'PY'
+          import glob, json, pathlib
+
+          files = sorted(set(
+              ["shell/shell.json"]
+              + glob.glob("plugins/*/manifest.json")
+              + glob.glob("apps/chromium/**/*.json", recursive=True)
+          ))
+          if not files:
+              raise SystemExit("No JSON files matched")
+          for f in files:
+              json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+          print(f"Validated {len(files)} JSON files")
+          PY
+
+      - name: SVG XML & README local asset checks
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, xml.etree.ElementTree as ET
+
+          ET.parse("assets/banner.svg")
+          print("assets/banner.svg XML valid")
+
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          refs = sorted(set(re.findall(r'assets/[^"\')\s>]+', readme)))
+          missing = [r for r in refs if not pathlib.Path(r).exists()]
+          if missing:
+              raise SystemExit(f"Missing README assets: {missing}")
+          print(f"Verified {len(refs)} README asset references")
+          PY
+
+      - name: Hardcoded home path check
+        run: |
+          target="/home/"'acid'
+          if grep -rnI --exclude-dir=.git "$target" .; then
+            echo "ERROR: found hardcoded $target path(s)" >&2
+            exit 1
+          fi
+          echo "No hardcoded user home paths found"
+
+      - name: Optional Lua syntax check
+        run: |
+          if command -v luac >/dev/null 2>&1; then
+            for f in hypr/*.lua; do
+              [ -f "$f" ] || continue
+              echo "Checking Lua syntax: $f"
+              luac -p "$f"
+            done
+          else
+            echo "luac not installed; skipping Lua syntax check"
+          fi
