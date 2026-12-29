@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild all Omarchy app icons in Style C: Keycap Badge (20x20 harmonized pixel sprite inside 30x30 mechanical keycap)."""
 
+import argparse
 import importlib.machinery
 import importlib.util
 import io
@@ -12,17 +13,26 @@ from collections import deque
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-spec = importlib.util.spec_from_loader(
-    "pixelize_icon",
-    importlib.machinery.SourceFileLoader("pixelize_icon", "/home/acid/.local/bin/pixelize-icon"),
-)
-pi = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(pi)
+HOME = Path.home()
+DEFAULT_PIXELIZE = HOME / ".local/bin/pixelize-icon"
+STATE_ICONS = HOME / ".local/state/omarchy/current/icons"
+ICONS_REVISION = HOME / ".local/state/omarchy/current/icons.revision"
 
-STATE_ICONS = Path("/home/acid/.local/state/omarchy/current/icons")
-BACKUP_HAND16 = Path("/home/acid/.gemini/antigravity/brain/f96502ee-9ab1-4e2a-93f0-b8e1c4954ce8/scratch/icons-hand16-bak")
-OUT_DIR = Path("/home/acid/.gemini/antigravity/brain/f96502ee-9ab1-4e2a-93f0-b8e1c4954ce8/scratch/orbital-keycap-out")
-SHEET_PATH = Path("/home/acid/.gemini/antigravity/brain/f96502ee-9ab1-4e2a-93f0-b8e1c4954ce8/orbital_app_icons_keycap_sheet.png")
+
+def load_pixelize_module(path: Path):
+    """Load the external `pixelize-icon` helper script (not bundled in this repo)."""
+    if not path.is_file():
+        raise SystemExit(
+            f"Missing required external helper: {path}\n"
+            "Pass --pixelize-icon /path/to/pixelize-icon or install it at ~/.local/bin/pixelize-icon."
+        )
+    spec = importlib.util.spec_from_loader(
+        "pixelize_icon",
+        importlib.machinery.SourceFileLoader("pixelize_icon", str(path)),
+    )
+    pi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pi)
+    return pi
 
 ORB_PAL = [
     (6,8,18),(15,18,38),(26,31,61),(40,48,92),(72,81,130),(111,123,168),(158,170,210),(223,230,250),(250,247,235),
@@ -228,9 +238,27 @@ def img_to_svg(img: Image.Image) -> str:
     return "\n".join(parts)
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pixelize-icon", type=Path, default=DEFAULT_PIXELIZE, help="Path to external pixelize-icon script")
+    parser.add_argument("--state-icons", type=Path, default=STATE_ICONS, help="Omarchy current icons directory")
+    parser.add_argument("--backup-hand16", type=Path, default=Path("icons-hand16-bak"), help="Optional backup dir for hand-crafted SVGs")
+    parser.add_argument("--out-dir", type=Path, default=Path("orbital-keycap-out"), help="Output directory for generated SVGs")
+    parser.add_argument("--sheet", type=Path, default=Path("orbital_app_icons_keycap_sheet.png"), help="Output contact sheet PNG path")
+    parser.add_argument("--install", action="store_true", help="Copy built icons into --state-icons and bump icons.revision")
+    return parser.parse_args()
+
+
 def main():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    names = sorted(p.stem for p in STATE_ICONS.glob("*.svg"))
+    args = parse_args()
+    pi = load_pixelize_module(args.pixelize_icon)
+    state_icons = args.state_icons
+    backup_hand16 = args.backup_hand16
+    out_dir = args.out_dir
+    sheet_path = args.sheet
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    names = sorted(p.stem for p in state_icons.glob("*.svg"))
     built = {}
 
     for name in names:
@@ -239,7 +267,7 @@ def main():
         acc = ACCENT_OVERRIDES.get(name, "#5ce1e6")
         if name in {"applications-system", "utilities-terminal", "orbital-icon-maker", "qv4l2", "qvidcap"}:
             # Wrap our crisp hand-crafted custom sprite inside the exact same Style C keycap!
-            src = (BACKUP_HAND16 / f"{name}.svg") if (BACKUP_HAND16 / f"{name}.svg").exists() else (STATE_ICONS / f"{name}.svg")
+            src = (backup_hand16 / f"{name}.svg") if (backup_hand16 / f"{name}.svg").exists() else (state_icons / f"{name}.svg")
             im = load_rgba(src, raster=160)
             spr = pixelize_20(im, orb_s=0.45, poster=12)
         else:
@@ -257,7 +285,7 @@ def main():
                 d.rectangle([15, 15, 16, 16], fill=(92, 225, 230, 255))
 
         keycap = wrap_keycap(spr, acc)
-        (OUT_DIR / f"{name}.svg").write_text(img_to_svg(keycap), encoding="utf-8")
+        (out_dir / f"{name}.svg").write_text(img_to_svg(keycap), encoding="utf-8")
         built[name] = keycap
 
     # Contact sheet
@@ -277,14 +305,14 @@ def main():
             short = short[:11] + "…"
         draw.text((ox + 2, oy + 72), short, fill=(223, 230, 250, 255))
 
-    sheet.save(SHEET_PATH)
-    print(f"BUILT {len(built)} Style C Keycap icons -> {SHEET_PATH}")
+    sheet.save(sheet_path)
+    print(f"BUILT {len(built)} Style C Keycap icons -> {sheet_path}")
 
-    if "--install" in sys.argv:
+    if args.install:
         for name in built:
-            shutil.copy2(OUT_DIR / f"{name}.svg", STATE_ICONS / f"{name}.svg")
+            shutil.copy2(out_dir / f"{name}.svg", state_icons / f"{name}.svg")
         rev = str(int(time.time() * 1_000_000))
-        Path("/home/acid/.local/state/omarchy/current/icons.revision").write_text(f"{rev}\t{rev}\n", encoding="utf-8")
+        ICONS_REVISION.write_text(f"{rev}\t{rev}\n", encoding="utf-8")
         print(f"INSTALLED {len(built)} icons, bumped icons.revision={rev}")
 
 

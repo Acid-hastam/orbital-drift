@@ -2,7 +2,7 @@
 Type=Application
 Name=Orbital Icon Maker
 Comment=Convert any app icon into crisp 8-bit pixel-art SVG or PNG for Omarchy
-Exec=chromium --app=file:///home/acid/Applications/orbital-icon-maker.html --window-size=470,510
+Exec=chromium --app=file://__HOME__/Applications/orbital-icon-maker.html --window-size=470,510
 Icon=orbital-icon-maker
 Terminal=false
 Categories=Graphics;Utility;

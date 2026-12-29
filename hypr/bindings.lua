@@ -57,7 +57,7 @@ o.rebind("SUPER + V", "Clipboard manager", { panel = "omarchy.clipboard" })
 
 -- Replace SUPER + Q (was: Close window) with full application quit
 -- so tray-enabled apps (Telegram, TeamSpeak, Steam, etc.) exit completely.
-o.rebind("SUPER + Q", "Quit application", "/home/acid/.local/bin/omarchy-quit-active")
+o.rebind("SUPER + Q", "Quit application", os.getenv("HOME") .. "/.local/bin/omarchy-quit-active")
 
 -- Spotify / active media controls via acid.pixel-music ShellIpc (replaces removed io.github.ingermanr.spotify plugin):
 -- keyboard knob controls player volume and play/pause, Super + knob controls system volume/mute, Ctrl+Alt+Left/Right/Space controls tracks.

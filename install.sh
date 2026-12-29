@@ -40,6 +40,15 @@ copy_file() {
   cp -a "$src" "$dst"
 }
 
+render_home_template() {
+  local src="$1" dst="$2"
+  local escaped_home
+  escaped_home="$(printf '%s' "$HOME" | sed 's/[&|\\]/\\&/g')"
+  backup_if_exists "$dst"
+  mkdir -p "$(dirname "$dst")"
+  sed "s|__HOME__|$escaped_home|g" "$src" > "$dst"
+}
+
 echo "◆ Installing Orbital Drift (mode: $MODE)"
 echo "  Backups -> $BACKUP_ROOT"
 
@@ -50,14 +59,24 @@ rm -rf "$HOME/.config/omarchy/themes/orbital-drift"
 cp -a "$REPO_DIR/theme/orbital-drift" "$HOME/.config/omarchy/themes/orbital-drift"
 
 if [ -d "$HOME/.local/state/omarchy/current/theme" ]; then
+  backup_if_exists "$HOME/.local/state/omarchy/current/theme/backgrounds"
   mkdir -p "$HOME/.local/state/omarchy/current/theme/backgrounds"
   cp -a "$REPO_DIR/theme/orbital-drift/backgrounds/." "$HOME/.local/state/omarchy/current/theme/backgrounds/"
 fi
 
-# App icons & cursor
+# App icons, switchable Omarchy icon packs & cursor
 mkdir -p "$HOME/.local/state/omarchy/current/icons"
 backup_if_exists "$HOME/.local/state/omarchy/current/icons"
 cp -a "$REPO_DIR/icons/app-icons/." "$HOME/.local/state/omarchy/current/icons/"
+
+mkdir -p "$HOME/.config/omarchy/icons"
+for pack in orbital-glyph orbital-sticker orbital-neon orbital-cartridge orbital-pixel; do
+  if [ -d "$REPO_DIR/icons/$pack" ]; then
+    backup_if_exists "$HOME/.config/omarchy/icons/$pack"
+    rm -rf "$HOME/.config/omarchy/icons/$pack"
+    cp -a "$REPO_DIR/icons/$pack" "$HOME/.config/omarchy/icons/$pack"
+  fi
+done
 
 mkdir -p "$HOME/.local/share/icons"
 backup_if_exists "$HOME/.local/share/icons/Orbital-Pixel-Cursor"
@@ -86,22 +105,39 @@ if [ "$MODE" = "all" ]; then
 
   # Tools & helpers
   copy_file "$REPO_DIR/tools/orbital-icon-maker.html" "$HOME/Applications/orbital-icon-maker.html"
-  copy_file "$REPO_DIR/tools/orbital-icon-maker.desktop" "$HOME/.local/share/applications/orbital-icon-maker.desktop"
+  render_home_template "$REPO_DIR/tools/orbital-icon-maker.desktop" "$HOME/.local/share/applications/orbital-icon-maker.desktop"
   copy_file "$REPO_DIR/tools/gamemode-notify" "$HOME/.local/bin/gamemode-notify"
   copy_file "$REPO_DIR/tools/btop-zoom" "$HOME/.local/bin/btop-zoom"
   copy_file "$REPO_DIR/tools/omarchy-quit-active" "$HOME/.local/bin/omarchy-quit-active"
-  chmod +x "$HOME/.local/bin/btop-zoom" "$HOME/.local/bin/omarchy-quit-active" "$HOME/.local/bin/gamemode-notify"
+  copy_file "$REPO_DIR/tools/lock-on-boot" "$HOME/.local/bin/lock-on-boot"
+  copy_file "$REPO_DIR/tools/gsr-notify" "$HOME/.local/bin/gsr-notify"
+  chmod +x "$HOME/.local/bin/btop-zoom" "$HOME/.local/bin/omarchy-quit-active" "$HOME/.local/bin/gamemode-notify" "$HOME/.local/bin/lock-on-boot" "$HOME/.local/bin/gsr-notify"
 
   # App themes
-  copy_file "$REPO_DIR/apps/spicetify/orbital-drift" "$HOME/.config/spicetify/Themes/orbital-drift"
+  copy_file "$REPO_DIR/apps/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+  mkdir -p "$HOME/.config/spicetify/Themes"
+  backup_if_exists "$HOME/.config/spicetify/Themes/orbital-drift"
+  rm -rf "$HOME/.config/spicetify/Themes/orbital-drift"
+  cp -a "$REPO_DIR/apps/spicetify/orbital-drift" "$HOME/.config/spicetify/Themes/orbital-drift"
   copy_file "$REPO_DIR/apps/vencord/orbital-drift.theme.css" "$HOME/.config/Vencord/themes/orbital-drift.theme.css"
   copy_file "$REPO_DIR/apps/millennium/config.json" "$HOME/.config/millennium/config.json"
   copy_file "$REPO_DIR/apps/millennium/quick.css" "$HOME/.config/millennium/quick.css"
-  copy_file "$REPO_DIR/apps/teamspeak3/styles/orbital_drift.qss" "$HOME/.ts3client/styles/orbital_drift.qss"
+  render_home_template "$REPO_DIR/apps/teamspeak3/styles/orbital_drift.qss" "$HOME/.ts3client/styles/orbital_drift.qss"
   copy_file "$REPO_DIR/apps/teamspeak3/styles/orbital_drift_chat.qss" "$HOME/.ts3client/styles/orbital_drift_chat.qss"
+  mkdir -p "$HOME/.ts3client/gfx" "$HOME/.ts3client/styles"
+  backup_if_exists "$HOME/.ts3client/gfx/OrbitalDrift"
+  rm -rf "$HOME/.ts3client/gfx/OrbitalDrift"
+  cp -a "$REPO_DIR/apps/teamspeak3/gfx/OrbitalDrift" "$HOME/.ts3client/gfx/OrbitalDrift"
+  backup_if_exists "$HOME/.ts3client/styles/orbital_drift"
+  rm -rf "$HOME/.ts3client/styles/orbital_drift"
+  cp -a "$REPO_DIR/apps/teamspeak3/styles/orbital_drift" "$HOME/.ts3client/styles/orbital_drift"
   copy_file "$REPO_DIR/apps/obs-studio/themes/OrbitalDrift.ovt" "$HOME/.config/obs-studio/themes/OrbitalDrift.ovt"
+  backup_if_exists "$HOME/.config/mpv"
+  mkdir -p "$HOME/.config/mpv"
   cp -a "$REPO_DIR/apps/mpv/." "$HOME/.config/mpv/"
   copy_file "$REPO_DIR/apps/cliamp/themes/orbital-drift.toml" "$HOME/.config/cliamp/themes/orbital-drift.toml"
+  backup_if_exists "$HOME/.config/lf"
+  mkdir -p "$HOME/.config/lf"
   cp -a "$REPO_DIR/apps/lf/." "$HOME/.config/lf/"
   copy_file "$REPO_DIR/apps/gtk/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
   copy_file "$REPO_DIR/apps/gtk/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"

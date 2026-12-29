@@ -49,9 +49,13 @@ o.window("^chrome-.*orbital-icon-maker\\.html.*$", { tag = "-floating-window", f
 
 -- Inside Alacritty terminals (including btop and TUIs), zoom font size in/out with Ctrl + Scroll
 -- without hijacking Ctrl + Scroll in other apps.
+local function exec_home(rel)
+  return (os.getenv("HOME") or "") .. rel
+end
+
 local terminal_zoom_binds = {
-  hl.bind("CTRL + mouse_up", hl.dsp.exec_cmd("/home/acid/.local/bin/btop-zoom 0.5")),
-  hl.bind("CTRL + mouse_down", hl.dsp.exec_cmd("/home/acid/.local/bin/btop-zoom -0.5")),
+  hl.bind("CTRL + mouse_up", hl.dsp.exec_cmd(exec_home("/.local/bin/btop-zoom 0.5"))),
+  hl.bind("CTRL + mouse_down", hl.dsp.exec_cmd(exec_home("/.local/bin/btop-zoom -0.5"))),
 }
 
 local function is_alacritty_terminal(window)

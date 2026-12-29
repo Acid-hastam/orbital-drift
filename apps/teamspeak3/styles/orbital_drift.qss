@@ -318,18 +318,18 @@ QComboBox::drop-down {
     color: #ffffff;
 }
 QComboBox::down-arrow {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down.svg");
     width: 10px;
     height: 10px;
 }
 QComboBox::down-arrow:hover {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down_hover.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down_hover.svg");
 }
 QComboBox::down-arrow:on {
     image: none;
 }
 QComboBox::drop-down:disabled {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down_disabled.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down_disabled.svg");
 }
 QComboBox:!editable:on,
 QComboBox::drop-down:editable:on {
@@ -543,7 +543,7 @@ QDoubleSpinBox#delayPTTSpinBox::up-button:pressed {
 }
 QSpinBox::up-arrow,
 QDoubleSpinBox::up-arrow {
-    image:url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_up.svg");
+    image:url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_up.svg");
     width: 10px;
     height: 10px;
     background-position: center center;
@@ -551,13 +551,13 @@ QDoubleSpinBox::up-arrow {
 }
 QSpinBox::up-arrow:hover,
 QDoubleSpinBox::up-arrow:hover {
-    image:url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_up_hover.svg");
+    image:url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_up_hover.svg");
 }
 QSpinBox::up-arrow:disabled,
 QSpinBox::up-arrow:off,
 QDoubleSpinBox#delayPTTSpinBox::up-arrow:disabled,
 QDoubleSpinBox#delayPTTSpinBox::up-arrow:off {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_up_disabled.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_up_disabled.svg");
 }
 QSpinBox::down-button,
 QDoubleSpinBox::down-button,
@@ -577,7 +577,7 @@ QDoubleSpinBox#delayPTTSpinBox::down-button:pressed {
 }
 QSpinBox::down-arrow,
 QDoubleSpinBox::down-arrow {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down.svg");
     width: 10px;
     height: 10px;
     background-position: center center;
@@ -585,13 +585,13 @@ QDoubleSpinBox::down-arrow {
 }
 QSpinBox::down-arrow:hover,
 QDoubleSpinBox::down-arrow:hover {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down_hover.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down_hover.svg");
 }
 QSpinBox::down-arrow:disabled,
 QSpinBox::down-arrow:off,
 QDoubleSpinBox#delayPTTSpinBox::down-arrow:disabled,
 QDoubleSpinBox#delayPTTSpinBox::down-arrow:off {
-    image: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down_disabled.svg");
+    image: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down_disabled.svg");
 }
 /* Tree View (e.g. channel tree) */
 QTreeView {
@@ -636,22 +636,22 @@ QTreeView::branch:hover {
 QTreeView::branch:has-children:!has-siblings:closed,
 QTreeView::branch:closed:has-children:has-siblings {
     border-image: none;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/arrow_right.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/arrow_right.svg);
     padding: 6px;
 }
 QTreeView::branch:has-children:!has-siblings:closed:hover,
 QTreeView::branch:closed:has-children:has-siblings:hover {
-    image: url(/home/acid/.ts3client/styles/orbital_drift/arrow_right_hover.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/arrow_right_hover.svg);
 }
 QTreeView::branch:open:has-children:!has-siblings,
 QTreeView::branch:open:has-children:has-siblings  {
     border-image: none;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/arrow_down.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/arrow_down.svg);
     padding: 6px;
 }
 QTreeView::branch:open:has-children:!has-siblings:hover,
 QTreeView::branch:open:has-children:has-siblings:hover  {
-    image: url(/home/acid/.ts3client/styles/orbital_drift/arrow_down_hover.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/arrow_down_hover.svg);
 }
 QTreeView#eventsTreeView::indicator:checked,
 QTreeView#permissionsTreeView::indicator:checked,
@@ -663,7 +663,7 @@ QGroupBox#advancedGroupBox::indicator:checked {
     background-color: transparent;
     border: none;
     border-radius: 0px;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_tree_enabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_tree_enabled.svg);
 }
 QTreeView#eventsTreeView::indicator:checked:hover,
 QTreeView#permissionsTreeView::indicator:checked:hover,
@@ -684,7 +684,7 @@ QGroupBox#advancedGroupBox::indicator:unchecked {
     background-color: transparent;
     border: none;
     border-radius: 0px;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_tree_disabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_tree_disabled.svg);
 }
 QTreeView#eventsTreeView::indicator:unchecked:hover,
 QTreeView#permissionsTreeView::indicator:unchecked:hover,
@@ -724,25 +724,25 @@ QScrollBar::handle:horizontal {
     min-width: 20px;
 }
 QScrollBar::up-arrow:vertical {
-    background: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_up.svg");
+    background: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_up.svg");
     background-repeat: none;
     left: 3px;
     top: 5px;
 }
 QScrollBar::down-arrow:vertical {
-    background: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_down.svg");
+    background: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_down.svg");
     background-repeat: none;
     left: 3px;
     top: 5px;
 }
 QScrollBar::left-arrow:horizontal {
-    background: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_left.svg");
+    background: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_left.svg");
     background-repeat: none;
     left: 5px;
     top: 3px;
 }
 QScrollBar::right-arrow:horizontal {
-    background: url("/home/acid/.ts3client/styles/orbital_drift/arrow_bold_right.svg");
+    background: url("__HOME__/.ts3client/styles/orbital_drift/arrow_bold_right.svg");
     background-repeat: none;
     left: 5px;
     top: 3px;
@@ -955,7 +955,7 @@ QCheckBox::indicator:checked {
     background: #f0be67;
     border: none;
     border-radius: 0px;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_enabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_enabled.svg);
 }
 QCheckBox::indicator:unchecked {
     height: 20px;
@@ -963,7 +963,7 @@ QCheckBox::indicator:unchecked {
     background: #485182;
     border: none;
     border-radius: 0px;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_disabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_disabled.svg);
 }
 QCheckBox::indicator:checked:hover {
     background: #f0be67;
@@ -973,11 +973,11 @@ QCheckBox::indicator:unchecked:hover {
 }
 QCheckBox::indicator:disabled:checked {
     background: #1a1f3d;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_inactive_enabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_inactive_enabled.svg);
 }
 QCheckBox::indicator:disabled:unchecked {
     background: #1a1f3d;
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_inactive_disabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_inactive_disabled.svg);
 }
 QRadioButton {
     border: 1px solid #28305c;
@@ -1006,16 +1006,16 @@ QRadioButton:disabled:checked {
     color: #6f7ba8;
 }
 QRadioButton::indicator:checked {
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_tree_enabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_tree_enabled.svg);
 }
 QRadioButton::indicator::unchecked {
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_tree_disabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_tree_disabled.svg);
 }
 QRadioButton::indicator:disabled:checked {
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_tree_inactive_enabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_tree_inactive_enabled.svg);
 }
 QRadioButton::indicator:disabled:unchecked {
-    image: url(/home/acid/.ts3client/styles/orbital_drift/checkbox_tree_inactive_disabled.svg);
+    image: url(__HOME__/.ts3client/styles/orbital_drift/checkbox_tree_inactive_disabled.svg);
 }
 
 /* Remove window resize grip */
@@ -1029,7 +1029,7 @@ QSizeGrip {
 InfoFrame {
     border: 0;
     border-radius: 0;
-    background: url('/home/acid/.ts3client/styles/orbital_drift/info.svg') #0a0c1a;
+    background: url('__HOME__/.ts3client/styles/orbital_drift/info.svg') #0a0c1a;
     background-repeat: no-repeat;
     background-position: top right;
     background-attachment: fixed;
@@ -1039,7 +1039,7 @@ InfoFrame {
 QTextEdit#ChatTab {
     border: 0;
     border-radius: 0;
-    background: url('/home/acid/.ts3client/styles/orbital_drift/chat.svg') #0a0c1a;
+    background: url('__HOME__/.ts3client/styles/orbital_drift/chat.svg') #0a0c1a;
     background-repeat: no-repeat;
     background-position: bottom right;
     background-attachment: fixed;
@@ -1098,8 +1098,8 @@ QDockWidget {
     font-weight: bold;
     color: #6f7ba8;
     text-transform: uppercase;
-    titlebar-close-icon: url('/home/acid/.ts3client/styles/orbital_drift/close_button.svg');
-    titlebar-normal-icon: url('/home/acid/.ts3client/styles/orbital_drift/restore_button.svg');
+    titlebar-close-icon: url('__HOME__/.ts3client/styles/orbital_drift/close_button.svg');
+    titlebar-normal-icon: url('__HOME__/.ts3client/styles/orbital_drift/restore_button.svg');
 }
 
 QDockWidget::title {
@@ -1347,7 +1347,7 @@ QPushButton:disabled {
 /* Crisp Deck Toolbar */
 QToolBar {
     background-color: #0a0c1a;
-    background-image: url('/home/acid/.ts3client/styles/orbital_drift/toolbar_bg.svg');
+    background-image: url('__HOME__/.ts3client/styles/orbital_drift/toolbar_bg.svg');
     background-repeat: no-repeat;
     background-position: center;
     border: none;
@@ -1410,7 +1410,7 @@ QScrollBar::right-arrow:horizontal {
 TreeView,
 QTreeView#ServerTreeView {
     background-color: #0a0c1a;
-    background-image: url('/home/acid/.ts3client/styles/orbital_drift/tree_bg.svg');
+    background-image: url('__HOME__/.ts3client/styles/orbital_drift/tree_bg.svg');
     background-repeat: no-repeat;
     background-position: bottom right;
     background-attachment: fixed;
