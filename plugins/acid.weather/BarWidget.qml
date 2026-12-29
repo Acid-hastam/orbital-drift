@@ -46,7 +46,7 @@ BarWidget {
     if (panelLoader.item) panelLoader.item.closeForPopoutSwitch()
   }
 
-  visible: panelLoader.item && panelLoader.item.label !== ""
+  visible: true
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 

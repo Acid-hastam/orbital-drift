@@ -104,7 +104,10 @@ if [ "$MODE" = "all" ]; then
   copy_file "$REPO_DIR/apps/cliamp/themes/orbital-drift.toml" "$HOME/.config/cliamp/themes/orbital-drift.toml"
   cp -a "$REPO_DIR/apps/lf/." "$HOME/.config/lf/"
   copy_file "$REPO_DIR/apps/gtk/gtk-3.0/gtk.css" "$HOME/.config/gtk-3.0/gtk.css"
+  copy_file "$REPO_DIR/apps/gtk/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
   copy_file "$REPO_DIR/apps/gtk/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"
+  copy_file "$REPO_DIR/apps/gtk/gtk-4.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"
+  copy_file "$REPO_DIR/shell/environment.d/orbital-drift-cursor.conf" "$HOME/.config/environment.d/orbital-drift-cursor.conf"
   copy_file "$REPO_DIR/apps/branding/about.txt" "$HOME/.config/omarchy/branding/about.txt"
   copy_file "$REPO_DIR/apps/branding/screensaver.txt" "$HOME/.config/omarchy/branding/screensaver.txt"
 fi

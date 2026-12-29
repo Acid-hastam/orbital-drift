@@ -11,7 +11,7 @@
 </p>
 
 **✦ A cozy deep-space, retro pixel-art desktop suite for Omarchy & Hyprland ✦**  
-*Sharp `0px` pixel UI · 4 switchable icon packs · animated GSR/Screenshot/GameMode toasts · Shamsi calendar · cohesive app themes*
+*Sharp `0px` pixel UI · 24 shell plugins · `acid.todo` + Cat Pager Hop · 4×49 switchable pixel icons · Shamsi calendar · cohesive app themes*
 
 <p>
   <a href="#-showcase">Showcase</a> ·
@@ -34,9 +34,9 @@
 
 <p align="center">
   <a href="assets/showcase.mp4" title="Click to watch full 1080p60 showcase video with music">
-    <img src="assets/showcase-preview.gif" alt="Orbital Drift Animated Preview" width="96%"/>
+    <img src="assets/showcase-preview.webp" alt="Orbital Drift True-Color Animated Preview" width="96%"/>
   </a><br/>
-  <sub><b>Animated Preview Montage</b> — Click the preview or badge below for the full <code>1080p60</code> trailer with music</sub>
+  <sub><b>True-Color Animated Preview (24-bit WebP)</b> — Crisp 7-slide montage including <code>acid.todo</code>, animated toasts &amp; 4 icon packs · click for full <code>1080p60</code> trailer</sub>
 </p>
 
 <p align="center">
@@ -52,7 +52,7 @@
 
 <p align="center">
   <img src="assets/bar.png" alt="Orbital Drift Top Bar (1:1)" width="100%"/><br/>
-  <sub><b>Orbital Top Bar (1:1)</b> — Uniform slate frames + color stripe accents, pixel icons, live music, Shamsi clock, RAM &amp; VPN</sub>
+  <sub><b>Orbital Top Bar (1:1)</b> — Uniform slate frames + color accents, instant-cached weather sprite, <b>Cat Clipboard</b> <code>acid.todo</code>, live music, Shamsi clock, RAM &amp; VPN</sub>
 </p>
 
 <p align="center">
@@ -99,12 +99,32 @@ All screenshots below are captured cleanly on **Workspace 5** with sensitive loc
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/widget-elsewhen.png" alt="World Orbit Solar Grid"/><br/>
-      <sub><b>World Orbit (acid.elsewhen)</b> — Live mini globe + 24-block solar daylight strip</sub>
+      <img src="assets/todo-panel.png" alt="acid.todo Dock Cat Helper"/><br/>
+      <sub><b>To-Do · Dock Cat Helper (acid.todo)</b> — Zero-jitter <code>452px</code> rows, right-click copy, in-row marquee &amp; 5h auto-expiry</sub>
     </td>
     <td align="center" width="50%">
+      <img src="assets/todo-calendar.png" alt="acid.todo Shamsi Calendar Picker"/><br/>
+      <sub><b>Shamsi Calendar &amp; Parser</b> — Mini <code>Dey 1405</code> picker + natural FA / Finglish / EN time parser (<code>saat 5:30</code>)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/todo-pager-toast.png" alt="Cat Pager Hop Reminder Toast"/><br/>
+      <sub><b>Cat Pager Hop (acid.todo)</b> — Animated buzzing pager, <i>Alo! Yaaadet nareee!</i> &amp; working <code>✓ DONE</code> / <code>+10M</code> pills</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/cat-courier-toast.png" alt="Cat Courier Screenshot Toast"/><br/>
+      <sub><b>Cat Courier → Folder (omasnap)</b> — Buttonless click-to-open toast (<code>~/Pictures</code> → <code>OPEN ↗</code> on hover)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
       <img src="assets/widget-weather.png" alt="Weather Floating Sky Island"/><br/>
-      <sub><b>Weather (acid.weather)</b> — Floating pixel sky island &amp; 3-day outlook <i>(city redacted)</i></sub>
+      <sub><b>Weather (acid.weather)</b> — Instant disk-cached pixel sprite + 3-day outlook <i>(city redacted)</i></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/widget-elsewhen.png" alt="World Orbit Solar Grid"/><br/>
+      <sub><b>World Orbit (acid.elsewhen)</b> — Live mini globe + 24-block solar daylight strip</sub>
     </td>
   </tr>
   <tr>
@@ -151,7 +171,7 @@ All screenshots below are captured cleanly on **Workspace 5** with sensitive loc
 
 <p align="center">
   <img src="assets/icon-packs-live.png" alt="4 Switchable Orbital Icon Packs Live in Notifications" width="90%"/><br/>
-  <sub><b>Unified 380px Notifications + Live Icon Sync</b> — Switching <i>Appearance → Icons</i> updates notification icons live with zero restart · includes <b>Cat Courier → Folder</b> screenshot animation</sub>
+  <sub><b>Unified 380px Notifications + Live Icon Sync</b> — Switching <i>Appearance → Icons</i> updates notification icons live with zero restart (includes <b>Cat Pager Hop</b>, <b>VHS Tape Deck</b> &amp; buttonless <b>Cat Courier → Folder</b>)</sub>
 </p>
 
 <p align="center">
@@ -246,13 +266,19 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 ## 🛠️ Custom Craft
 
 <p align="center">
-  <img src="assets/icon-sheet-glyph.png" alt="All 47 Full-Bleed Pixel Glyph App Icons" width="92%"/><br/>
-  <sub><b>47 Full-Bleed Pixel Glyph Icons (Orbital Glyph)</b> — Switchable live via <i>Appearance → Icons</i> alongside <b>Orbital Sticker</b>, <b>Orbital Neon</b> &amp; <b>Orbital Cartridge</b></sub>
+  <img src="assets/cat-clipboard-icons.png" alt="Cat Clipboard Icon Across All 4 Packs" width="90%"/><br/>
+  <sub><b>Cat Clipboard (acid.todo + Reminders)</b> — Custom <code>acid-todo.svg</code> &amp; <code>acid-todo-reminder.svg</code> adapted across all 4 switchable packs (<b>49 icons/pack</b>)</sub>
 </p>
 
 <p align="center">
-  <img src="assets/cursor-4a.png" alt="Orbital-Pixel-Cursor 4A Pack" width="76%"/><br/>
-  <sub><b>Orbital-Pixel-Cursor (4A)</b> — Crisp binary XCursor theme built at <code>24px</code>, <code>32px</code>, and <code>36px</code></sub>
+  <img src="assets/icon-sheet-glyph.png" alt="Full-Bleed Pixel Glyph App Icons" width="92%"/><br/>
+  <sub><b>Full-Bleed Pixel Glyph Icons (Orbital Glyph)</b> — Switchable live via <i>Appearance → Icons</i> alongside <b>Orbital Sticker</b>, <b>Orbital Neon</b> &amp; <b>Orbital Cartridge</b></sub>
+</p>
+
+<p align="center">
+  <img src="assets/cursor-4a.png" alt="Orbital-Pixel-Cursor 4A Pack" width="70%"/>&nbsp;&nbsp;
+  <img src="assets/cursor-resize-diags.png" alt="Diagonal Pixel Resize Cursors" width="22%"/><br/>
+  <sub><b>Orbital-Pixel-Cursor (4A)</b> — Crisp binary XCursor theme at <code>24px</code>, <code>32px</code> &amp; <code>36px</code>, now with custom <code>nwse-resize</code> / <code>nesw-resize</code> diagonals + 12 corner aliases</sub>
 </p>
 
 <p align="center">
@@ -291,26 +317,26 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 ```text
 orbital-drift/
 ├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme (B+C bg), 13 space wallpapers
-├── icons/                   # 4 switchable 47-icon packs (Glyph, Sticker, Neon, Cartridge) + legacy orbital-pixel
-├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor pack (24/32/36px)
-├── plugins/                 # 23 active Omarchy shell plugins (QML / JS)
+├── icons/                   # 4 switchable 49-icon packs (Glyph, Sticker, Neon, Cartridge) + legacy orbital-pixel
+├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor pack (24/32/36px, incl. diagonal resize)
+├── plugins/                 # 24 active Omarchy shell plugins (QML / JS)
 ├── hypr/                    # Hyprland Lua configs (cursor persist, float rules, autostart lock-on-boot, ShellIpc binds)
-├── shell/                   # shell.json, Starship T4 prompt, fontconfig, gamemode.ini, terminal defaults
+├── shell/                   # shell.json, environment.d cursor conf, Starship T4 prompt, fontconfig, gamemode.ini
 ├── tools/                   # gsr-notify (VHS wrapper), lock-on-boot, Orbital Icon Maker, gamemode-notify, btop-zoom
-├── apps/                    # Alacritty, Firefox, Spicetify, Vencord, Millennium, TS3 v2 (+200 icons), OBS, mpv, cliamp, lf v3, GTK3/4, Chromium
-├── assets/                  # Animated banner.svg, showcase.mp4, showcase-preview.gif & WS5 screenshots
+├── apps/                    # Alacritty, Firefox, Spicetify, Vencord, Millennium, TS3 v2 (+200 icons), OBS, mpv, cliamp, lf v3, GTK3/4 (CSS + settings.ini), Chromium
+├── assets/                  # Animated banner.svg, showcase.mp4, true-color showcase-preview.webp & WS5 screenshots
 └── install.sh               # Safe installer with automatic timestamped backups (never runs sudo)
 ```
 
 <details>
-<summary><b>📦 All 23 Active Omarchy Shell Plugins</b></summary>
+<summary><b>📦 All 24 Active Omarchy Shell Plugins</b></summary>
 
 | Category | Plugins |
 | :--- | :--- |
 | **Core Shell & Bar** | `acid.orbital-bar`, `acid.workspaces`, `bibek.menu`, `acid.dock`, `acid.osd`, `acid.system-update`, `acid.tray` |
-| **Clock, Sky & Status** | `acid.clock` *(Shamsi Almanac)*, `acid.elsewhen` *(24-block solar grid)*, `acid.weather` *(floating sky island)*, `acid.dnd` *(Space Bot bedtime card)*, `acid.pixel-monitor` *(fuel cells)* |
+| **Clock, Tasks & Sky** | `acid.todo` *(Dock Cat Helper + Cat Clipboard + Shamsi picker + natural parser + right-click copy + marquee)*, `acid.clock` *(Shamsi Almanac)*, `acid.elsewhen` *(24-block solar grid)*, `acid.weather` *(instant cached sky island)*, `acid.dnd` *(Space Bot bedtime card)*, `acid.pixel-monitor` *(fuel cells)* |
 | **Media & Controls** | `acid.pixel-music` *(`ShellIpc` knob)*, `acid.audio` *(Slim Studio Strip + Spotify mute)*, `acid.network` *(Address Ledger)*, `acid.monitor` *(calibration bars)*, `acid.keyboard-layout` |
-| **Lock, Alerts & Extras** | `acid.lock` *(Orbital Vault + Space-Bot Guard)*, `acid.notifications` *(380px aligned stack: GameMode Starfighter Warp, GSR VHS Tape Deck, Cat Courier → Folder & live icon sync)*, `io.github.acid-hastam.vpn-spaces` *(Passport Booth cat)*, `local.atk-a9`, `oma.nearby` *(Beam Transfer Bay)*, `com.codazzel.input-osd` |
+| **Lock, Alerts & Extras** | `acid.lock` *(Orbital Vault + Space-Bot Guard)*, `acid.notifications` *(380px aligned stack: GameMode Starfighter Warp, GSR VHS Tape Deck, Cat Pager Hop, buttonless Cat Courier → Folder & live icon sync)*, `io.github.acid-hastam.vpn-spaces` *(Passport Booth cat)*, `local.atk-a9`, `oma.nearby` *(Beam Transfer Bay)*, `com.codazzel.input-osd` |
 
 </details>
 
@@ -329,7 +355,7 @@ orbital-drift/
 | **mpv** | `apps/mpv/` | `Terminess` OSD progress bar + `Vazirmatn NL` subtitles |
 | **cliamp** | `apps/cliamp/themes/orbital-drift.toml` | Matching deep-space terminal music player |
 | **lf v3** | `apps/lf/` | Night Voyage colors, 2×2 quadrant image/video previews in Alacritty & ModTime bottom ruler |
-| **GTK3 / GTK4** | `apps/gtk/` | Sharp `0px` containers, headers & gold action buttons |
+| **GTK3 / GTK4** | `apps/gtk/` | Sharp `0px` containers, `settings.ini`, `Terminess`/`Vazirmatn` font pairing & gold action buttons |
 | **Chromium** | `apps/chromium/color.json` | Managed `#0f1226` color policy |
 | **Alacritty & Starship** | `apps/alacritty/alacritty.toml`, `shell/starship.toml` | `Terminess Nerd Font 12pt Bold` + bright bold colors + `T4 · Block Keycap` prompt |
 | **Omarchy Branding** | `apps/branding/` | Pixel Saturn `about.txt` & `screensaver.txt` |
@@ -344,7 +370,7 @@ orbital-drift/
 git clone https://github.com/Acid-hastam/orbital-drift.git
 cd orbital-drift
 
-# Full suite: theme + icons + cursor + 23 plugins + tools + app themes
+# Full suite: theme + 4×49 icons + cursor + 24 plugins + tools + app themes
 # (Automatically backs up overwritten files to ~/.orbital-drift-backup-<timestamp>/)
 ./install.sh
 

@@ -23,8 +23,10 @@ Panel {
   // slot up the same way.
   property var hostWidget: null
   readonly property var barIdentity: hostWidget || root
-  readonly property string barFontFamily: (root.bar && root.barFontFamily) ? root.barFontFamily : Style.font.family
-  readonly property color barForeground: (root.bar && root.barForeground) ? root.barForeground : Commons.Color.foreground
+  readonly property string barFontFamily: (root.bar && root.bar.fontFamily) ? root.bar.fontFamily : Style.font.family
+  readonly property color barForeground: (root.bar && root.bar.foreground) ? root.bar.foreground : Commons.Color.foreground
+  readonly property string cachePath: Quickshell.env("HOME") + "/.local/state/omarchy/acid-weather-cache.json"
+  property bool locationLoaded: false
 
   // Open-Meteo's API answers curl's default User-Agent with 403 Forbidden,
   // which leaves the forecast fetch failing and the bar widget hidden.
@@ -99,11 +101,68 @@ Panel {
 
   property FileView locationFile: FileView {
     path: Quickshell.env("HOME") + "/.local/state/omarchy/settings/weather.json"
+    preload: true
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
-    onLoaded: root.configuredLocationState = Model.parseLocationFile(text())
-    onLoadFailed: root.configuredLocationState = Model.parseLocationFile("")
+    onLoaded: {
+      var prevQuery = root.locationQuery
+      root.configuredLocationState = Model.parseLocationFile(text())
+      var firstLoad = !root.locationLoaded
+      root.locationLoaded = true
+      if (firstLoad) {
+        if (root.autoLocation) root.detectLocation()
+        else if (root.locationQuery === prevQuery) Qt.callLater(root.refresh)
+      }
+    }
+    onLoadFailed: {
+      root.configuredLocationState = Model.parseLocationFile("")
+      var firstLoad = !root.locationLoaded
+      root.locationLoaded = true
+      if (firstLoad) {
+        root.detectLocation()
+        Qt.callLater(root.refresh)
+      }
+    }
+  }
+
+  function loadCache(raw) {
+    try {
+      var c = JSON.parse(String(raw || ""))
+      if (!c || typeof c !== "object") return
+      // Avoid flashing a different city's weather after switching locations.
+      var cq = String(c.locationQuery || "")
+      if (root.locationQuery && cq && cq !== root.locationQuery) return
+      if (c.dailyForecastReport && !root.dailyForecastReport)
+        root.dailyForecastReport = c.dailyForecastReport
+      if (c.report && !root.report) {
+        root.report = c.report
+        root.reportQuery = String(c.reportQuery || cq)
+      }
+      if (c.label && root.label === "")
+        root.label = String(c.label)
+    } catch (e) {}
+  }
+
+  function saveCache() {
+    if (!root.label && !root.dailyForecastReport && !root.report) return
+    var payload = JSON.stringify({
+      locationQuery: root.locationQuery,
+      reportQuery: root.reportQuery,
+      label: root.label,
+      dailyForecastReport: root.dailyForecastReport,
+      report: root.report,
+      savedAt: Date.now()
+    })
+    Util.execArgv(["sh", "-c", 'mkdir -p "$(dirname "$1")" && printf "%s" "$2" > "$1"', "sh", root.cachePath, payload])
+  }
+
+  FileView {
+    id: weatherCacheFile
+    path: root.cachePath
+    preload: true
+    printErrors: false
+    onLoaded: root.loadCache(text())
   }
 
   // The first read can race shell startup (observed sporadically), leaving a
@@ -408,6 +467,7 @@ Panel {
           // wttr reported.
           if (!root.hasCoordinates)
             root.refreshDailyForecast(parsed)
+          root.saveCache()
         } catch (e) {
           // Keep last-good report visible, but try again shortly.
           root.scheduleForecastRetry()
@@ -463,6 +523,7 @@ Panel {
           root.dailyForecastRetries = 0
           if (Model.weatherResponseCompletesSave(root.hasConfiguredCoordinates, "open-meteo"))
             root.finishSavingLocation()
+          root.saveCache()
         } catch (e) {
           // Keep last-good daily forecast visible, but try again shortly.
           root.scheduleDailyForecastRetry()
@@ -535,15 +596,20 @@ Panel {
   // scheduled refresh. Restarting the timer fetches at once (triggeredOnStart)
   // and counts the next scheduled refresh from there.
   readonly property bool online: Networking.connectivity === NetworkConnectivity.Full
-  onOnlineChanged: if (online) refreshTimer.restart()
+  onOnlineChanged: if (online && root.locationLoaded) {
+    if (root.autoLocation) root.detectLocation()
+    root.refresh()
+    refreshTimer.restart()
+  }
 
   Timer {
     id: refreshTimer
     interval: root.refreshMinutes * 60 * 1000
     running: true
     repeat: true
-    triggeredOnStart: true
+    triggeredOnStart: false
     onTriggered: {
+      if (!root.locationLoaded) { locationFile.reload(); return }
       if (root.autoLocation) root.detectLocation()
       root.refresh()
     }

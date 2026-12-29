@@ -44,6 +44,7 @@ paned > separator {
 
 headerbar {
   background-color: #0a0c1a;
+  background-image: none;
   color: #dfe6fa;
   border-bottom: 2px solid #28305c;
   box-shadow: none;
@@ -57,7 +58,17 @@ popover,
 menu,
 menuitem,
 treeview,
-notebook tab {
+notebook,
+notebook tab,
+tooltip,
+progressbar trough,
+progressbar progress,
+scale trough,
+scale highlight,
+switch,
+switch slider,
+check,
+radio {
   border-radius: 0px;
 }
 
@@ -74,6 +85,13 @@ button:hover {
   border-color: #5ce1e6;
 }
 
+button:checked,
+button:active {
+  background-color: #28305c;
+  color: #ffd580;
+  border-color: #f0be67;
+}
+
 button.suggested-action {
   background-color: #f0be67;
   color: #060812;
@@ -86,10 +104,17 @@ button.destructive-action {
   border-color: #f2858e;
 }
 
+treeview header button {
+  background-color: #141933;
+  color: #ffd580;
+  border: 1px solid #28305c;
+}
+
 entry {
   background-color: #060812;
   color: #dfe6fa;
   border: 1px solid #28305c;
+  box-shadow: none;
 }
 
 entry:focus {
@@ -97,15 +122,69 @@ entry:focus {
 }
 
 menu,
-popover {
+popover,
+tooltip {
   background-color: #0a0c1a;
   color: #dfe6fa;
   border: 1px solid #f0be67;
+  box-shadow: none;
 }
 
 menuitem:hover {
   background-color: #1a1f3d;
   color: #f0be67;
+}
+
+notebook > header {
+  background-color: #0a0c1a;
+  border-color: #28305c;
+}
+
+notebook tab:checked {
+  background-color: #141933;
+  color: #f0be67;
+  border-bottom: 2px solid #f0be67;
+}
+
+progressbar trough,
+scale trough {
+  background-color: #060812;
+  border: 1px solid #28305c;
+}
+
+progressbar progress,
+scale highlight {
+  background-color: #5ce1e6;
+  background-image: none;
+  border: none;
+}
+
+switch {
+  background-color: #060812;
+  border: 1px solid #28305c;
+}
+
+switch:checked {
+  background-color: #f0be67;
+  border-color: #ffd580;
+}
+
+switch slider {
+  background-color: #dfe6fa;
+  border: 1px solid #060812;
+}
+
+check,
+radio {
+  background-color: #060812;
+  border: 1px solid #6f7ba8;
+}
+
+check:checked,
+radio:checked {
+  background-color: #f0be67;
+  color: #060812;
+  border-color: #ffd580;
 }
 
 row:selected,
@@ -125,6 +204,7 @@ row:hover {
 scrollbar slider {
   border-radius: 0px;
   background-color: #28305c;
+  border: none;
 }
 
 scrollbar slider:hover {
@@ -134,6 +214,7 @@ scrollbar slider:hover {
 headerbar .title,
 button,
 notebook tab label,
-menu {
+menu,
+tooltip {
   font-family: "Terminess Nerd Font", "Vazirmatn NL", monospace;
 }

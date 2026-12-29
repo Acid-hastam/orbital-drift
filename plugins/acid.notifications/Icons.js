@@ -90,7 +90,13 @@ var PIXEL_ALIASES = {
   "vim": ["nvim"],
   "google-chrome": ["chromium"],
   "chrome": ["chromium"],
-  "librewolf": ["firefox"]
+  "librewolf": ["firefox"],
+  "acid.todo": ["acid-todo-reminder", "acid-todo"],
+  "acid-todo": ["acid-todo", "acid-todo-reminder"],
+  "acid-todo-reminder": ["acid-todo-reminder", "acid-todo"],
+  "todo": ["acid-todo"],
+  "reminder": ["acid-todo-reminder", "acid-todo"],
+  "reminders": ["acid-todo-reminder", "acid-todo"]
 }
 
 function expandAliases(names) {

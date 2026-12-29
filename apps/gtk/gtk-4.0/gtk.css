@@ -62,12 +62,20 @@ headerbar,
 button,
 entry,
 popover contents,
+tooltip,
+toast,
 .card,
 .boxed-list,
 .boxed-list > row,
 scrollbar slider,
 switch,
 switch slider,
+check,
+radio,
+progressbar trough,
+progressbar progress,
+scale trough,
+scale highlight,
 tabbar tab,
 modelbutton {
   border-radius: 0px;
@@ -78,18 +86,99 @@ headerbar {
   box-shadow: none;
 }
 
-popover contents {
+button {
+  background-color: #141933;
+  color: #dfe6fa;
+  border: 1px solid #28305c;
+  box-shadow: none;
+}
+
+button:hover {
+  background-color: #1a1f3d;
+  border-color: #5ce1e6;
+}
+
+button.suggested-action {
+  background-color: #f0be67;
+  color: #060812;
+  border-color: #ffd580;
+}
+
+button.destructive-action {
+  background-color: #e06c75;
+  color: #060812;
+  border-color: #f2858e;
+}
+
+popover contents,
+tooltip,
+toast {
+  background-color: #0a0c1a;
+  color: #dfe6fa;
   border: 1px solid #f0be67;
+  box-shadow: none;
+}
+
+entry {
+  background-color: #060812;
+  color: #dfe6fa;
+  border: 1px solid #28305c;
 }
 
 entry:focus-within {
   outline: 1px solid #5ce1e6;
 }
 
+progressbar trough,
+scale trough {
+  background-color: #060812;
+  border: 1px solid #28305c;
+}
+
+progressbar progress,
+scale highlight {
+  background-color: #5ce1e6;
+}
+
+switch {
+  background-color: #060812;
+  border: 1px solid #28305c;
+}
+
+switch:checked {
+  background-color: #f0be67;
+  border-color: #ffd580;
+}
+
+check,
+radio {
+  background-color: #060812;
+  border: 1px solid #6f7ba8;
+}
+
+check:checked,
+radio:checked {
+  background-color: #f0be67;
+  color: #060812;
+  border-color: #ffd580;
+}
+
+row:selected,
+selection {
+  background-color: #28305c;
+  color: #f0be67;
+}
+
+tabbar tab:selected {
+  color: #f0be67;
+  border-bottom: 2px solid #f0be67;
+}
+
 button,
 headerbar .title,
 tabbar tab,
-popover modelbutton {
+popover modelbutton,
+tooltip {
   font-family: "Terminess Nerd Font", "Vazirmatn NL", monospace;
 }
 

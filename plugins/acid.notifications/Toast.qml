@@ -84,6 +84,25 @@ Item {
     var s = String(row.summary || "").toLowerCase()
     return a === "omasnap" || a === "screenshot" || s.indexOf("screenshot ") === 0
   }
+  readonly property bool isTodoToast: {
+    return String(row.app || "").toLowerCase() === "acid.todo"
+  }
+  readonly property var todoParsed: {
+    var raw = String(row.body || "").trim()
+    var m = raw.match(/^(.*?)\s{2,}\(([^()]+)\)\s*$/)
+    if (m) return { task: String(m[1] || "").trim(), when: String(m[2] || "").trim() }
+    var m2 = raw.match(/^(.*?)\s+\(([^()]+)\)\s*$/)
+    if (m2) return { task: String(m2[1] || "").trim(), when: String(m2[2] || "").trim() }
+    return { task: raw, when: "" }
+  }
+  readonly property string todoTaskText: todoParsed.task
+  readonly property string todoTimeChip: todoParsed.when
+  readonly property bool todoHasPersian: /[\u0600-\u06FF]/.test(todoTaskText)
+  readonly property string todoTitleText: {
+    var s = String(row.summary || "").trim()
+    s = s.replace(/^󰥔\s*/, "").replace(/^◷\s*/, "").trim()
+    return s || "Alo! Yaaadet nareee!"
+  }
   readonly property bool screenshotCopied: String(row.summary || "").toLowerCase().indexOf("copied") >= 0
   readonly property string ageText: ago()
   readonly property bool redacted: Store.redacted(row)
@@ -126,7 +145,9 @@ Item {
   readonly property var execActions: Security.parseExecActions(row.execActions) || []
 
   // Every button, in Delivery.deeds' order, with the code labels translated.
+  // Screenshots open directly when clicking the notification card itself (no Open/Edit bar).
   readonly property var allDeeds: {
+    if (isScreenshotToast || isTodoToast) return []
     var out = Delivery.deeds(row, actions)
     for (var i = 0; i < out.length; i++)
       if (out[i].kind === "code")
@@ -190,7 +211,7 @@ Item {
   // [minWidth, maxWidth]); body and button cards keep the standard column.
   // At rest, single-line toasts omit the right-side stamp/close slot so left
   // and right padding stay even, expanding smoothly on hover for the close mark.
-  readonly property bool dynamicWidth: !isScreenshotToast && !hasBody && allDeeds.length === 0
+  readonly property bool dynamicWidth: !isScreenshotToast && !isTodoToast && !hasBody && allDeeds.length === 0
   readonly property bool rightSideReserved: !dynamicWidth || hovered || ageText.length > 0
   readonly property real naturalWidth: Math.ceil(
     plate.contentLeftInset + plate.contentRightInset
@@ -233,7 +254,9 @@ Item {
   readonly property real catGap: Style.space(5)
   readonly property real fixedHeight: isScreenshotToast
       ? (plate.borderTop + plate.borderBottom + Style.space(7) * 2 + catStageHeight + catGap + catMetaHeight)
-      : (plate.borderTop + plate.borderBottom + contentPaddingY * 2 + Math.max(thumb.height, textOffset + textBlock))
+      : (isTodoToast
+          ? 78
+          : (plate.borderTop + plate.borderBottom + contentPaddingY * 2 + Math.max(thumb.height, textOffset + textBlock)))
 
   // The height this card's *state* implies, a step function the deck lays out
   // from. Feeding a mid-animation height back into the layout stalls the stack.
@@ -257,7 +280,7 @@ Item {
   // Alert Cartridge plate: crisp 0px border colored by urgency, left accent strip, and hard shadow inside slot bounds.
   readonly property color cartridgeBorderColor: card.critical
     ? "#e06c75"
-    : (card.isScreenshotToast ? "#5ce1e6" : (card.row.urgency === 0 ? "#5ce1e6" : Commons.Color.accent))
+    : (card.isTodoToast ? "#f0be67" : (card.isScreenshotToast ? "#5ce1e6" : (card.row.urgency === 0 ? "#5ce1e6" : Commons.Color.accent)))
   readonly property real totalDuration: Math.max(1, card.effectiveDuration || 1)
   readonly property real remainingFraction: card.effectiveDuration > 0
     ? Math.max(0, Math.min(1, card.remaining / totalDuration))
@@ -279,7 +302,7 @@ Item {
     width: 3
     height: Math.max(0, body.height - plate.borderTop - plate.borderBottom)
     radius: 0
-    color: card.isScreenshotToast ? "#f0be67" : card.cartridgeBorderColor
+    color: card.isTodoToast ? "#5ce1e6" : (card.isScreenshotToast ? "#f0be67" : card.cartridgeBorderColor)
     opacity: card.contentOpacity
   }
 
@@ -419,11 +442,384 @@ Item {
     }
   }
 
+  // ---- A · Cat Pager Hop animation state (acid.todo reminders) ----
+  QtObject {
+    id: pagerAnim
+    property int phase: 0
+    property real catHopY: 0
+    property real pagerShakeX: 0
+    property bool wave1: false
+    property bool wave2: false
+    property bool blinking: false
+    property color screenColor: "#5ce1e6"
+    property bool alertOn: true
+
+    function step() {
+      if (Style.reduceMotion) {
+        catHopY = 0
+        pagerShakeX = 0
+        wave1 = true
+        wave2 = false
+        blinking = false
+        screenColor = "#5ce1e6"
+        alertOn = true
+        return
+      }
+      phase = (phase + 1) % 6
+      if (phase === 0) {
+        // 1. Idle
+        catHopY = 0; pagerShakeX = 0; wave1 = false; wave2 = false; screenColor = "#5ce1e6"; alertOn = true
+      } else if (phase === 1) {
+        // 2. Hop!
+        catHopY = 6; pagerShakeX = 2; wave1 = true; wave2 = false; screenColor = "#ffd580"; alertOn = true
+      } else if (phase === 2) {
+        // 3. Buzz!
+        catHopY = 2; pagerShakeX = -2; wave1 = true; wave2 = true; screenColor = "#e06c75"; alertOn = true
+      } else if (phase === 3) {
+        // 3b. Buzz right
+        catHopY = 4; pagerShakeX = 2; wave1 = true; wave2 = true; screenColor = "#ffd580"; alertOn = false
+      } else if (phase === 4) {
+        // 4. Land (squash)
+        catHopY = -2; pagerShakeX = 0; wave1 = false; wave2 = true; screenColor = "#6fd6a7"; alertOn = true
+      } else {
+        // Rest beat
+        catHopY = 0; pagerShakeX = 0; wave1 = false; wave2 = false; screenColor = "#5ce1e6"; alertOn = true
+      }
+      blinking = (phase === 5)
+    }
+  }
+
+  Timer {
+    interval: 200
+    repeat: true
+    running: card.isTodoToast && !Style.reduceMotion
+    onTriggered: pagerAnim.step()
+  }
+
   Item {
     id: body
     width: parent.width
     height: card.drawnHeight
     clip: true
+
+    // ---- A · Cat Pager Hop layout (acid.todo reminder notification) ----
+    Row {
+      id: todoPagerLayout
+      visible: card.isTodoToast
+      opacity: card.contentOpacity
+      anchors {
+        left: parent.left
+        right: parent.right
+        verticalCenter: parent.verticalCenter
+        leftMargin: plate.contentLeftInset + Style.space(11)
+        rightMargin: plate.contentRightInset + Style.space(11)
+      }
+      spacing: Style.space(11)
+
+      // 58x54 deep-space pixel stage
+      Rectangle {
+        id: pagerStage
+        width: 58
+        height: 54
+        radius: 0
+        color: "#060812"
+        border.width: 2
+        border.color: "#28305c"
+        anchors.verticalCenter: parent.verticalCenter
+        clip: true
+
+        // Tiny stars
+        Rectangle { x: 8;  y: 7;  width: 2; height: 2; color: "#6f7ba8" }
+        Rectangle { x: 28; y: 5;  width: 2; height: 2; color: "#5ce1e6"; opacity: pagerAnim.wave1 ? 1 : 0.45 }
+        Rectangle { x: 46; y: 8;  width: 2; height: 2; color: "#ffd580"; opacity: pagerAnim.wave2 ? 1 : 0.35 }
+
+        // Ground line
+        Rectangle { x: 4; y: 45; width: 50; height: 2; color: "#28305c" }
+
+        // Cat ground shadow
+        Rectangle {
+          x: 10
+          y: 43
+          width: pagerAnim.catHopY > 2 ? 14 : 18
+          height: 2
+          color: "#1a1f3d"
+          Behavior on width { NumberAnimation { duration: Style.duration(120) } }
+        }
+
+        // Golden Dock Cat (pixel sprite, 2x scale)
+        Item {
+          id: pagerCat
+          x: 8
+          y: Math.round(20 - pagerAnim.catHopY)
+          width: 20
+          height: 22
+          Behavior on y {
+            enabled: !Style.reduceMotion
+            NumberAnimation { duration: Style.duration(140); easing.type: Easing.OutCubic }
+          }
+
+          // Tail
+          Rectangle { x: -4; y: 10 + (pagerAnim.catHopY > 1 ? -2 : 0); width: 4; height: 4; color: "#f0be67" }
+          Rectangle { x: -6; y: 6 + (pagerAnim.catHopY > 1 ? -2 : 0);  width: 2; height: 4; color: "#ffe4a3" }
+
+          // Ears
+          Rectangle { x: 2;  y: 0; width: 4; height: 4; color: "#f0be67" }
+          Rectangle { x: 2;  y: 0; width: 4; height: 1; color: "#ffe4a3" }
+          Rectangle { x: 14; y: 0; width: 4; height: 4; color: "#f0be67" }
+          Rectangle { x: 14; y: 0; width: 4; height: 1; color: "#ffe4a3" }
+
+          // Head/body
+          Rectangle { x: 2; y: 4; width: 16; height: 14; color: "#f0be67" }
+          Rectangle { x: 2; y: 4; width: 16; height: 2;  color: "#ffe4a3" }
+
+          // Dark visor + blinking cyan eyes
+          Rectangle { x: 4;  y: 8; width: 12; height: 6; color: "#060812" }
+          Rectangle { x: 6;  y: pagerAnim.blinking ? 11 : 9; width: 2; height: pagerAnim.blinking ? 1 : 4; color: "#5ce1e6" }
+          Rectangle { x: 12; y: pagerAnim.blinking ? 11 : 9; width: 2; height: pagerAnim.blinking ? 1 : 4; color: "#5ce1e6" }
+
+          // Tiny pink mouth/nose
+          Rectangle { x: 9; y: 15; width: 2; height: 2; color: "#e06c75" }
+
+          // Feet
+          Rectangle { x: 4;  y: 18; width: 4; height: 4; color: "#ffd580" }
+          Rectangle { x: 12; y: 18; width: 4; height: 4; color: "#ffd580" }
+        }
+
+        // Buzzing Pixel Pager
+        Item {
+          id: pixelPager
+          x: Math.round(33 + pagerAnim.pagerShakeX)
+          y: 26
+          width: 12
+          height: 16
+          Behavior on x {
+            enabled: !Style.reduceMotion
+            NumberAnimation { duration: Style.duration(80); easing.type: Easing.Linear }
+          }
+
+          // Alert beacon above pager
+          Rectangle { visible: pagerAnim.alertOn; x: 5; y: -6; width: 2; height: 4; color: "#e06c75" }
+          Rectangle { visible: pagerAnim.wave2;   x: 1; y: -9; width: 2; height: 2; color: "#ffd580" }
+
+          // Pager casing
+          Rectangle { x: 0; y: 0; width: 12; height: 16; color: "#28305c" }
+          Rectangle { x: 0; y: 0; width: 12; height: 2;  color: "#6f7ba8" }
+          // Glowing screen
+          Rectangle {
+            x: 2; y: 3; width: 8; height: 5
+            color: pagerAnim.screenColor
+            Behavior on color { ColorAnimation { duration: Style.duration(90) } }
+          }
+          // Buttons
+          Rectangle { x: 2; y: 10; width: 3; height: 3; color: "#f0be67" }
+          Rectangle { x: 7; y: 10; width: 3; height: 3; color: "#6fd6a7" }
+        }
+
+        // Animated cyan sound waves
+        Rectangle {
+          visible: pagerAnim.wave1
+          x: 47; y: 18; width: 2; height: 10; color: "#5ce1e6"
+        }
+        Rectangle {
+          visible: pagerAnim.wave2
+          x: 51; y: 14; width: 2; height: 18; color: "#5ce1e6"; opacity: 0.72
+        }
+      }
+
+      // Right content column
+      Column {
+        width: parent.width - pagerStage.width - parent.spacing
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 4
+
+        // Title + cyan time chip + hover close button
+        Item {
+          width: parent.width
+          height: 18
+
+          Row {
+            anchors.left: parent.left
+            anchors.right: todoTimeBadge.visible ? todoTimeBadge.left : (card.hovered ? todoClose.left : parent.right)
+            anchors.rightMargin: 6
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 5
+
+            Text {
+              textFormat: Text.PlainText
+              anchors.verticalCenter: parent.verticalCenter
+              text: "󰥔"
+              color: "#5ce1e6"
+              font.family: Style.font.family
+              font.pixelSize: 13
+              font.bold: true
+            }
+
+            Text {
+              textFormat: Text.PlainText
+              anchors.verticalCenter: parent.verticalCenter
+              width: Math.max(1, parent.width - 19)
+              elide: Text.ElideRight
+              text: card.todoTitleText
+              color: "#eef3ff"
+              font.family: Style.font.family
+              font.pixelSize: 13
+              font.bold: true
+            }
+          }
+
+          Rectangle {
+            id: todoTimeBadge
+            visible: card.todoTimeChip.length > 0
+            anchors.right: card.hovered ? todoClose.left : parent.right
+            anchors.rightMargin: card.hovered ? 6 : 0
+            anchors.verticalCenter: parent.verticalCenter
+            width: todoTimeTxt.implicitWidth + 10
+            height: 16
+            radius: 0
+            color: "#060812"
+            border.width: 1
+            border.color: "#5ce1e6"
+
+            Text {
+              id: todoTimeTxt
+              textFormat: Text.PlainText
+              anchors.centerIn: parent
+              text: card.todoTimeChip
+              color: "#5ce1e6"
+              font.family: Style.font.family
+              font.pixelSize: 10
+              font.bold: true
+            }
+          }
+
+          Item {
+            id: todoClose
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            width: 14; height: 14
+            visible: card.hovered
+            enabled: card.hovered
+            readonly property bool hot: card.pointerOver(todoClose)
+
+            Text {
+              anchors.centerIn: parent
+              textFormat: Text.PlainText
+              text: "✕"
+              color: todoClose.hot ? "#e06c75" : "#91a0c9"
+              font.family: Style.font.family
+              font.pixelSize: 11
+              font.bold: true
+            }
+            MouseArea {
+              anchors.fill: parent
+              anchors.margins: -3
+              cursorShape: Qt.PointingHandCursor
+              onClicked: card.dismissed()
+            }
+          }
+        }
+
+        // Task body (supports Persian RTL & English seamlessly)
+        Text {
+          width: parent.width
+          textFormat: Text.PlainText
+          text: card.todoTaskText
+          color: "#dfe6fa"
+          elide: Text.ElideRight
+          maximumLineCount: 1
+          horizontalAlignment: card.todoHasPersian ? Text.AlignRight : Text.AlignLeft
+          font.family: card.todoHasPersian ? "Vazirmatn NL" : Style.font.family
+          font.pixelSize: card.todoHasPersian ? 12 : 12
+          font.bold: !card.todoHasPersian
+          font.weight: card.todoHasPersian ? Font.DemiBold : Font.Bold
+        }
+
+        // Action pills: real working DONE & +10M snooze
+        Row {
+          spacing: 6
+
+          Rectangle {
+            id: todoDoneBtn
+            width: todoDoneTxt.implicitWidth + 10
+            height: 16
+            radius: 0
+            color: card.pointerOver(todoDoneBtn) ? "#19382e" : "#141933"
+            border.width: 1
+            border.color: "#6fd6a7"
+
+            Text {
+              id: todoDoneTxt
+              anchors.centerIn: parent
+              textFormat: Text.PlainText
+              text: "✓ DONE"
+              color: "#6fd6a7"
+              font.family: Style.font.family
+              font.pixelSize: 9
+              font.bold: true
+            }
+            MouseArea {
+              anchors.fill: parent
+              anchors.margins: -2
+              cursorShape: Qt.PointingHandCursor
+              onClicked: {
+                Util.execArgv(["omarchy-shell", "acid.todo", "doneByText", card.todoTaskText])
+                card.dismissed()
+              }
+            }
+          }
+
+          Rectangle {
+            id: todoSnoozeBtn
+            width: todoSnoozeTxt.implicitWidth + 10
+            height: 16
+            radius: 0
+            color: card.pointerOver(todoSnoozeBtn) ? "#332917" : "#141933"
+            border.width: 1
+            border.color: "#f0be67"
+
+            Text {
+              id: todoSnoozeTxt
+              anchors.centerIn: parent
+              textFormat: Text.PlainText
+              text: "+10M"
+              color: "#ffd580"
+              font.family: Style.font.family
+              font.pixelSize: 9
+              font.bold: true
+            }
+            MouseArea {
+              anchors.fill: parent
+              anchors.margins: -2
+              cursorShape: Qt.PointingHandCursor
+              onClicked: {
+                Util.execArgv(["omarchy-shell", "acid.todo", "snoozeByText", card.todoTaskText, "10"])
+                card.dismissed()
+              }
+            }
+          }
+
+          Rectangle {
+            width: todoSrcTxt.implicitWidth + 10
+            height: 16
+            radius: 0
+            color: "#060812"
+            border.width: 1
+            border.color: "#28305c"
+
+            Text {
+              id: todoSrcTxt
+              anchors.centerIn: parent
+              textFormat: Text.PlainText
+              text: "ACID.TODO"
+              color: "#91a0c9"
+              font.family: Style.font.family
+              font.pixelSize: 9
+              font.bold: true
+            }
+          }
+        }
+      }
+    }
 
     // ---- A · Cat Courier -> Folder layout (compact screenshot notification) ----
     Column {
@@ -688,8 +1084,8 @@ Item {
             textFormat: Text.PlainText
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            text: "~/Pictures"
-            color: "#ffd580"
+            text: card.hovered ? "OPEN ↗" : "~/Pictures"
+            color: card.hovered ? "#5ce1e6" : "#ffd580"
             font.family: Style.font.family
             font.pixelSize: Math.max(11, Style.font.caption)
             font.bold: true
@@ -700,7 +1096,7 @@ Item {
 
     Row {
       id: layout
-      visible: !card.isScreenshotToast
+      visible: !card.isScreenshotToast && !card.isTodoToast
       // Top-anchored: centred content would slide up as the card grows.
       // Always measure at targetWidth so cards collapsed behind a wider or
       // narrower front card keep a stable wrapped height across deck motion.
@@ -1045,7 +1441,7 @@ Item {
                 leftMargin: plate.borderLeft; rightMargin: plate.borderRight
                 bottomMargin: plate.borderBottom }
 
-      readonly property bool shown: card.allDeeds.length > 0 && card.showActions
+      readonly property bool shown: !card.isTodoToast && !card.isScreenshotToast && card.allDeeds.length > 0 && card.showActions
       readonly property int columns: Math.max(1, Math.min(3, card.allDeeds.length))
       readonly property int rows: Math.ceil(card.allDeeds.length / columns)
       readonly property real rule: 1

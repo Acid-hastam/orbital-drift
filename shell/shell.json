@@ -39,6 +39,9 @@
           "id": "acid.weather"
         },
         {
+          "id": "acid.todo"
+        },
+        {
           "id": "acid.system-update"
         }
       ],

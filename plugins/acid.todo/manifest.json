@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "acid.todo",
+  "name": "Orbital To-Do (Dock Cat)",
+  "version": "1.0.0",
+  "author": "acid",
+  "description": "Compact numbered Orbital Drift to-do list with the golden Dock Cat perched on top. Check items to trigger a hop animation and auto-remove them.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "To-Do List",
+    "description": "Numbered checklist with Dock Cat helper right beside Weather",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd"
+  }
+}
