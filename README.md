@@ -33,15 +33,15 @@
 ## 🌌 Showcase
 
 <p align="center">
-  <a href="assets/showcase.mp4" title="Click to watch full 1080p60 showcase video with music">
+  <a href="assets/showcase.mp4" title="Click to watch full 1080p60 trailer with beat-synced pixel SFX">
     <img src="assets/showcase-preview.webp" alt="Orbital Drift True-Color Animated Preview" width="96%"/>
   </a><br/>
-  <sub><b>True-Color Animated Preview (24-bit WebP)</b> — Crisp 7-slide montage including <code>acid.todo</code>, animated toasts &amp; 4 icon packs · click for full <code>1080p60</code> trailer</sub>
+  <sub><b>True-Color Animated Preview (24-bit WebP)</b> — Click the preview or badge below for the full <code>1080p60</code> trailer with <b>beat-synced cosmic music &amp; pixel SFX</b> (audio-reactive EQ · 10 retro transitions · all 24 plugins &amp; apps)</sub>
 </p>
 
 <p align="center">
   <a href="assets/showcase.mp4">
-    <img src="https://img.shields.io/badge/▶_WATCH_FULL_SHOWCASE-1080P60_·_43S_·_W/_MUSIC-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Full Showcase Video"/>
+    <img src="https://img.shields.io/badge/▶_WATCH_FULL_TRAILER-1080P60_·_43S_·_BEAT--SYNCED_SFX-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Full Showcase Trailer"/>
   </a>
 </p>
 
