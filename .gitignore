@@ -17,6 +17,8 @@ backend/target/
 *.log
 *.log.[0-9]*
 *.lock
+!plugins/acid.lock/
+!plugins/acid.lock/**
 *.sock
 
 # Secrets / credentials (never commit)
