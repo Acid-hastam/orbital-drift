@@ -33,15 +33,15 @@
 ## 🌌 Showcase
 
 <p align="center">
-  <a href="assets/showcase.mp4" title="Click to watch full 1080p60 trailer with beat-synced pixel SFX">
-    <img src="assets/showcase-preview.webp" alt="Orbital Drift True-Color Animated Preview" width="96%"/>
+  <a href="https://youtu.be/dPCehaNR8N4" title="Watch the full 1080p60 Orbital Drift showcase on YouTube">
+    <img src="assets/showcase-thumb.png" alt="Orbital Drift — Full 1080p60 Showcase Video on YouTube" width="94%"/>
   </a><br/>
-  <sub><b>True-Color Animated Preview (24-bit WebP)</b> — Click the preview or badge below for the full <code>1080p60 · 60s</code> trailer packed with <b>real live desktop animations</b> (Firefox &amp; Chromium Space Home, Orbital Vault lock screen, Dock Cat, all 5 animated toasts/OSD &amp; rebalanced sidechained SFX)</sub>
+  <sub><b>Full Showcase Video (<code>1080p60 · 01:28</code> on YouTube)</b> — <i>&ldquo;Day 1 of using Linux. I&rsquo;ll just change the wallpaper — 5 minutes max.&rdquo;</i> Live desktop footage of the Dock Cat, all 24 shell widgets, animated cat toasts, VPN Passport Booth, 4 icon packs, Firefox, Alacritty, lf v3 &amp; VHS recordings</sub>
 </p>
 
 <p align="center">
-  <a href="assets/showcase.mp4">
-    <img src="https://img.shields.io/badge/▶_WATCH_FULL_TRAILER-1080P60_·_60S_·_LIVE_DESKTOP_%26_SFX-0f1226?style=for-the-badge&labelColor=060812&color=f0be67" alt="Watch Full Showcase Trailer"/>
+  <a href="https://youtu.be/dPCehaNR8N4">
+    <img src="https://img.shields.io/badge/▶_WATCH_ON_YOUTUBE-1080P60_·_01:28_·_ORBITAL_DRIFT_SHOWCASE-0f1226?style=for-the-badge&labelColor=060812&color=e06c75" alt="Watch Orbital Drift Showcase on YouTube"/>
   </a>
 </p>
 
@@ -323,7 +323,7 @@ orbital-drift/
 ├── shell/                   # shell.json, environment.d cursor conf, Starship T4 prompt, fontconfig, gamemode.ini
 ├── tools/                   # gsr-notify (VHS wrapper), lock-on-boot, Orbital Icon Maker, gamemode-notify, btop-zoom
 ├── apps/                    # Alacritty, Firefox, Spicetify, Vencord, Millennium, TS3 v2 (+200 icons), OBS, mpv, cliamp, lf v3, GTK3/4 (CSS + settings.ini), Chromium
-├── assets/                  # Animated banner.svg, showcase.mp4, true-color showcase-preview.webp & WS5 screenshots
+├── assets/                  # Animated banner.svg, showcase-thumb.png & WS5 screenshots
 └── install.sh               # Safe installer with automatic timestamped backups (never runs sudo)
 ```
 
