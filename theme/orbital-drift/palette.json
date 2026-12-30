@@ -1,0 +1,167 @@
+{
+  "name": "Orbital Drift — Night Voyage",
+  "version": "1.0.0",
+  "mode": "dark",
+  "corners": "0px",
+  "source": "theme/orbital-drift/colors.toml",
+  "tokens": {
+    "void": {
+      "hex": "#060812",
+      "rgb": [6, 8, 18],
+      "role": "Deepest backdrop & hard drop shadow",
+      "colors_toml_key": "darker_background"
+    },
+    "abyss": {
+      "hex": "#0a0c1a",
+      "rgb": [10, 12, 26],
+      "role": "Popovers, headers & base panels",
+      "colors_toml_key": "dark_background"
+    },
+    "deck": {
+      "hex": "#0f1226",
+      "rgb": [15, 18, 38],
+      "role": "Primary window / surface fill",
+      "colors_toml_key": "background"
+    },
+    "keycap": {
+      "hex": "#141933",
+      "rgb": [20, 25, 51],
+      "role": "Cards, keycap tiles & bar chips",
+      "colors_toml_key": null
+    },
+    "elevated": {
+      "hex": "#1a1f3d",
+      "rgb": [26, 31, 61],
+      "role": "Hover states & recessed strips",
+      "colors_toml_key": "lighter_background"
+    },
+    "slate": {
+      "hex": "#28305c",
+      "rgb": [40, 48, 92],
+      "role": "Crisp 0px frame borders & selection",
+      "colors_toml_key": "selection"
+    },
+    "gold": {
+      "hex": "#f0be67",
+      "rgb": [240, 190, 103],
+      "role": "Primary starlight accent",
+      "colors_toml_key": "accent"
+    },
+    "amber": {
+      "hex": "#ffd580",
+      "rgb": [255, 213, 128],
+      "role": "Active highlight & keycap bevel",
+      "colors_toml_key": "bright_yellow"
+    },
+    "cyan": {
+      "hex": "#5ce1e6",
+      "rgb": [92, 225, 230],
+      "role": "Network, telemetry & VPN stripe",
+      "colors_toml_key": "cyan"
+    },
+    "mint": {
+      "hex": "#6fd6a7",
+      "rgb": [111, 214, 167],
+      "role": "Online, success & Telegram seen ticks",
+      "colors_toml_key": "green"
+    },
+    "violet": {
+      "hex": "#b38cd9",
+      "rgb": [179, 140, 217],
+      "role": "Nebula accent, DND & media badges",
+      "colors_toml_key": "magenta"
+    },
+    "coral": {
+      "hex": "#e06c75",
+      "rgb": [224, 108, 117],
+      "role": "Alerts, stop actions & danger",
+      "colors_toml_key": "red"
+    },
+    "fg": {
+      "hex": "#dfe6fa",
+      "rgb": [223, 230, 250],
+      "role": "Primary text",
+      "colors_toml_key": "foreground"
+    },
+    "sub": {
+      "hex": "#91a0c9",
+      "rgb": [145, 160, 201],
+      "role": "Secondary labels",
+      "colors_toml_key": null
+    },
+    "dim": {
+      "hex": "#6f7ba8",
+      "rgb": [111, 123, 168],
+      "role": "Muted metadata",
+      "colors_toml_key": "dark_foreground"
+    }
+  },
+  "extended": {
+    "muted": {
+      "hex": "#485182",
+      "rgb": [72, 81, 130],
+      "role": "Muted UI guides & inactive borders",
+      "colors_toml_key": "muted"
+    },
+    "light_foreground": {
+      "hex": "#e8eeff",
+      "rgb": [232, 238, 255],
+      "role": "High-emphasis terminal foreground",
+      "colors_toml_key": "light_foreground"
+    },
+    "bright_foreground": {
+      "hex": "#f4f7ff",
+      "rgb": [244, 247, 255],
+      "role": "Brightest terminal foreground",
+      "colors_toml_key": "bright_foreground"
+    },
+    "orange": {
+      "hex": "#e08456",
+      "rgb": [224, 132, 86],
+      "role": "ANSI orange & warm icon accents",
+      "colors_toml_key": "orange"
+    },
+    "blue": {
+      "hex": "#6cb4f5",
+      "rgb": [108, 180, 245],
+      "role": "ANSI blue & cool icon accents",
+      "colors_toml_key": "blue"
+    },
+    "brown": {
+      "hex": "#8a5a3c",
+      "rgb": [138, 90, 60],
+      "role": "ANSI brown / warm earth tone",
+      "colors_toml_key": "brown"
+    },
+    "bright_red": {
+      "hex": "#f2858e",
+      "rgb": [242, 133, 142],
+      "role": "ANSI bright red",
+      "colors_toml_key": "bright_red"
+    },
+    "bright_green": {
+      "hex": "#8cf0c2",
+      "rgb": [140, 240, 194],
+      "role": "ANSI bright green",
+      "colors_toml_key": "bright_green"
+    },
+    "bright_cyan": {
+      "hex": "#85f2f7",
+      "rgb": [133, 242, 247],
+      "role": "ANSI bright cyan",
+      "colors_toml_key": "bright_cyan"
+    },
+    "bright_blue": {
+      "hex": "#91cbff",
+      "rgb": [145, 203, 255],
+      "role": "ANSI bright blue",
+      "colors_toml_key": "bright_blue"
+    },
+    "bright_magenta": {
+      "hex": "#cca9f0",
+      "rgb": [204, 169, 240],
+      "role": "ANSI bright magenta",
+      "colors_toml_key": "bright_magenta"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+name: Feature Request / App Port
+description: Suggest a plugin improvement, theme enhancement, or new Night Voyage app port
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Request type
+      options:
+        - Plugin improvement
+        - New app port
+        - Theme / icon / cursor tweak
+        - Docs / tooling
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: Plugin, app, or component name
+      placeholder: e.g., acid.weather, Obsidian, Neovim
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to add or change?
+      placeholder: Describe the feature, app port, or visual polish clearly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context / references
+      description: Optional links, mockups, or upstream docs. Note that new ports follow docs/STYLE_GUIDE.md and theme/orbital-drift/palette.json.

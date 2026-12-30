@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a bug in an Orbital Drift plugin, theme, script, or app config
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please redact any personal IPs, city names, usernames, or private chats before posting screenshots or logs.
+
+  - type: input
+    id: omarchy_version
+    attributes:
+      label: Omarchy / Hyprland version
+      description: Output of `omarchy --version` or `hyprctl version` (first line)
+      placeholder: e.g., Omarchy 4.6.x / Hyprland 0.57.x
+    validations:
+      required: true
+
+  - type: input
+    id: component
+    attributes:
+      label: Affected plugin, tool, or app
+      placeholder: e.g., acid.todo, acid.lock, install.sh, apps/firefox
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Run / click ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+      placeholder: Describe what you expected to happen and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste relevant log snippets or drag-and-drop a privacy-safe screenshot.
+      placeholder: Paste shell logs, error output, or attach screenshots here.

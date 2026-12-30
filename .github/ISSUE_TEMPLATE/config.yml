@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation & Setup (README)
+    url: https://github.com/Acid-hastam/orbital-drift#readme
+    about: Installation steps, plugin inventory, screenshots, and Night Voyage palette.
+  - name: Full Showcase Video (YouTube)
+    url: https://youtu.be/dPCehaNR8N4
+    about: Watch the 1080p60 Orbital Drift showcase recorded live on the desktop.
