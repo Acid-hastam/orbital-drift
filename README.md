@@ -8,6 +8,8 @@
   <img src="https://img.shields.io/badge/CORNERS-0PX_SHARP-0f1226?style=for-the-badge&labelColor=060812&color=b38cd9" alt="0px Sharp"/>
   <img src="https://img.shields.io/badge/PERSIAN_RTL-VAZIRMATN_NL-0f1226?style=for-the-badge&labelColor=060812&color=6fd6a7" alt="Vazirmatn NL"/>
   <img src="https://img.shields.io/badge/LICENSE-MIT-0f1226?style=for-the-badge&labelColor=060812&color=e06c75" alt="MIT"/>
+  <a href="https://github.com/Acid-hastam/orbital-drift/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Acid-hastam/orbital-drift/validate.yml?branch=main&style=for-the-badge&label=VALIDATE&labelColor=060812&color=6fd6a7" alt="Validate Repository"/></a>
+  <a href="https://github.com/Acid-hastam/orbital-drift/stargazers"><img src="https://img.shields.io/github/stars/Acid-hastam/orbital-drift?style=for-the-badge&label=STARS&labelColor=060812&color=f0be67" alt="GitHub Stars"/></a>
 </p>
 
 **✦ A cozy deep-space, retro pixel-art desktop suite for Omarchy & Hyprland ✦**  
@@ -289,6 +291,14 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 
 ## 🎨 Night Voyage Palette
 
+**Design Philosophy**
+- **Sharp `0px` geometry:** Crisp borders, keycap bevels, and hard drop shadows — zero rounded pills or blur clutter.
+- **Balanced deep-space contrast:** Stepped midnight surfaces (`void` → `slate`) keep long sessions comfortable while accents stay unmistakable.
+- **Persian RTL first-class support:** `Vazirmatn NL` pairing across fontconfig, browsers, mpv, and Shamsi/Finglish widgets.
+- **Modular plugin suite:** 24 focused Quickshell plugins, backup-safe install script, and machine-readable tokens for clean app ports.
+
+> Design tokens: [`theme/orbital-drift/palette.json`](theme/orbital-drift/palette.json) · Guidelines & porting: [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md) · Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+
 | Swatch | Token | Hex | Role |
 | :---: | :--- | :--- | :--- |
 | ![#060812](https://img.shields.io/badge/-%20-060812?style=flat-square) | `void` | `#060812` | Deepest backdrop & hard drop shadow |
@@ -400,6 +410,7 @@ omarchy restart shell
 
 - Original **Orbital Drift** palette, custom plugins (`acid.*`), configs, `Orbital-Pixel-Cursor`, `Orbital Icon Maker`, and [`icons/rebuild_app_icons_keycap.py`](icons/rebuild_app_icons_keycap.py): **MIT License** — see [`LICENSE`](LICENSE).
 - Third-party plugin, `omarchy.lock` clone, and wallpaper notices: see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- Contributions, bug reports & new app ports: see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md).
 - Built on top of and extending awesome upstream Omarchy plugins (`.git` stripped for clean bundling):
   - [`BibekBhusal0/omarchy-better-menu`](https://github.com/BibekBhusal0/omarchy-better-menu) (`bibek.menu`)
   - [`jfg96/omarchy-nearby`](https://github.com/jfg96/omarchy-nearby) (`oma.nearby`)
@@ -410,8 +421,6 @@ omarchy restart shell
 
 <div align="center">
 
-<pre>
-★  ·   ˚   .   ✦   made with pixels &amp; starlight   ✦   .   ˚   ·  ★
-</pre>
+<img src="assets/footer.svg" alt="Orbital Drift — made with pixels &amp; starlight" width="100%"/>
 
 </div>

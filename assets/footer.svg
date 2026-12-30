@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="1200" height="100" role="img" aria-label="Orbital Drift — made with pixels and starlight">
+  <defs>
+    <linearGradient id="horizonLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#060812" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#28305c"/>
+      <stop offset="50%" stop-color="#f0be67"/>
+      <stop offset="82%" stop-color="#5ce1e6"/>
+      <stop offset="100%" stop-color="#060812" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      @keyframes twA { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+      @keyframes twB { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+      @keyframes pulseDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      .a { animation: twA 2.8s steps(2) infinite; }
+      .b { animation: twB 3.6s steps(2) infinite; }
+      .c { animation: twA 4.4s steps(3) infinite; }
+      .p { animation: pulseDot 3.2s steps(2) infinite; }
+    </style>
+  </defs>
+
+  <!-- Sharp deep-space footer bar -->
+  <rect width="1200" height="100" fill="#060812"/>
+  <rect x="10" y="10" width="1180" height="80" fill="none" stroke="#1a1f3d" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <!-- Subtle corner reticle ticks (0px sharp) -->
+  <g shape-rendering="crispEdges">
+    <rect x="10" y="10" width="16" height="2" fill="#f0be67"/>
+    <rect x="10" y="10" width="2" height="16" fill="#f0be67"/>
+    <rect x="1174" y="10" width="16" height="2" fill="#5ce1e6"/>
+    <rect x="1188" y="10" width="2" height="16" fill="#5ce1e6"/>
+    <rect x="10" y="88" width="16" height="2" fill="#5ce1e6"/>
+    <rect x="10" y="74" width="2" height="16" fill="#5ce1e6"/>
+    <rect x="1174" y="88" width="16" height="2" fill="#f0be67"/>
+    <rect x="1188" y="74" width="2" height="16" fill="#f0be67"/>
+  </g>
+
+  <!-- Thin horizon rail -->
+  <g shape-rendering="crispEdges">
+    <rect x="80" y="34" width="1040" height="2" fill="url(#horizonLine)"/>
+    <rect x="596" y="32" width="8" height="6" fill="#f0be67" class="p"/>
+    <rect x="460" y="33" width="4" height="4" fill="#5ce1e6" class="a"/>
+    <rect x="736" y="33" width="4" height="4" fill="#b38cd9" class="b"/>
+  </g>
+
+  <!-- Subtle twinkling pixel stars -->
+  <g shape-rendering="crispEdges">
+    <rect x="128" y="24" width="4" height="4" fill="#dfe6fa" class="a"/>
+    <rect x="204" y="64" width="4" height="4" fill="#5ce1e6" class="b"/>
+    <rect x="288" y="22" width="3" height="3" fill="#b38cd9" class="c"/>
+    <rect x="352" y="70" width="4" height="4" fill="#f0be67" class="a"/>
+    <rect x="418" y="54" width="3" height="3" fill="#91a0c9" class="b"/>
+    <rect x="782" y="56" width="3" height="3" fill="#91a0c9" class="a"/>
+    <rect x="844" y="22" width="4" height="4" fill="#6fd6a7" class="b"/>
+    <rect x="912" y="68" width="4" height="4" fill="#b38cd9" class="c"/>
+    <rect x="996" y="26" width="3" height="3" fill="#f0be67" class="b"/>
+    <rect x="1072" y="62" width="4" height="4" fill="#5ce1e6" class="a"/>
+  </g>
+
+  <!-- Footer tagline -->
+  <text x="600" y="64" text-anchor="middle" fill="#dfe6fa" font-family="'Terminess Nerd Font','Courier New',monospace" font-size="14" letter-spacing="2">
+    <tspan fill="#f0be67" class="a">★</tspan>
+    <tspan fill="#6f7ba8">  ·  </tspan>
+    <tspan fill="#91a0c9">made with pixels &amp; starlight</tspan>
+    <tspan fill="#6f7ba8">  ·  </tspan>
+    <tspan fill="#5ce1e6" class="b">✦</tspan>
+  </text>
+
+  <!-- Mini Night Voyage palette dots -->
+  <g transform="translate(558, 76)" shape-rendering="crispEdges">
+    <rect x="0" y="0" width="10" height="4" fill="#f0be67"/>
+    <rect x="14" y="0" width="10" height="4" fill="#ffd580"/>
+    <rect x="28" y="0" width="10" height="4" fill="#5ce1e6"/>
+    <rect x="42" y="0" width="10" height="4" fill="#6fd6a7"/>
+    <rect x="56" y="0" width="10" height="4" fill="#b38cd9"/>
+    <rect x="70" y="0" width="10" height="4" fill="#e06c75"/>
+  </g>
+</svg>
