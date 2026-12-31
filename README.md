@@ -284,8 +284,10 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 
 <p align="center">
   <img src="assets/wallpapers.png" alt="9 Newly Curated Space Wallpapers" width="92%"/><br/>
-  <sub><b>9 Newly Curated Space Wallpapers</b> — 13 total inside <code>theme/orbital-drift/backgrounds/</code></sub>
+  <sub><b>9 Newly Curated Space Wallpapers</b> — 13 static wallpapers in <code>theme/orbital-drift/backgrounds/</code> + 5 original animated pixel-art loops in <code>theme/orbital-drift/animated-backgrounds/</code></sub>
 </p>
+
+> **Animated Night Voyage Wallpapers (`1920×1080 · 24fps · 16s seamless MP4 · 5.9 MB total`):** Original `480×270` pixel-art loops upscaled `4× NEAREST` (zero blur) for Omarchy's native `owe` video wallpaper engine — `orbital-drift-animated.mp4` (ringed planet & moons), `lighthouse-beacon.mp4` (coastal signal tower), `night-viaduct-train.mp4` (alpine sleeper train), `lantern-koi-pond.mp4` (courtyard lanterns & koi), and `rainy-conservatory.mp4` (rainy glasshouse & bioluminescent mushrooms). Installed to `~/.config/omarchy/backgrounds/orbital-drift/` and switchable directly from the background picker or `omarchy theme bg next`. Includes smart auto-pause rules in `shell/owe/config.toml` (fullscreen, battery poster, heavy apps & GameMode hook) and the `tools/wp-toggle` quick pause/resume helper.
 
 ---
 
@@ -325,13 +327,13 @@ Every installed, privacy-safe app styled in the **Night Voyage** palette (`0px` 
 
 ```text
 orbital-drift/
-├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme (B+C bg), 13 space wallpapers
+├── theme/orbital-drift/     # colors.toml, shell.toml, Telegram .tdesktop-theme (B+C bg), 13 static + 5 animated MP4 wallpapers
 ├── icons/                   # 4 switchable 49-icon packs (Glyph, Sticker, Neon, Cartridge), app-icons & orbital-pixel (47 each), rebuild_app_icons_keycap.py
 ├── cursor/                  # Orbital-Pixel-Cursor (4A) binary XCursor pack (24/32/36px, incl. diagonal resize)
 ├── plugins/                 # 24 active Omarchy shell plugins (QML / JS)
 ├── hypr/                    # Hyprland Lua configs (cursor persist, float rules, autostart lock-on-boot, ShellIpc binds)
-├── shell/                   # shell.json, environment.d cursor conf, Starship T4 prompt, fontconfig, gamemode.ini
-├── tools/                   # gsr-notify (VHS wrapper), lock-on-boot, Orbital Icon Maker, gamemode-notify, btop-zoom
+├── shell/                   # shell.json, owe/config.toml, environment.d cursor conf, Starship T4 prompt, fontconfig, gamemode.ini
+├── tools/                   # gsr-notify (VHS wrapper), lock-on-boot, wp-toggle, Orbital Icon Maker, gamemode-notify, btop-zoom
 ├── apps/                    # Alacritty, Firefox, Spicetify, Vencord, Millennium, TS3 v2 (+200 icons), OBS, mpv, cliamp, lf v3, GTK3/4 (CSS + settings.ini), Chromium
 ├── assets/                  # Animated banner.svg, showcase-thumb.png & WS5 screenshots
 └── install.sh               # Safe installer with automatic timestamped backups (never runs sudo)
@@ -383,7 +385,7 @@ cd orbital-drift
 # (Automatically backs up overwritten files to ~/.orbital-drift-backup-<timestamp>/)
 ./install.sh
 
-# Or install only the base theme & 13 wallpapers:
+# Or install only the base theme, 13 static wallpapers & 5 animated MP4 loops:
 ./install.sh --theme-only
 ```
 

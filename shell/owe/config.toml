@@ -1,0 +1,31 @@
+# Orbital Drift — owe (animated wallpaper) settings
+# Tuned for 1920x1080 desktop with VAAPI hwdec and background gsr replay buffer.
+# Apply changes anytime with: owe reload-config
+
+[pause]
+# Auto-pause immediately when any fullscreen app/game/video is active.
+fullscreen = true
+
+# Keep moving behind tiled/floating windows (only ~1.6% CPU with VAAPI).
+# Flip to true if you want it to freeze whenever ANY window is open.
+occupied_workspace = false
+
+# Switch to a still poster frame when running on battery (desktop AC ignores this).
+battery_poster = true
+battery_mode = "poster"
+
+# Auto-pause while heavy capture/render/game-compositor apps are running.
+# Note: gpu-screen-recorder & steam are intentionally excluded because they idle in background.
+blocklist = ["obs", "gamescope", "blender", "resolve"]
+
+[transcode]
+# Keep transcoded GIF sources lean and capped to native monitor resolution (1920x1080).
+gif_fps = 20
+gif_crf = 20
+max_width = 1920
+max_height = 1080
+cache_max_mb = 256
+
+[render]
+# Smooth crossfade in ms for transitions and poster swaps.
+fade_ms = 250

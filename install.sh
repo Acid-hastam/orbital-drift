@@ -64,6 +64,12 @@ if [ -d "$HOME/.local/state/omarchy/current/theme" ]; then
   cp -a "$REPO_DIR/theme/orbital-drift/backgrounds/." "$HOME/.local/state/omarchy/current/theme/backgrounds/"
 fi
 
+if [ -d "$REPO_DIR/theme/orbital-drift/animated-backgrounds" ]; then
+  backup_if_exists "$HOME/.config/omarchy/backgrounds/orbital-drift"
+  mkdir -p "$HOME/.config/omarchy/backgrounds/orbital-drift"
+  cp -a "$REPO_DIR/theme/orbital-drift/animated-backgrounds/." "$HOME/.config/omarchy/backgrounds/orbital-drift/"
+fi
+
 # App icons, switchable Omarchy icon packs & cursor
 mkdir -p "$HOME/.local/state/omarchy/current/icons"
 backup_if_exists "$HOME/.local/state/omarchy/current/icons"
@@ -101,6 +107,7 @@ if [ "$MODE" = "all" ]; then
   copy_file "$REPO_DIR/shell/starship.toml" "$HOME/.config/starship.toml"
   copy_file "$REPO_DIR/shell/xdg-terminals.list" "$HOME/.config/xdg-terminals.list"
   copy_file "$REPO_DIR/shell/gamemode.ini" "$HOME/.config/gamemode.ini"
+  copy_file "$REPO_DIR/shell/owe/config.toml" "$HOME/.config/owe/config.toml"
   copy_file "$REPO_DIR/shell/fontconfig/50-persian-vazirmatn.conf" "$HOME/.config/fontconfig/conf.d/50-persian-vazirmatn.conf"
 
   # Tools & helpers
@@ -111,7 +118,8 @@ if [ "$MODE" = "all" ]; then
   copy_file "$REPO_DIR/tools/omarchy-quit-active" "$HOME/.local/bin/omarchy-quit-active"
   copy_file "$REPO_DIR/tools/lock-on-boot" "$HOME/.local/bin/lock-on-boot"
   copy_file "$REPO_DIR/tools/gsr-notify" "$HOME/.local/bin/gsr-notify"
-  chmod +x "$HOME/.local/bin/btop-zoom" "$HOME/.local/bin/omarchy-quit-active" "$HOME/.local/bin/gamemode-notify" "$HOME/.local/bin/lock-on-boot" "$HOME/.local/bin/gsr-notify"
+  copy_file "$REPO_DIR/tools/wp-toggle" "$HOME/.local/bin/wp-toggle"
+  chmod +x "$HOME/.local/bin/btop-zoom" "$HOME/.local/bin/omarchy-quit-active" "$HOME/.local/bin/gamemode-notify" "$HOME/.local/bin/lock-on-boot" "$HOME/.local/bin/gsr-notify" "$HOME/.local/bin/wp-toggle"
 
   # App themes
   copy_file "$REPO_DIR/apps/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
